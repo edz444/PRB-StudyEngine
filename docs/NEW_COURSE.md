@@ -33,6 +33,7 @@ Also add:
 - `content/glossary.py`: every technical term.
 - `content/diagrams*.py`: SVG diagrams.
 - `content/boards.py`: hand-written pathway boards.
+- `content/lesson_mcq_*.py`: connect-the-dots multiple choice in the instructor's style, placed two lessons after the material they use (see the sample in `_template`). Balance option lengths so the answer is never the obvious longest.
 - `guide/98_practice.md`: practice questions in her style.
 
 Then:
