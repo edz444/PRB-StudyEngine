@@ -1,9 +1,9 @@
 """Pack the lesson data, pathway boards and guide CSS into one self-contained app page (out/lessons/<slug>-lesson-path.html)."""
 import json, re, os, sys, shutil, importlib
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import ENGINE, COURSE, OUT, BUILD, SLIDES, CFG
+from common import ENGINE, COURSE, OUT, BUILD, SLIDES, CFG, pron
 
-t = open(ENGINE / 'lessons' / 'app_template.html', encoding='utf-8').read()
+t = pron(open(ENGINE / 'lessons' / 'app_template.html', encoding='utf-8').read())
 css = open(ENGINE / 'guide' / 'style.css', encoding='utf-8').read()
 d = json.load(open(BUILD / 'lessons.json', encoding='utf-8'))
 try:
@@ -12,7 +12,7 @@ except ModuleNotFoundError:
     d['boards'] = {}
 data = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
 cfg = json.dumps({'slug': CFG.SLUG, 'exam': CFG.EXAM, 'plan': CFG.PLAN, 'eyebrow': CFG.APP_EYEBROW,
-                  'guideUrl': getattr(CFG, 'GUIDE_URL', '')}, ensure_ascii=False).replace('</', '<\\/')
+                  'guideUrl': getattr(CFG, 'GUIDE_URL', ''), 'guideSub': getattr(CFG, 'GUIDE_SUB', '')}, ensure_ascii=False).replace('</', '<\\/')
 out = (t.replace('/*GUIDECSS*/', css).replace('/*DATA*/', data).replace('/*CFG*/', cfg)
         .replace('/*APP_TITLE*/', CFG.APP_TITLE))
 S = OUT / 'lessons'

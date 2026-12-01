@@ -2,7 +2,7 @@
 import re, glob, os, sys, html, importlib
 import markdown
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import COURSE, OUT as _OUT, CFG
+from common import COURSE, OUT as _OUT, CFG, pron
 # Course diagrams: any content/diagrams*.py module that registers SVGs into FIGS (see dlib.py).
 FIGS = {}
 for _f in sorted(glob.glob(str(COURSE / 'content' / 'diagrams*.py'))):
@@ -19,6 +19,8 @@ files = sorted(glob.glob(f"{SRC}/*.md"))
 raw = "\n\n".join(open(f).read() for f in files)
 
 LABEL = {"hook": "Memory hook", "conn": "Connection", "trap": "Exam trap", "she": "She emphasized", "note": "About this guide", "easy": "Easy marks: don't lose these", "story": "Where we are in the story", "nancy": "Her wording, decoded", "key": "Key takeaways", "exam": "On her practice set"}
+LABEL = {k: pron(v) for k, v in LABEL.items()}
+LABEL.update(getattr(CFG, "LABELS", {}))
 callout_re = re.compile(r"^:::(\w+)\n(.*?)\n:::\s*$", re.S | re.M)
 fig_re = re.compile(r"\{\{fig:([a-z_0-9]+)\}\}")
 slide_re = re.compile(r"\{\{slide:(L(\d+)-(\d+))\|([^}]*)\}\}")

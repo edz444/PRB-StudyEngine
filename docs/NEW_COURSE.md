@@ -10,6 +10,7 @@ export COURSE=courses/bio101-mt1
 Edit `course.py`:
 
 - **Names.** Titles, nav, lectures (`LECS`), badges, deck names, exam date and the day plan.
+- **Instructor.** `PRONOUN = 'he'` (or `'they'`) swaps the fixed "her/she" labels in the guide and app. `LABELS = {'nancy': "Bogle's wording, decoded"}` renames single guide boxes. `GUIDE_SUB` sets the subtitle on the app's Full guide button.
 - **Anki IDs.** Pick new random IDs for `MODEL_ID`, `IO_MODEL_ID`, `DECK_ID_BASE` and `IO_DECK_ID_BASE`, plus a new `GUID_TAG` and `IO_GUID_TAG`. Never change them after the first import, or Anki will make duplicates instead of updating cards.
 
 The template is a tiny working course. Run `make all check` once to see every output before replacing its content.

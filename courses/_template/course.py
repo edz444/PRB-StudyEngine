@@ -2,6 +2,7 @@
 
 SLUG = 'bio101'                         # short id for file names, media names and saved progress
 INSTRUCTOR = 'Dr. Lee'                  # used in "How Dr. Lee words it" boxes and tags
+PRONOUN = 'she'                         # 'he' or 'they' swaps the app's "her slide" / "she asks" labels
 
 # ---------- guide ----------
 TITLE = 'BIO 101 Midterm 1 Guide'

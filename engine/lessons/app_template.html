@@ -170,13 +170,14 @@ h1.app{font-family:var(--f-play); font-weight:800; font-size:clamp(28px,6vw,38px
 .cs-in .tbl{overflow-x:auto} .cs-in table{font-size:15px}
 .bdlink.cslink{margin-right:6px}
 @media (max-width:640px){
-  .cs-in .tbl{overflow:visible; border:0; background:none}
-  .cs-in table, .cs-in tbody, .cs-in tr, .cs-in td{display:block; width:auto; min-width:0}
-  .cs-in thead{display:none}
-  .cs-in tr{border:1px solid var(--line); border-radius:12px; padding:8px 10px; margin:8px 0}
-  .cs-in td{border:0 !important; padding:2px 0 !important}
-  .cs-in td:first-child{font-weight:800}
-  .cs-in td[data-label]:not(:first-child)::before{content:attr(data-label); display:block; font:700 11px/1.3 var(--f-mono, monospace); text-transform:uppercase; letter-spacing:.04em; color:var(--soft); margin-top:4px}
+  .cs-in .tbl, .stage .tbl.stk{overflow:visible; border:0; background:none}
+  .cs-in table, .cs-in tbody, .cs-in tr, .cs-in td, .stk table, .stk tbody, .stk tr, .stk td{display:block; width:auto; min-width:0}
+  .cs-in thead, .stk thead{display:none}
+  .cs-in tr, .stk tr{border:1px solid var(--line); border-radius:12px; padding:8px 10px; margin:8px 0; background:var(--surface)}
+  .cs-in td, .stk td{border:0 !important; padding:2px 0 !important}
+  .cs-in td:first-child, .stk td:first-child{font-weight:800}
+  .stk td[data-label]:first-child::before{content:attr(data-label); display:block; font:700 11px/1.3 var(--f-mono, monospace); text-transform:uppercase; letter-spacing:.04em; color:var(--soft)}
+  .cs-in td[data-label]:not(:first-child)::before, .stk td[data-label]:not(:first-child)::before{content:attr(data-label); display:block; font:700 11px/1.3 var(--f-mono, monospace); text-transform:uppercase; letter-spacing:.04em; color:var(--soft); margin-top:4px}
 }
 @media print{
   body > *:not(#cheat){display:none !important}
@@ -460,7 +461,7 @@ function renderHome(){
     `</div>` + (rp ? `<button class="bigbtn" id="cont">Pick up where you left off<small>${esc(rp.L.code + ': ' + (rp.i==='boss' ? 'boss level' : rp.L.lessons[rp.i].title) + ', screen ' + (rp.k+1))}</small></button>` : nl ? `<button class="bigbtn" id="cont">Continue<small>${esc(nl[1]==='boss' ? LECS.find(L=>L.id===nl[0]).code + ' boss level' : LECS.find(L=>L.id===nl[0]).code + ': ' + LECS.find(L=>L.id===nl[0]).lessons[nl[1]].title)}</small></button>` : `<button class="bigbtn" disabled>Every lesson done. You're ready.</button>`) +
     `<button class="bigbtn cram" id="cram">Cram path: the must-knows<small>the must-knows: ${CRAM_K} key lessons, her ${CRAM_S} slide questions and all ${CRAM_N} practice questions${S.cramk ? ', picks up at stop ' + (S.cramk+1) : ''}</small></button>` +
     `<div class="rf-row"><p class="rf-h">Quick refresher <span>key points and quick-fire facts, about 10 minutes a lecture</span></p><div class="rf-chips">${LECS.map(x=>{ const k=(S.refk||{})[x.id]; return `<button type="button" class="rf-chip" data-rf="${x.id}" style="--uc:${uc(x.id)}">${x.code}${k?`<small>stop ${k+1}</small>`:''}</button>`; }).join('')}</div></div>` +
-    `<div class="row2"><button class="bigbtn ghost" id="rev">Review pile<small>${S.review.length} card${S.review.length===1?'':'s'} to fix</small></button><a class="bigbtn ghost" href="${esc(CFG.guideUrl)}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Full guide<small>3D models and Pathway Lab</small></a></div></section>`;
+    `<div class="row2"><button class="bigbtn ghost" id="rev">Review pile<small>${S.review.length} card${S.review.length===1?'':'s'} to fix</small></button><a class="bigbtn ghost" href="${esc(CFG.guideUrl)}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Full guide<small>${esc(CFG.guideSub||'3D models and Pathway Lab')}</small></a></div></section>`;
   h += parkHTML();
   h += savedHTML();
   LECS.forEach(L=>{
@@ -715,6 +716,8 @@ function show(){
   }
   const pin = $('#pin'); pin.innerHTML = `<div class="stage">${h}</div>`;
   $('#pbody').scrollTop = 0;
+  // lesson tables: on phones each row stacks as a labelled card (CSS .stk), so no table scrolls sideways
+  if(!P.board && st.t!=='glance') pin.querySelectorAll('.tbl').forEach(w=>{ const t=w.querySelector('table'); if(!t) return; const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim()); if(!hs.length) return; w.classList.add('stk'); t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{ if(hs[i]) td.setAttribute('data-label', hs[i]); })); });
   if(st.t==='glance'){ pin.querySelectorAll('table').forEach(t=>{ const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim()); t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{ if(hs[i]) td.setAttribute('data-label', hs[i]); })); }); }
   if(!P.board && (st.t==='card' || st.t==='mission' || st.t==='kcard' || st.t==='glance')) linkTerms(pin);
   if(P.board){

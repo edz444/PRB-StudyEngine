@@ -318,7 +318,7 @@ def build_cheat(D):
             item = {'sec': sec, 'h': box.decode_contents().strip(), 'k': kind}
             out['trap' if kind in ('trap', 'easy') else kind].append(item)
         elif 'tbl' in cls:
-            if sec.startswith('Reading her questions'): out['ask'] = str(el)
+            if re.match(r'Reading (her|his|their) questions', sec): out['ask'] = str(el)
             elif ' on one page' in sec: pass
             else: out['table'].append({'sec': sec, 'h': str(el)})
     stars = []

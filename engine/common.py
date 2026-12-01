@@ -1,5 +1,5 @@
 """Shared paths and course settings. Pick a course with COURSE=courses/<name> (default: the only course folder)."""
-import os, sys, importlib.util
+import os, re, sys, importlib.util
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent
@@ -25,3 +25,15 @@ def load_cfg():
     return m
 
 CFG = load_cfg()
+
+
+# Instructor pronoun for the fixed labels in the guide and the app ("On her practice set", "She wrote this on her slide").
+# Set PRONOUN = 'he' (or 'they') in course.py; LABELS = {...} in course.py overrides single guide box labels.
+_PRON = {'he': {'she': 'he', 'She': 'He', "she's": "he's", 'her': 'his', 'Her': 'His'},
+         'they': {'she': 'they', 'She': 'They', "she's": "they're", 'her': 'their', 'Her': 'Their'}}
+def pron(s):
+    """Swap the instructor's pronoun in label text. Leaves code alone: words after - . or a letter, or before : ' " - or a letter, are skipped."""
+    m = _PRON.get(getattr(CFG, 'PRONOUN', 'she'))
+    if not m: return s
+    s = re.sub(r"(?<![\w.\-])she's\b", m["she's"], s)
+    return re.sub(r"(?<![\w.\-])(she|She|her|Her)\b(?![:'\"\-\w])", lambda x: m[x.group(1)], s)
