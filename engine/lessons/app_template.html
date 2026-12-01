@@ -551,6 +551,8 @@ function buildSteps(L, i){
   } else {
     const Ls = L.lessons[i];
     steps.push({t:'mission'});
+    // connection questions on earlier lessons come first, before anything new is on screen
+    (Ls.mcq||[]).forEach(q=>steps.push({t:'prac', q, conn:true}));
     // each check goes two screens after the card it's about, so recall comes every minute or so
     const cards = Ls.cards, slot = cards.map(()=>[]);
     const ct = cards.map(c=>toksJS(plain(c.h)));
@@ -654,7 +656,7 @@ function show(){
     <div class="gm" hidden><button type="button" class="got">Got it</button><button type="button" class="miss">${P.i==='refresh'?'Again':'Missed it'}</button></div></div><p class="hint">Say the answer in your head, then tap each blank (or press Space) to check.</p>`;
   } else if(st.t==='prac'){
     const q = mcView(st);
-    h = `<span class="tag">${st.cram ? (st.extra ? 'Likely exam question, in her style \u00b7 ' : 'Her practice question \u00b7 ') + (LECS.find(x=>x.id===st.lid)||L).code : 'Her style of question'}</span><div class="qcard"><p style="margin:0">${esc(q.q)}</p>` +
+    h = `<span class="tag">${st.cram ? (st.extra ? 'Likely exam question, in her style \u00b7 ' : 'Her practice question \u00b7 ') + (LECS.find(x=>x.id===st.lid)||L).code : (st.conn || st.q.conn) ? 'Connect the dots \u00b7 from earlier lessons' : 'Her style of question'}</span><div class="qcard"><p style="margin:0">${esc(q.q)}</p>` +
       (q.opts ? `<div class="opts">${q.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${'ABCDE'[j]}. ${esc(o)}</button>`).join('')}</div>` : `<p class="hint">Answer it out loud: verdict first, then the reason.</p><button type="button" class="bigbtn ghost" id="showa" style="margin-top:8px">Show answer</button>`) +
       `<div class="qexp" hidden>${esc(q.a)}</div></div>`;
   } else if(st.t==='ican'){
@@ -774,7 +776,7 @@ function bump(ok){
 function mcView(st){
   if(st.mc) return st.mc;
   const q = st.q;
-  if(!q.opts || q.ans==null || q.opts.some(o=>/^(?:[A-E](?:,| and)\s)+[A-E]$|all of the above|none of the above|both/i.test(o.trim()))){ st.mc = q; return q; }
+  if(!q.opts || q.ans==null || q.opts.some(o=>/^(?:[A-E](?:,| and)\s)+[A-E]$|all of the above|none of the above|^both [A-E] and [A-E]$/i.test(o.trim()))){ st.mc = q; return q; }
   const idx = q.opts.map((_,i)=>i);
   for(let i=idx.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
   const newOf = {}; idx.forEach((orig,pos)=>{ newOf['ABCDE'[orig]] = 'ABCDE'[pos]; });

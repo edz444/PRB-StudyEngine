@@ -1,5 +1,5 @@
 """Cut the built guide into bite-sized lessons with objectives, cards, cloze checks and boss questions."""
-import re, json, sys, os, html as H
+import re, json, sys, os, importlib, html as H
 from bs4 import BeautifulSoup, NavigableString
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import COURSE, OUT, BUILD, CFG
@@ -225,6 +225,26 @@ for q in prac:
         if D['id'] == best: D.setdefault('boss_q', []).append({k: v for k, v in q.items() if k not in ('_s', 'lec')})
 for D in DATA: D.setdefault('boss_q', [])
 for D in DATA: D['boss_q'].sort(key=lambda q: not q.get('hers'))
+
+# ---------- connection questions inside lessons (content/lesson_mcq*.py) ----------
+# A question goes into the lesson two after the latest lesson it draws on, so it tests memory and
+# connections rather than the screen just read. If the lecture runs out of lessons it joins the boss level.
+import glob as _glob
+_mq = []
+for _f in sorted(_glob.glob(str(COURSE / 'content' / 'lesson_mcq*.py'))):
+    _mq += importlib.import_module(os.path.basename(_f)[:-3]).Q
+_placed = _boss = 0
+for _q in _mq:
+    D = next((x for x in DATA if x['id'] == _q['lec']), None)
+    if D is None: continue
+    assert len(_q['opts']) >= 3 and 0 <= _q['ans'] < len(_q['opts']), _q['q']
+    item = {'q': _q['q'], 'opts': _q['opts'], 'ans': _q['ans'], 'a': _q['ex'], 'conn': True}
+    at = max(_q['uses']) + 2
+    if at < len(D['lessons']):
+        D['lessons'][at].setdefault('mcq', []).append(item); _placed += 1
+    else:
+        D['boss_q'].append(item); _boss += 1
+print('connection questions:', _placed, 'in lessons,', _boss, 'in boss levels')
 
 # cloze → simple structure
 for D in DATA:
