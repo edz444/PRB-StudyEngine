@@ -20,7 +20,7 @@ Turn a course's lecture slides into a full study kit, in my style:
 - **NotebookLM PDFs.** One per lecture, for video and audio overviews.
 - **Markdown export.** For DeepTutor or any other AI tutor.
 
-The first course in here is MBB 322 (Cell Biology) Midterm 2, Lectures 5 to 11.
+Courses in here: `courses/mbb322-final` (MBB 322 Cell Biology final, Lectures 1 to 15, the live one; see its README for links and open items) and `courses/mbb322-mt2` (the Midterm 2 snapshot, Lectures 5 to 11).
 
 ## Quick start
 
@@ -32,6 +32,8 @@ sudo apt install poppler-utils        # pdftoppm, pdftotext, pdfinfo
 make all                              # builds the first course in courses/
 make check                            # tests the guide and app at desktop and phone widths
 COURSE=courses/mbb322-mt2 make anki   # build one thing for one course
+make slides                           # render the slide images a course uses, from courses/<name>/source/L<n>.pdf
+make kdecks                           # K-format decks (course.py KDECKS) with OCR image occlusion on her slide figures
 ```
 
 Everything lands in `courses/<name>/out/`:

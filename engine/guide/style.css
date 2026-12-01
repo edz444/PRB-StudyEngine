@@ -198,3 +198,19 @@ svg.dg{display:block; width:100%; min-width:560px; height:auto}
 .labframe{margin-top:10px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface)}
 .labframe iframe{display:block; width:100%; border:0; height:760px}
 .labframe[hidden]{display:none!important}
+
+/* Diagrams carried over from the midterm 1 guide (class names s-*) */
+.m1 svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;color:var(--ink)}
+.m1 .s-slab,.m1 .s-card{fill:var(--bg);stroke:var(--line)}
+.m1 .s-head,.m1 .s-accent{fill:var(--teal)}
+.m1 .s-head2{fill:var(--muted)}
+.m1 .s-key{fill:var(--orange)}
+.m1 .s-keyst{stroke:var(--orange)}
+.m1 .s-accentst{stroke:var(--teal)}
+.m1 .s-line{stroke:var(--line)}
+.m1 .s-mut{stroke:var(--muted)}
+.m1 .s-fillnone{fill:none}
+.m1 .s-t{fill:var(--ink);font-family:var(--f-body);font-size:12px;font-weight:600}
+.m1 .s-ts{fill:var(--muted);font-family:var(--f-body);font-size:11px}
+.m1 .s-tk{fill:var(--orange);font-family:var(--f-body);font-size:11px;font-weight:700}
+.m1 .s-ta{fill:var(--teal);font-family:var(--f-body);font-size:11px;font-weight:700}

@@ -119,7 +119,19 @@ for c in cloze:
     if c['n'] in B and B[c['n']].get('lec'): c['lec'] = 'l' + str(B[c['n']]['lec'])   # practice-set cards name their lecture
     if c['n'] in B: c['e'] = B[c['n']]['e']
     else: c['e'] = ''
-def lec_of(n): return cloze[n - 1]['lec']
+# Extra quick-check sources (course.py EXTRA_CHECKS): lectures without a cards.txt section, such as later
+# lectures whose Anki cards live in K-format files. Each entry is (module or [modules], first card number);
+# keep the numbers fixed, since the review pile stores card numbers.
+for _mods, _n0 in getattr(CFG, 'EXTRA_CHECKS', []):
+    _rows = []
+    for _mn in ([_mods] if isinstance(_mods, str) else _mods):
+        _m = __import__(_mn)
+        if hasattr(_m, 'C'): _rows += [dict(lec=r[0], c=r[1], e=r[2], hook=r[3]) for r in _m.C]
+        else: _rows += [dict(lec='l' + str(r['lec']), c=r['c'], e=r['e'], hook=r['hook']) for r in _m.CARDS]
+    for _k, _r in enumerate(_rows):
+        cloze.append({'n': _n0 + _k, 'c': _r['c'], 'hook': _r['hook'], 'lec': _r['lec'], 'trap': False, 'e': _r['e']})
+_LEC = {c['n']: c['lec'] for c in cloze}
+def lec_of(n): return _LEC.get(n)
 STOP = set('the a an and or of to in is are be by for with on as it its that this from at which can not no into when than then so their they them one two three more less all any each other also only most often'.split())
 def toks(s): return set(w for w in re.findall(r'[a-z0-9α-ωβγ+\-]{3,}', s.lower()) if w not in STOP)
 
@@ -167,6 +179,8 @@ for lid, code, name, tag in LECS:
                 skim = txt(sk.parent).replace('Skim:', '').strip() if sk else None
                 cur = {'title': t, 'group': group, 'obj': objs, 'skim': skim, 'nodes': []}
                 lessons.append(cur); i += 2; continue
+            if el.name == 'h4' and mode == 'lesson':          # a sub-heading inside a lesson stays in that lesson
+                cur['nodes'].append(el); i += 1; continue
             if mode != 'boss':
                 group = t; mode = 'group'; i += 1; continue
         if mode == 'intro': intro_nodes.append(el)

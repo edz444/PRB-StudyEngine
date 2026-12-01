@@ -8,18 +8,18 @@
 :root{
   --pg:#f3f6fb; --card:#ffffff; --ink2:#1b2433; --soft:#5a6576; --rule:#dde3ee;
   --go:#16a34a; --go-ink:#ffffff; --star:#f5a524; --miss:#e11d48;
-  --u5:#0e8fb0; --u6:#e08a00; --u7:#7c4ddb; --u8:#14a06a; --u9:#e4572e; --u10:#2f6fe4; --u11:#d6338a;
+  --u1:#0f766e; --u2:#b45309; --u3:#9333ea; --u4:#2563eb; --u12:#be123c; --u13:#4d7c0f; --u14:#0369a1; --u15:#a16207; --u5:#0e8fb0; --u6:#e08a00; --u7:#7c4ddb; --u8:#14a06a; --u9:#e4572e; --u10:#2f6fe4; --u11:#d6338a;
   --f-play:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
   --f-read:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --pg:#0f1520; --card:#18212f; --ink2:#e8edf5; --soft:#a3adbd; --rule:#2a3546;
   --go:#22c55e; --go-ink:#06260f; --star:#fbbf24; --miss:#fb7185;
-  --u5:#38bdf8; --u6:#fbbf24; --u7:#a78bfa; --u8:#34d399; --u9:#fb8a63; --u10:#7aa7ff; --u11:#f472b6; color-scheme:dark }}
+  --u1:#2dd4bf; --u2:#f59e0b; --u3:#c084fc; --u4:#60a5fa; --u12:#fb7185; --u13:#a3e635; --u14:#38bdf8; --u15:#facc15; --u5:#38bdf8; --u6:#fbbf24; --u7:#a78bfa; --u8:#34d399; --u9:#fb8a63; --u10:#7aa7ff; --u11:#f472b6; color-scheme:dark }}
 :root[data-theme="dark"]{
   --pg:#0f1520; --card:#18212f; --ink2:#e8edf5; --soft:#a3adbd; --rule:#2a3546;
   --go:#22c55e; --go-ink:#06260f; --star:#fbbf24; --miss:#fb7185;
-  --u5:#38bdf8; --u6:#fbbf24; --u7:#a78bfa; --u8:#34d399; --u9:#fb8a63; --u10:#7aa7ff; --u11:#f472b6; color-scheme:dark }
+  --u1:#2dd4bf; --u2:#f59e0b; --u3:#c084fc; --u4:#60a5fa; --u12:#fb7185; --u13:#a3e635; --u14:#38bdf8; --u15:#facc15; --u5:#38bdf8; --u6:#fbbf24; --u7:#a78bfa; --u8:#34d399; --u9:#fb8a63; --u10:#7aa7ff; --u11:#f472b6; color-scheme:dark }
 html,body{background:var(--pg); color:var(--ink2)}
 body{font-family:var(--f-read); font-size:17px; line-height:1.55; margin:0}
 body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:50; background:var(--pg)}
@@ -308,6 +308,7 @@ h1.app{font-family:var(--f-play); font-weight:800; font-size:clamp(28px,6vw,38px
 .unit-hd{cursor:pointer; user-select:none}
 .unit-hd .chev{width:26px; height:26px; flex:none; margin-left:4px; transition:transform .2s}
 .unit.closed .unit-hd .chev{transform:rotate(-90deg)}
+.unit .path[hidden], .unit.closed .path{display:none !important}
 .unit-hd:focus-visible{outline:3px solid #fff; outline-offset:-5px}
 @media (prefers-reduced-motion: reduce){ .unit-hd .chev{transition:none} }
 
@@ -355,8 +356,8 @@ h1.app{font-family:var(--f-play); font-weight:800; font-size:clamp(28px,6vw,38px
 (function(){
 const D = window.DATA, LECS = D.lecs;
 const CFG = window.CFG; // exam date, day plan and names come from courses/<name>/course.py
-const EXAM = new Date(CFG.exam);
-const PLAN = CFG.plan.map(p=>{ const [y,m,d] = p.date.split('-').map(Number); return Object.assign({}, p, {d:new Date(y, m-1, d)}); });
+const EXAM = CFG.exam ? new Date(CFG.exam) : null;   // null hides the countdown
+const PLAN = (CFG.plan||[]).map(p=>{ const [y,m,d] = p.date.split('-').map(Number); return Object.assign({}, p, {d:new Date(y, m-1, d)}); });
 const KEY = CFG.slug + '-lessonpath-v1';
 let S = {done:{}, xp:0, ticks:{}, review:[], boss:{}, days:[], saved:{}};
 try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
@@ -386,10 +387,14 @@ function ring(p){ const r=22, C=2*Math.PI*r; return `<svg class="ring" viewBox="
 /* ---------- progress helpers ---------- */
 function lecProg(L){ const n = L.lessons.length + 1; let d = L.lessons.filter((x,i)=>S.done[lkey(L.id,i)]).length + (S.boss[L.id]?1:0); return d/n; }
 function nextLesson(){
-  for(const L of LECS){ for(let i=0;i<L.lessons.length;i++) if(!S.done[lkey(L.id,i)]) return [L.id,i]; if(!S.boss[L.id]) return [L.id,'boss']; }
+  // keep going in the lecture you're working on (then the ones after it); only wrap back to the first lecture at the end
+  const cur = S.curLec || (S.pos && S.pos.lid); let st = LECS.findIndex(L=>L.id===cur); if(st<0) st = 0;
+  const from = (P && P.L && P.L.id===LECS[st].id && typeof P.i==='number') ? P.i + 1 : 0;
+  { const L = LECS[st]; for(let i=from;i<L.lessons.length;i++) if(!S.done[lkey(L.id,i)]) return [L.id,i]; }
+  for(const L of LECS.slice(st).concat(LECS.slice(0, st))){ for(let i=0;i<L.lessons.length;i++) if(!S.done[lkey(L.id,i)]) return [L.id,i]; if(!S.boss[L.id]) return [L.id,'boss']; }
   return null;
 }
-function todayIdx(){ const t=new Date(); t.setHours(0,0,0,0); for(let i=0;i<PLAN.length;i++){ const d=new Date(PLAN[i].d); if(d.getTime()===t.getTime()) return i; } return t < PLAN[0].d ? 0 : -1; }
+function todayIdx(){ const t=new Date(); t.setHours(0,0,0,0); for(let i=0;i<PLAN.length;i++){ const d=new Date(PLAN[i].d); if(d.getTime()===t.getTime()) return i; } return PLAN.length && t < PLAN[0].d ? 0 : -1; }
 function dayProg(P){ let tot=0, d=0; P.lecs.forEach(id=>{ if(id==='review'){ return; } const L=LECS.find(x=>x.id===id); tot += L.lessons.length+1; d += L.lessons.filter((x,i)=>S.done[lkey(id,i)]).length + (S.boss[id]?1:0); }); return tot ? d/tot : 0; }
 
 /* ---------- saved lessons ---------- */
@@ -442,15 +447,15 @@ function resumePoint(){
   if(!L.lessons[p.i] || S.done[lkey(L.id,p.i)] || p.k<1) return null; return {L, i:p.i, k:p.k};
 }
 function renderHome(){
-  const days = Math.max(0, Math.ceil((EXAM - new Date())/86400000));
+  const days = EXAM ? Math.max(0, Math.ceil((EXAM - new Date())/86400000)) : null;
   const totalL = LECS.reduce((a,L)=>a+L.lessons.length+1,0), doneL = Object.keys(S.done).length + Object.keys(S.boss).length;
   const ti = todayIdx(), nl = nextLesson();
   const rp = resumePoint();
   let h = `<p class="tag" style="--uc:var(--u5)">${esc(CFG.eyebrow)}</p>
   <h1 class="app">Lesson Path</h1><p class="sub2">Small lessons, one idea per screen. Finish a lesson, earn stars. Finish a lecture, earn its badge.</p>
-  <div class="stats"><span class="pill cd">${ICON.clock}<b>${days}</b>&nbsp;days to the exam</span><span class="pill xp">${ICON.bolt}<b>${S.xp}</b>&nbsp;XP</span><span class="pill done">${ICON.check}<b>${doneL}</b>/${totalL}&nbsp;lessons</span></div>`;
+  <div class="stats">${days===null?'':`<span class="pill cd">${ICON.clock}<b>${days}</b>&nbsp;days to the exam</span>`}<span class="pill xp">${ICON.bolt}<b>${S.xp}</b>&nbsp;XP</span><span class="pill done">${ICON.check}<b>${doneL}</b>/${totalL}&nbsp;lessons</span></div>`;
   const P = ti>=0 ? PLAN[ti] : null;
-  h += `<section class="today"><h2>${P ? "Today's mission: " + P.name : 'Final stretch'}</h2><p class="daydesc">${P ? P.desc : 'Clear anything left on the path, then hit your review pile.'}</p><div class="days">` +
+  h += `<section class="today"><h2>${P ? "Today's mission: " + P.name : (PLAN.length ? 'Final stretch' : 'Keep going')}</h2><p class="daydesc">${P ? P.desc : 'Clear anything left on the path, then hit your review pile.'}</p><div class="days" ${PLAN.length?'':'hidden'}>` +
     PLAN.map((p,i)=>`<div class="day ${i===ti?'now':''}"><span class="dn">${p.name}</span>${p.lecs.map(x=>x==='review'?'Review':LECS.find(L=>L.id===x).code).join(' + ')}<div class="bar"><i style="width:${Math.round(dayProg(p)*100)}%"></i></div></div>`).join('') +
     `</div>` + (rp ? `<button class="bigbtn" id="cont">Pick up where you left off<small>${esc(rp.L.code + ': ' + (rp.i==='boss' ? 'boss level' : rp.L.lessons[rp.i].title) + ', screen ' + (rp.k+1))}</small></button>` : nl ? `<button class="bigbtn" id="cont">Continue<small>${esc(nl[1]==='boss' ? LECS.find(L=>L.id===nl[0]).code + ' boss level' : LECS.find(L=>L.id===nl[0]).code + ': ' + LECS.find(L=>L.id===nl[0]).lessons[nl[1]].title)}</small></button>` : `<button class="bigbtn" disabled>Every lesson done. You're ready.</button>`) +
     `<button class="bigbtn cram" id="cram">Cram path: the must-knows<small>the must-knows: ${CRAM_K} key lessons, her ${CRAM_S} slide questions and all ${CRAM_N} practice questions${S.cramk ? ', picks up at stop ' + (S.cramk+1) : ''}</small></button>` +
@@ -584,7 +589,7 @@ document.addEventListener('keydown', e=>{ if(!P || $('#player').hidden || !$('#p
   if(bwd){ e.preventDefault(); goBack(); return; }
   if(fwd){ e.preventDefault();
     if(P.board){ goNext(); return; }
-    const st = P.steps[P.k];
+    const st = P.steps[P.k]; if(!st) return;
     if(st.t==='cloze' && !P.answered[P.k]){ const b = document.querySelector('#pin .blank:not(.shown)'); if(b){ b.click(); return; }
       const g = document.querySelector('#pin .gm:not([hidden]) .got'); if(g){ g.click(); return; } return; }   // forward key: reveal each blank, then Got it
     goNext(); } });
@@ -623,7 +628,7 @@ function clozeHTML(c){
 }
 function show(){
   const st = P.steps[P.k], L = P.L, Ls = (typeof P.i==='number') ? L.lessons[P.i] : null;
-  if(st.t!=='reward' && !P.board){ if(typeof P.i==='number' || P.i==='boss'){ S.pos = {lid:L.id, i:P.i, k:P.k}; save(); } else if(P.i==='cram'){ S.cramk = P.k; save(); } else if(P.i==='refresh'){ S.refk = S.refk || {}; S.refk[L.id] = P.k; save(); } }
+  if(st.t!=='reward' && !P.board){ if(typeof P.i==='number' || P.i==='boss'){ S.pos = {lid:L.id, i:P.i, k:P.k}; S.curLec = L.id; save(); } else if(P.i==='cram'){ S.cramk = P.k; save(); } else if(P.i==='refresh'){ S.refk = S.refk || {}; S.refk[L.id] = P.k; save(); } }
   if(P.i==='refresh' && st.t==='reward' && S.refk){ delete S.refk[L.id]; save(); }
   if(P.i==='cram'){ if(st.t==='reward'){ delete S.cramk; save(); } if(st.lid) $('#player').style.setProperty('--uc', uc(st.lid)); }
   const lab = P.i==='refresh' ? `${L.code} <span>\u00b7 Refresher</span>` : P.i==='cram' ? 'Cram path <span>\u00b7 the must-knows</span>' : P.i==='review' ? 'Review pile' : P.i==='sheet' ? `${L.code} <span>· Board cheat sheet</span>` : P.i==='boss' ? `${L.code} <span>· Boss level: ${esc(L.badge)}</span>` : `${L.code} <span>· Lesson ${P.i+1} · ${esc(Ls.title)}</span>`;
@@ -742,7 +747,7 @@ function wire(st, pin){
       if(!prev && !got && P.i==='refresh' && !st.again){ P.steps.splice(P.steps.length-1, 0, {t:'cloze', c:st.c, quick:true, again:true}); }
       if(prev==='got') P.got--; P.answered[P.k] = got?'got':'miss'; if(got) P.got++;
       const n = st.c.n; S.review = S.review.filter(x=>x!==n); if(!got) S.review.push(n); save();
-      setTimeout(()=>{ if(P){ P.k++; show(); } }, 380);
+      setTimeout(()=>{ if(P && P.steps[P.k]===st && P.k < P.steps.length-1){ P.k++; show(); } }, 380);
     }));
     if(P.answered[P.k]){ blanks.forEach(b=>{ b.textContent=b.dataset.a; b.classList.add('shown'); }); done(); pin.querySelector('.gm .'+(P.answered[P.k]==='got'?'got':'miss')).classList.add('sel'); }
   }

@@ -5,11 +5,13 @@ export COURSE
 PY ?= python3
 NODE ?= NODE_PATH=$$(npm root -g):node_modules node
 
-.PHONY: all guide lessons anki occlusion notebooklm check clean help
+.PHONY: all guide lessons anki occlusion kdecks slides notebooklm check clean help
 help:
 	@echo "make guide       build the illustrated guide (out/index.html) + Markdown export"
 	@echo "make lessons     build the Lesson Path app (out/lessons/)"
 	@echo "make anki        build the Anki deck with slide images, diagrams and image occlusion (out/*.apkg)"
+	@echo "make kdecks      build the K-format decks in course.py KDECKS (slides + OCR image occlusion)"
+	@echo "make slides      render every slide image the course refers to, from source/L<n>.pdf"
 	@echo "make notebooklm  one PDF per lecture for NotebookLM (out/notebooklm/)"
 	@echo "make all         everything above"
 	@echo "make check       test the guide and app at desktop and phone widths"
@@ -29,6 +31,14 @@ occlusion: guide
 
 anki: occlusion
 	$(PY) engine/anki/build_apkg.py
+
+slides:
+	$(PY) engine/tools/render_needed_slides.py
+
+kdecks: guide
+	$(NODE) engine/tools/io_lines.js
+	$(PY) -c "import sys; sys.path.insert(0,'engine'); from common import CFG; print(' '.join(sorted({d['io'] for d in getattr(CFG,'KDECKS',[]) if d.get('io')})))" | xargs -n1 -r $(PY) engine/anki/io_slides.py
+	$(PY) engine/anki/build_kdeck.py
 
 notebooklm: guide
 	$(NODE) engine/tools/notebooklm_pdf.js

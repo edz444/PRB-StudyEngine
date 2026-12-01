@@ -76,3 +76,6 @@ Build with genanki (`pip install genanki --break-system-packages`), one Package 
 - Check special characters survive (Greek letters, arrows). Never run sed character classes on UTF-8 files; edit in Python instead.
 
 Deliver the .apkg with SendUserFile. Tell him to import it over the existing deck: same fronts means his cards update in place with no duplicates. Name the tags he can use to drill the confusing-wording cards and the practice-set cards.
+
+## K-format decks and slide-figure occlusion
+For decks added after the first build (earlier midterm lectures redone in this style, new lectures for a final), write cards as Python dicts with `K(lec, c, e, hook, nw, hu, trap, img)` in `anki/<name>.py` and list them in course.py `KDECKS`. `make kdecks` renders the occlusion and packs each deck with the same note types and styling. Image occlusion can use her real slide figures: list targets in `anki/io_slides_<name>.py` (OCR phrases plus a crop that leaves out slide text that would give the answer away), check every front image by eye, and drop a figure whose labels are unreadable or printed elsewhere on the slide. Run `make slides` after a fresh clone so the slide images exist; they are never committed.

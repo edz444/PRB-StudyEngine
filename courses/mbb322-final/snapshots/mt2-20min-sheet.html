@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT2 20-Minute Sheet</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d1d1f;--mute:#5c5c66;--line:#e4e2dc;--hl:#fff1a8;--hlink:#3a3200;--trap:#c0263f;--trapbg:#fde8ec;--hook:#1f6feb;--hookbg:#e6f0ff;--acc:#7a4dd8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121317;--card:#1b1d23;--ink:#ececf1;--mute:#a3a3b0;--line:#2c2f37;--hl:#5a4c00;--hlink:#fff3b0;--trap:#ff8197;--trapbg:#3a1820;--hook:#7fb0ff;--hookbg:#142339;--acc:#b9a0ff}}
+:root[data-theme="dark"]{--bg:#121317;--card:#1b1d23;--ink:#ececf1;--mute:#a3a3b0;--line:#2c2f37;--hl:#5a4c00;--hlink:#fff3b0;--trap:#ff8197;--trapbg:#3a1820;--hook:#7fb0ff;--hookbg:#142339;--acc:#b9a0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mute);font-size:13.5px;margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}
+nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 6px;margin:14px 0}
+h2{font-size:18px;margin:0 0 4px;color:var(--acc)}
+.time{font-size:12px;color:var(--mute);margin-bottom:8px}
+h3{font-size:15px;margin:12px 0 4px}
+ul{margin:4px 0 8px;padding-left:20px}li{margin:3px 0}
+mark{background:var(--hl);color:var(--hlink);padding:0 3px;border-radius:3px;font-weight:600}
+.path{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0 8px;overflow-wrap:anywhere;line-height:1.6}
+.trap,.hook{border-radius:8px;padding:7px 10px;margin:6px 0;font-size:14.5px}
+.trap{background:var(--trapbg);border-left:4px solid var(--trap)}
+.trap b{color:var(--trap)}
+.hook{background:var(--hookbg);border-left:4px solid var(--hook)}
+.hook b{color:var(--hook)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--bg)}
+</style></head><body><div class="wrap">
+<h1>Midterm 2: the 20-minute sheet</h1>
+<p class="sub">Lectures 5 to 11. Yellow means know it cold. Red boxes are traps. Blue boxes are memory hooks. Spend about 3 minutes per lecture.</p>
+<nav><a href="#l5">L5 GPCR</a><a href="#l6">L6 Neurons</a><a href="#l7">L7 Opto</a><a href="#l8">L8 RTK</a><a href="#l9">L9 Cancer I</a><a href="#l10">L10 Cancer II</a><a href="#l11">L11 Cancer III</a><a href="#last">Last look</a></nav>
+
+<section id="l5"><h2>L5 · G protein coupled receptors</h2><div class="time">4 min</div>
+<ul>
+<li>GPCR = <mark>7 transmembrane helices</mark>. Ligand outside, trimeric G protein (α, β, γ) inside.</li>
+<li><mark>Gα-GDP = off. Gα-GTP = on.</mark> Receptor acts as a GEF: it makes Gα swap GDP for GTP. Gα then leaves βγ.</li>
+<li>Gα turns itself off by <mark>hydrolyzing its own GTP</mark> (built-in timer).</li>
+</ul>
+<div class="path">Hormone → GPCR → Gαs-GTP → adenylyl cyclase → ATP to <b>cAMP</b> → PKA (regulatory subunits fall off the catalytic ones) → phosphorylates targets / CREB → genes</div>
+<div class="path">Hormone → GPCR → Gαq-GTP → phospholipase C-β cuts <b>PIP2</b> → <b>IP3</b> (to ER, opens Ca2+ channel) + <b>DAG</b> (stays in membrane) → DAG + Ca2+ turn on <b>PKC</b></div>
+<table><tr><th>Gα type</th><th>What it does</th></tr>
+<tr><td>Gαs</td><td>stimulates adenylyl cyclase, cAMP up</td></tr>
+<tr><td>Gαi</td><td>inhibits adenylyl cyclase, cAMP down; βγ opens K+ channels in heart</td></tr>
+<tr><td>Gαq</td><td>activates PLC-β, IP3 + DAG, Ca2+ up</td></tr>
+<tr><td>Gαt (transducin)</td><td>activates cGMP phosphodiesterase, cGMP down (vision)</td></tr></table>
+<h3>Off switches (her slide question)</h3>
+<ul><li>Hormone unbinds and the receptor desensitizes.</li><li>Gα hydrolyzes GTP to GDP.</li><li><mark>Phosphodiesterase (PDE)</mark> turns cAMP into AMP.</li><li>Ca2+: <mark>a phosphatase</mark> turns IP3 into IP2, and pumps return Ca2+ to the ER and outside.</li></ul>
+<ul>
+<li><mark>Amplification</mark>: one hormone can make thousands of cAMP and millions of product molecules.</li>
+<li>Glycogen in liver/muscle: epinephrine → PKA → <mark>turns ON breakdown and turns OFF synthesis at the same time</mark>. Both point toward more glucose.</li>
+<li>Same cAMP, different job in different tissues (it depends on the cell's own targets).</li>
+<li>Heart: acetylcholine → muscarinic receptor → <mark>Gβγ opens K+ channels</mark> → hyperpolarized, heart slows.</li>
+<li>Vision: light → rhodopsin → transducin → PDE → <mark>cGMP falls → cGMP-gated Na+ channels close → rod hyperpolarizes</mark>.</li>
+<li>Nitric oxide: gas, crosses membranes, activates <mark>guanylyl cyclase → cGMP</mark> → smooth muscle relaxes (vessels widen).</li>
+<li>Agonist copies the hormone. Antagonist blocks the receptor.</li>
+</ul>
+<div class="trap"><b>Trap:</b> cholera toxin locks Gαs ON (no GTP hydrolysis), so cAMP stays high and gut cells pour out salt and water. Pertussis toxin locks Gαi OFF. Both end with cAMP too high.</div>
+<div class="trap"><b>Trap:</b> remove DAG and Ca2+ still rises (IP3 still works), but PKC fails. Remove IP3 and Ca2+ doesn't rise.</div>
+<div class="trap"><b>Trap:</b> in vision, light makes the rod <i>hyperpolarize</i>, not depolarize.</div>
+<div class="hook"><b>Hook:</b> "s" = stimulate, "i" = inhibit, "q" = calcium queue. IP3 is Instantly Pulls calcium; DAG Does All the Gripping on the membrane.</div>
+</section>
+
+<section id="l6"><h2>L6 · Neurons and synapses</h2><div class="time">4 min</div>
+<ul>
+<li>Resting potential about <mark>-70 mV</mark>, set mostly by K+ leaking out through non-gated K+ channels. Na+/K+ pump keeps gradients.</li>
+<li>Na+ inflow is very favorable: <mark>both concentration and charge push Na+ in</mark>.</li>
+</ul>
+<div class="path">Threshold → voltage-gated Na+ channels open → Na+ in → depolarize (spike) → Na+ channels <b>inactivate</b> + delayed K+ channels open → K+ out → repolarize → undershoot → rest</div>
+<table><tr><th>Na+ channel state</th><th>Meaning</th></tr>
+<tr><td>Closed</td><td>ready to open</td></tr><tr><td>Open</td><td>Na+ flows in</td></tr><tr><td>Inactivated</td><td>plugged by the ball and chain, can't open (refractory)</td></tr></table>
+<ul>
+<li><mark>One-way travel = Na+ channels behind are inactivated</mark> (refractory). Not myelin.</li>
+<li>Myelin: Schwann cells (PNS), oligodendrocytes (CNS). Spike jumps node to node = <mark>saltatory conduction</mark>, faster.</li>
+<li>Synapse: spike reaches terminal → <mark>voltage-gated Ca2+ channels open → Ca2+ in → vesicles fuse</mark> (SNAREs) → neurotransmitter released.</li>
+<li>Excitatory (glutamate, ACh at NMJ) opens cation channels → depolarize. Inhibitory (GABA, glycine) opens Cl- channels → hyperpolarize.</li>
+</ul>
+<h3>Nerve to muscle: 5 channels in order</h3>
+<div class="path">1 voltage-gated Ca2+ (nerve terminal) → 2 ACh receptor, ligand-gated cation (muscle) → 3 voltage-gated Na+ (muscle membrane) → 4 voltage sensor in T-tubule → 5 Ca2+ release channel in SR</div>
+<div class="path">Ca2+ binds <b>troponin</b> → troponin moves <b>tropomyosin</b> off actin's binding sites → myosin binds actin and pulls → filaments slide → contraction. Pump Ca2+ back into SR → relax.</div>
+<ul><li>Sarcomere shortens; actin and myosin filaments stay the same length (sliding filament).</li></ul>
+<div class="trap"><b>Trap:</b> Ca2+ binds troponin, never tropomyosin directly.</div>
+<div class="trap"><b>Trap:</b> block K+ channels → slow return to rest, spike lasts longer. Stimulate the middle of an axon → spikes go both ways.</div>
+<div class="trap"><b>Trap:</b> acetylcholinesterase removes ACh. Block it and the muscle stays stimulated.</div>
+<div class="hook"><b>Hook:</b> Na+ is the gas pedal, K+ is the brake, inactivation is the cooldown timer.</div>
+</section>
+
+<section id="l7"><h2>L7 · Optogenetics</h2><div class="time">2 min</div>
+<ul>
+<li>Started with <mark>Chlamydomonas</mark>, a green alga that swims toward light (phototaxis) using its <mark>eyespot</mark>.</li>
+<li><mark>Channelrhodopsin-2 (ChR2)</mark>: a light-gated cation channel. Its chromophore is <mark>retinal</mark>. Blue light (about 470 nm) → retinal changes shape (all-trans to 13-cis) → channel opens → cations in → neuron depolarizes and fires.</li>
+<li><mark>2005</mark>: ChR2 put into mammalian neurons, and light pulses made them fire spikes in milliseconds. That's the birth of optogenetics.</li>
+<li>Into animals: a viral vector carries the gene, a <mark>cell-type-specific promoter</mark> limits it to chosen neurons, and an optical fiber delivers light.</li>
+<li>Toolbox: ChR2 (blue) = <mark>turn ON</mark>. Halorhodopsin (Cl- pump, yellow) or archaerhodopsin (H+ pump) = <mark>turn OFF</mark> by hyperpolarizing.</li>
+</ul>
+<div class="trap"><b>Trap:</b> ChR2 is a channel, not a pump. Halorhodopsin is a pump that moves Cl- in.</div>
+<div class="hook"><b>Hook:</b> Blue means go, yellow means stop.</div>
+</section>
+
+<section id="l8"><h2>L8 · Receptor tyrosine kinases</h2><div class="time">4 min</div>
+<div class="path">Ligand → RTK monomers <b>dimerize</b> → kinases <b>cross-phosphorylate</b> tyrosines (activation lip moves) → phosphotyrosines dock SH2/PTB proteins</div>
+<div class="path">P-Tyr ← <b>GRB2</b> (SH2 binds P-Tyr, SH3 holds Sos) → <b>Sos</b> (GEF) at membrane → <b>Ras</b>-GDP to Ras-GTP → <b>Raf</b> (MAPKKK) → <b>MEK</b> (MAPKK) → <b>ERK</b> (MAPK) → nucleus → TFs → genes (growth, division)</div>
+<ul>
+<li><mark>SH2 binds phosphotyrosine. SH3 binds proline-rich sequences.</mark></li>
+<li>Ras: small monomeric GTPase on the membrane. <mark>GEF (Sos) turns on; GAP turns off</mark> by speeding GTP hydrolysis.</li>
+<li>Constitutively active Ras: point mutation like <mark>Gly12</mark> that stops GTP hydrolysis even with GAP. Stuck on.</li>
+<li>RTKs turned off by <mark>endocytosis and lysosomal degradation</mark> (swallow and digest), plus phosphatases.</li>
+<li>Scaffold proteins hold kinases of one pathway together to <mark>prevent crosstalk</mark>.</li>
+<li>FRET tracks Ras activation in live cells: two fluorescent tags glow differently when close.</li>
+</ul>
+<h3>Fly eye (R7)</h3>
+<div class="path">Boss on R8 → Sevenless RTK on R7 precursor → Ras → MAPK → becomes R7. No Boss/Sevenless → cone cell, no R7.</div>
+<ul><li>Constitutively active Ras rescues a Sevenless mutant: R7 forms. That proves <mark>Ras is downstream of the RTK</mark>.</li></ul>
+<h3>Growth cones and ephrin</h3>
+<ul>
+<li>Rho GTPases control actin: <mark>Rac = lamellipodia, Cdc42 = filopodia, Rho = stress fibers / contraction</mark>.</li>
+<li>Retinotopic map: neighbor cells in the retina connect to neighbors in the tectum.</li>
+<li>Ephrin (on target cell) binds Eph receptor (an RTK on the growth cone) → <mark>Ephexin (a GEF) activates RhoA → actin contracts → growth cone collapses</mark>, so the axon is repelled.</li>
+</ul>
+<div class="trap"><b>Trap:</b> ephrin is the ligand, Eph is the receptor. Ephrin signaling repels, it doesn't attract.</div>
+<div class="hook"><b>Hook:</b> "Rich Rats Make Easy money" = Ras → Raf → MEK → ERK. Each kinase phosphorylates the next.</div>
+</section>
+
+<section id="l9"><h2>L9 · Cancer I: what a cancer cell is</h2><div class="time">3 min</div>
+<ul>
+<li>Two defining properties: <mark>divides without control</mark> and <mark>invades other tissues</mark>.</li>
+<li>Benign = stays put, encapsulated. Malignant = invades, can spread (metastasis).</li>
+<li>Names: <mark>carcinoma = epithelial</mark> (most common, since epithelia divide constantly), sarcoma = connective tissue/muscle, leukemia/lymphoma = blood and immune cells.</li>
+<li>In a dish: cancer cells lose <mark>contact inhibition</mark>, grow without anchorage, need less growth factor, pile up into foci.</li>
+<li><mark>Warburg effect</mark>: cancer cells use glycolysis even with oxygen, which feeds building blocks for growth.</li>
+<li>Mutant IDH makes <mark>2-hydroxyglutarate</mark> (an oncometabolite) that changes DNA and histone methylation.</li>
+<li>Normal cells stop dividing when telomeres get short (<mark>replicative senescence</mark>). Cancer cells turn on <mark>telomerase</mark>.</li>
+<li><mark>Clonal origin</mark>: a tumor comes from one cell (e.g. one X stays inactive across every tumor cell).</li>
+<li><mark>Multi-hit model</mark>: several mutations needed; cancer risk climbs steeply with age.</li>
+<li>Genetic instability speeds up collecting more mutations.</li>
+<li>Angiogenesis: tumors past about 1-2 mm need blood vessels. <mark>Low O2 → HIF-1 stabilized → VEGF made → new vessels grow</mark>.</li>
+<li>Tumor microenvironment: normal stromal and immune cells around the tumor help it.</li>
+</ul>
+<div class="trap"><b>Trap:</b> the cancer cells that kill are usually the metastases, not the first tumor.</div>
+<div class="trap"><b>Trap:</b> HIF is broken down when oxygen is normal. Low oxygen lets it build up.</div>
+</section>
+
+<section id="l10"><h2>L10 · Cancer II: causes and cancer genes</h2><div class="time">3 min</div>
+<ul>
+<li>Mutagen changes DNA. Carcinogen causes cancer. <mark>Most carcinogens are mutagens</mark>, but some act without changing DNA (non-genotoxic, like promoters that boost division).</li>
+<li><mark>Ames test</mark>: His- Salmonella. A mutagen reverts it so it grows without histidine. <mark>Liver extract added</mark> because some chemicals only become mutagens after liver enzymes act on them.</li>
+<li>Indirect carcinogens: harmless until <mark>cytochrome P450</mark> activates them (e.g. benzo[a]pyrene).</li>
+<li>Radiation: UV makes <mark>thymine dimers</mark>; ionizing radiation makes double-strand breaks.</li>
+<li>Viruses (HPV, hepatitis B) and bacteria (H. pylori) can cause cancer.</li>
+<li><mark>Proto-oncogene</mark> = normal growth gene. <mark>Oncogene</mark> = overactive mutant. One mutant copy is enough (dominant, gain of function).</li>
+<li>Ways to activate: point mutation, amplification, chromosome swap, viral insertion.</li>
+<li>v-src came from c-src: <mark>a retrovirus picked up the normal gene</mark>, then it mutated.</li>
+<li>First human oncogene: <mark>Ras</mark>, found by putting tumor DNA into mouse 3T3 cells and seeing foci.</li>
+<li>Most oncogenes sit in growth-signaling pathways.</li>
+<li>c-Src has an <mark>internal off switch</mark>: phosphorylated Tyr527 binds its own SH2 and folds it shut. v-Src lacks it, so it's always on.</li>
+<li><mark>Bcr-Abl</mark>: chromosome 9 and 22 swap (Philadelphia chromosome) → fused, always-on Abl kinase → chronic myelogenous leukemia. <mark>Gleevec</mark> blocks the ATP site of Bcr-Abl.</li>
+<li>JAK-STAT: cytokine receptor (no kinase of its own) → JAK kinases attached → phosphorylate the receptor → STATs dock (SH2), get phosphorylated, dimerize, go to the nucleus. Example: <mark>erythropoietin (EPO) → red blood cells</mark>.</li>
+</ul>
+<div class="trap"><b>Trap:</b> cytokine receptors are not RTKs. The kinase is JAK, a separate protein.</div>
+<div class="hook"><b>Hook:</b> c = cellular (came first), v = viral (the stolen copy).</div>
+</section>
+
+<section id="l11"><h2>L11 · Cancer III: brakes and pathways</h2><div class="time">4 min</div>
+<table><tr><th></th><th>Oncogene (gas pedal)</th><th>Tumor suppressor (brake)</th></tr>
+<tr><td>Mutation</td><td>gain of function</td><td>loss of function</td></tr>
+<tr><td>Copies hit</td><td><mark>one</mark> (dominant)</td><td><mark>both</mark> (recessive at cell level)</td></tr>
+<tr><td>Pattern in tumors</td><td>same few spots hit (hotspots)</td><td>hits scattered all over, many truncations</td></tr></table>
+<ul>
+<li><mark>Knudson two-hit</mark> (retinoblastoma): inherited form = one bad copy born in every cell, needs one more hit → both eyes, early. Sporadic = needs two hits in the same cell → one eye, later.</li>
+<li>How the second copy is lost (<mark>loss of heterozygosity</mark>): new mutation, chromosome loss, mitotic recombination, gene conversion, or <mark>epigenetic silencing</mark> (promoter methylation shuts off a normal gene, no DNA sequence change).</li>
+<li>Jobs of tumor suppressors: inhibit division (Rb), stop the cycle at checkpoints (p53), trigger apoptosis, repair DNA, and hold cells together (E-cadherin).</li>
+</ul>
+<h3>Wnt pathway</h3>
+<div class="path">No Wnt: destruction complex (APC, axin, GSK3) phosphorylates <b>β-catenin</b> → degraded.<br>Wnt on: Frizzled + LRP → destruction complex off → β-catenin builds up → nucleus → with TCF turns on growth genes.</div>
+<ul><li>Wnt proteins carry a <mark>lipid (fat) tag</mark>, so they stay close to cells. Found in flies (wingless) and mice (int-1). <mark>APC is a tumor suppressor</mark>; lose it → β-catenin always high (colon cancer).</li></ul>
+<h3>TGF-β pathway</h3>
+<div class="path">TGF-β → type II receptor phosphorylates type I (Ser/Thr kinases) → type I phosphorylates <b>R-Smad</b> → <b>NLS exposed</b> → joins <b>Smad4</b> → importin → nucleus → binds DNA with a partner TF (e.g. TFE3) → genes like p15 that stop division</div>
+<ul><li>TGF-β normally <mark>stops epithelial cells from dividing</mark>. Lose the receptor or Smad4 → cells escape the brake.</li>
+<li>FOP: a BMP receptor that won't turn off → muscle and tissue turn into bone.</li></ul>
+<h3>Drivers vs passengers</h3>
+<ul><li><mark>Drivers</mark> = hit again and again across many tumors (a small set of genes) and give growth advantage. <mark>Passengers</mark> = random, no effect.</li>
+<li>Drivers cluster in <mark>a handful of pathways</mark>.</li></ul>
+<h3>Colon cancer order</h3>
+<div class="path">Normal → <b>APC</b> lost → small polyp → <b>K-Ras</b> activated → larger adenoma → <b>p53</b> lost (+ others) → carcinoma → metastasis</div>
+<div class="trap"><b>Trap:</b> Ras is an oncogene (one copy). APC and p53 are tumor suppressors (both copies).</div>
+<div class="hook"><b>Hook:</b> "A Real Problem" = APC, Ras, p53, in order.</div>
+</section>
+
+<section id="last"><h2>Last look, right before you walk in</h2>
+<ul>
+<li>GTP = on, GDP = off. <mark>GEFs turn on, GAPs turn off</mark>. Works for Gα and Ras.</li>
+<li>Kinases add phosphates. Phosphatases remove them. PDE breaks down cAMP/cGMP.</li>
+<li>Gαs cAMP. Gαq IP3/DAG/Ca2+. Gαt vision (cGMP down).</li>
+<li>Na+ in = spike. K+ out = back to rest. <mark>Inactivated Na+ channels = one direction</mark>.</li>
+<li>Ca2+ → vesicle release at the synapse. Ca2+ → troponin in muscle.</li>
+<li>ChR2 + blue light = fire. Halorhodopsin + yellow = silence.</li>
+<li>RTK → GRB2 → Sos → Ras → Raf → MEK → ERK.</li>
+<li>Ephrin → Eph → Ephexin → RhoA → collapse.</li>
+<li>HIF → VEGF → vessels. Telomerase on. Warburg.</li>
+<li>Oncogene one copy. Tumor suppressor two copies.</li>
+<li>Smad: phosphorylation exposes the NLS.</li>
+</ul>
+<div class="hook"><b>On the exam:</b> for "what happens if X is blocked" questions, find X in the pathway, then say whether the signal stays on or never starts, and name the end result.</div>
+</section>
+</div></body></html>
+
+</body></html>

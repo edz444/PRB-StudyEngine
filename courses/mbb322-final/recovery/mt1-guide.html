@@ -1,0 +1,685 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MBB 322 Exam Study Guide</title>
+<style>
+/* Layout: detailed long-form study guide; sticky top nav; teal prose, orange memory-hook cards, bordered connection cards, amber exam-trap cards */
+:root{
+  --bg:#f4f2ec; --surface:#ffffff; --surface-2:#f8f7f2;
+  --ink:#1b2220; --muted:#5c6763; --line:#e3dfd6;
+  --accent:#0e7490; --accent-soft:#dcedf1;
+  --hook:#c2410c; --hook-soft:#fbe7db;
+  --link:#b45309; --link-soft:#f5ead5;
+  --shadow:0 1px 2px rgba(27,34,32,.06),0 2px 10px rgba(27,34,32,.05);
+  --serif:"Fraunces","Iowan Old Style",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12181a; --surface:#1b2225; --surface-2:#202a2d;
+  --ink:#eef2f1; --muted:#9aa8a5; --line:#2c3639;
+  --accent:#4cc3d6; --accent-soft:#102f37;
+  --hook:#f08a53; --hook-soft:#3a2013;
+  --link:#e0a44a; --link-soft:#33260f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 12px rgba(0,0,0,.25);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#12181a; --surface:#1b2225; --surface-2:#202a2d;
+  --ink:#eef2f1; --muted:#9aa8a5; --line:#2c3639;
+  --accent:#4cc3d6; --accent-soft:#102f37;
+  --hook:#f08a53; --hook-soft:#3a2013;
+  --link:#e0a44a; --link-soft:#33260f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 12px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.62;-webkit-font-smoothing:antialiased;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding-inline:18px;padding-block:0 72px}
+
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navinner{max-width:720px;margin:0 auto;padding:10px 18px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.navinner .brand{font-family:var(--serif);font-weight:600;font-size:.95rem;margin-right:4px}
+.navinner a{font-size:.76rem;color:var(--muted);text-decoration:none;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap;transition:.12s}
+.navinner a:hover{border-color:var(--accent);color:var(--accent)}
+
+header.hero{padding-block:30px 10px}
+h1{font-family:var(--serif);font-weight:600;font-size:2rem;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--muted);font-size:1rem;margin:0}
+
+h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.01em;margin:44px 0 4px;text-wrap:balance;scroll-margin-top:80px}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--accent);margin:0}
+h3{font-family:var(--sans);font-weight:700;font-size:1.1rem;margin:28px 0 6px;color:var(--ink);scroll-margin-top:80px}
+h4{font-family:var(--sans);font-weight:700;font-size:.98rem;margin:18px 0 4px;color:var(--accent)}
+p{margin:10px 0}
+b,strong{font-weight:700}
+.term{font-weight:700;color:var(--ink)}
+.def{color:var(--muted);font-style:italic}
+ul{margin:10px 0;padding-left:20px}
+li{margin:6px 0}
+hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+
+.hook{background:var(--hook-soft);border-radius:12px;padding:12px 15px;margin:14px 0;font-size:.92rem;line-height:1.55}
+.hook .lab{display:inline-block;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--hook);margin-right:6px}
+.connect{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:13px 16px;margin:16px 0;box-shadow:var(--shadow);font-size:.92rem}
+.connect .lab{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--accent);margin-bottom:5px}
+.trap{background:var(--link-soft);border-radius:10px;padding:12px 15px;margin:14px 0;font-size:.92rem}
+.trap .lab{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--link);margin-right:6px}
+.prof{background:var(--accent-soft);border-radius:10px;padding:12px 15px;margin:14px 0;font-size:.92rem}
+.prof .lab{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--accent);margin-right:6px}
+
+.big-picture{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;box-shadow:var(--shadow)}
+.big-picture h3{margin-top:0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.84rem;font-weight:600}
+.chain .step{background:var(--accent-soft);color:var(--accent);padding:5px 10px;border-radius:8px}
+.chain .arr{color:var(--muted)}
+
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:420px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+td b{color:var(--accent)}
+
+.cheat{background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.cheat h3{margin-top:0}
+.cheat ul{list-style:none;padding:0}
+.cheat li{padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.cheat li:last-child{border-bottom:none}
+.cheat .k{font-weight:700;color:var(--hook)}
+
+.fig{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;box-shadow:var(--shadow)}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;color:var(--ink)}
+.fig figcaption{font-size:.8rem;color:var(--muted);margin-top:8px;text-align:center;line-height:1.5}
+.s-slab{fill:var(--surface-2);stroke:var(--line)}
+.s-card{fill:var(--surface-2);stroke:var(--line)}
+.s-head{fill:var(--accent)}
+.s-head2{fill:var(--muted)}
+.s-key{fill:var(--hook)}
+.s-keyst{stroke:var(--hook)}
+.s-accent{fill:var(--accent)}
+.s-accentst{stroke:var(--accent)}
+.s-line{stroke:var(--line)}
+.s-mut{stroke:var(--muted)}
+.s-fillnone{fill:none}
+.s-t{fill:var(--ink);font-family:var(--sans);font-size:12px;font-weight:600}
+.s-ts{fill:var(--muted);font-family:var(--sans);font-size:11px}
+.s-tk{fill:var(--hook);font-family:var(--sans);font-size:11px;font-weight:700}
+.s-ta{fill:var(--accent);font-family:var(--sans);font-size:11px;font-weight:700}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:40px;line-height:1.6}
+@media (max-width:480px){h1{font-size:1.6rem}h2{font-size:1.3rem}body{font-size:14.5px}}
+</style>
+
+<nav class="top"><div class="navinner">
+  <span class="brand">Study Guide</span>
+  <a href="#big">Big picture</a>
+  <a href="#l1">1 · Membranes</a>
+  <a href="#l2">2 · ECM</a>
+  <a href="#l3">3 · Junctions</a>
+  <a href="#l4">4 · Signaling</a>
+  <a href="#cheat">Cheat sheet</a>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <h1>MBB 322 Exam Study Guide</h1>
+  <p class="lede">Lectures 1–4 at full detail, explained from zero. Every term defined, every fact covered, the professor's own emphasis flagged, and a memory hook for anything easy to forget.</p>
+</header>
+
+<!-- ============ BIG PICTURE ============ -->
+<section id="big">
+<p class="eyebrow">Start here</p>
+<h2>The one story that ties it all together</h2>
+<p>This whole unit is a single journey that moves <b>outward from the cell</b>, one step at a time. Remember the journey and you'll always know where a topic sits and why it comes next.</p>
+<div class="big-picture">
+  <h3>The journey, in four steps</h3>
+  <div class="chain">
+    <span class="step">1. The wall of the cell</span><span class="arr">→</span>
+    <span class="step">2. The stuff outside cells</span><span class="arr">→</span>
+    <span class="step">3. How cells hook together</span><span class="arr">→</span>
+    <span class="step">4. How cells talk</span>
+  </div>
+  <p style="margin-bottom:0"><b>L1 Membranes</b> = the wall around every cell. <b>L2 ECM</b> = the material cells sit in, just outside. <b>L3 Junctions</b> = the rivets and seals connecting cells to each other and to that material. <b>L4 Signaling</b> = how cells send messages across all of it. Each lecture literally starts where the last one stopped.</p>
+</div>
+<div class="connect"><span class="lab">Four threads that run through every lecture</span>
+Spot these and the material stops being a pile of separate facts:
+<ul style="margin-bottom:0">
+<li><b>"Inside = outside" topology.</b> The inside (lumen) of the ER, Golgi, and vesicles is the same space as the <em>outside</em> of the cell. Explains sugar placement, protein orientation, and GPI anchors.</li>
+<li><b>Many weak things = one strong thing.</b> One bond is weak; hundreds together are strong. True for the membrane holding together, cadherins gluing cells, and signal amplification.</li>
+<li><b>Anchors and adaptors.</b> Greasy lipid tags pin proteins to membranes, and proteins almost never grab the cytoskeleton directly — there's always a middle-man adaptor.</li>
+<li><b>Every ON has an OFF.</b> Kinase/phosphatase, GEF/GAP, make-cAMP/destroy-cAMP, receptor shutdown. Whatever a cell switches on, it can switch off.</li>
+</ul></div>
+<div class="prof"><span class="lab">How she asks</span> Lots of her questions are "which statement is FALSE/INCORRECT," application scenarios where you combine ideas, and "reason it out, don't memorize the number" tables. This guide flags her emphasis in these blue boxes so you study the right things.</div>
+</section>
+
+<hr>
+
+<!-- ============ LECTURE 1 ============ -->
+<section id="l1">
+<p class="eyebrow">Lecture 1</p>
+<h2>Membranes — the wall around the cell</h2>
+
+<div class="prof"><span class="lab">She emphasized</span> By total area, the <b>rough ER is the biggest membrane in the cell</b> — not the plasma membrane, which is what most people guess. She compared a <b>liver cell</b> (lots of metabolism) with a <b>pancreatic exocrine cell</b> (a secretory cell): the secretory cell is packed with rough ER to make and export protein, so it has several times more of it. "How much membrane depends on the cell."</div>
+
+<h3>What a membrane actually is</h3>
+<p>A <span class="term">membrane</span> is a double layer (a <span class="term">bilayer</span>) of fat molecules, about <b>5 nanometres</b> thick (a nanometre = a billionth of a metre — unimaginably thin). Picture two rows of tadpoles kissing tail-to-tail: round <b>heads</b> point outward toward water, greasy <b>tails</b> hide in the middle.</p>
+<p>Why that shape? Each fat is <span class="term">amphipathic</span> — <span class="def">one end loves water (hydrophilic head), the other fears it (hydrophobic tails).</span> In water, tails hide inward, heads face out. This happens <b>spontaneously</b>, no help needed.</p>
+<div class="hook"><span class="lab">Hook</span> Amphipathic = "amphibian," happy in water AND out. That split personality is the one reason membranes form.</div>
+<figure class="fig"><svg viewBox="0 0 520 180" role="img" aria-label="A lipid bilayer: two rows of lipids, round heads facing water on both sides, greasy tails hidden in the middle, about 5 nanometres thick."><rect x="24" y="40" width="472" height="100" rx="8" class="s-slab" opacity="0.5"/><text class="s-ts" x="24" y="20">WATER (outside the cell)</text><circle cx="46" cy="52" r="9" class="s-head"/><line x1="43" y1="59" x2="43" y2="82" class="s-mut" stroke-width="1.6"/><line x1="49" y1="59" x2="49" y2="82" class="s-mut" stroke-width="1.6"/><circle cx="98" cy="52" r="9" class="s-head"/><line x1="95" y1="59" x2="95" y2="82" class="s-mut" stroke-width="1.6"/><line x1="101" y1="59" x2="101" y2="82" class="s-mut" stroke-width="1.6"/><circle cx="150" cy="52" r="9" class="s-head"/><line x1="147" y1="59" x2="147" y2="82" class="s-mut" stroke-width="1.6"/><line x1="153" y1="59" x2="153" y2="82" class="s-mut" stroke-width="1.6"/><circle cx="202" cy="52" r="9" class="s-head"/><line x1="199" y1="59" x2="199" y2="82" class="s-mut" stroke-width="1.6"/><line x1="205" y1="59" x2="205" y2="82" class="s-mut" stroke-width="1.6"/><circle cx="254" cy="52" r="9" class="s-head"/><line x1="251" y1="59" x2="251" y2="82" class="s-mut" stroke-width="1.6"/><line x1="257" y1="59" x2="257" y2="82" class="s-mut" stroke-width="1.6"/><circle cx="306" cy="52" r="9" class="s-head"/><line x1="303" y1="59" x2="303" y2="82" class="s-mut" stroke-width="1.6"/><line x1="309" y1="59" x2="309" y2="82" class="s-mut" stroke-width="1.6"/><circle cx="358" cy="52" r="9" class="s-head"/><line x1="355" y1="59" x2="355" y2="82" class="s-mut" stroke-width="1.6"/><line x1="361" y1="59" x2="361" y2="82" class="s-mut" stroke-width="1.6"/><circle cx="410" cy="52" r="9" class="s-head"/><line x1="407" y1="59" x2="407" y2="82" class="s-mut" stroke-width="1.6"/><line x1="413" y1="59" x2="413" y2="82" class="s-mut" stroke-width="1.6"/><circle cx="462" cy="52" r="9" class="s-head"/><line x1="459" y1="59" x2="459" y2="82" class="s-mut" stroke-width="1.6"/><line x1="465" y1="59" x2="465" y2="82" class="s-mut" stroke-width="1.6"/><circle cx="46" cy="128" r="9" class="s-head"/><line x1="43" y1="121" x2="43" y2="98" class="s-mut" stroke-width="1.6"/><line x1="49" y1="121" x2="49" y2="98" class="s-mut" stroke-width="1.6"/><circle cx="98" cy="128" r="9" class="s-head"/><line x1="95" y1="121" x2="95" y2="98" class="s-mut" stroke-width="1.6"/><line x1="101" y1="121" x2="101" y2="98" class="s-mut" stroke-width="1.6"/><circle cx="150" cy="128" r="9" class="s-head"/><line x1="147" y1="121" x2="147" y2="98" class="s-mut" stroke-width="1.6"/><line x1="153" y1="121" x2="153" y2="98" class="s-mut" stroke-width="1.6"/><circle cx="202" cy="128" r="9" class="s-head"/><line x1="199" y1="121" x2="199" y2="98" class="s-mut" stroke-width="1.6"/><line x1="205" y1="121" x2="205" y2="98" class="s-mut" stroke-width="1.6"/><circle cx="254" cy="128" r="9" class="s-head"/><line x1="251" y1="121" x2="251" y2="98" class="s-mut" stroke-width="1.6"/><line x1="257" y1="121" x2="257" y2="98" class="s-mut" stroke-width="1.6"/><circle cx="306" cy="128" r="9" class="s-head"/><line x1="303" y1="121" x2="303" y2="98" class="s-mut" stroke-width="1.6"/><line x1="309" y1="121" x2="309" y2="98" class="s-mut" stroke-width="1.6"/><circle cx="358" cy="128" r="9" class="s-head"/><line x1="355" y1="121" x2="355" y2="98" class="s-mut" stroke-width="1.6"/><line x1="361" y1="121" x2="361" y2="98" class="s-mut" stroke-width="1.6"/><circle cx="410" cy="128" r="9" class="s-head"/><line x1="407" y1="121" x2="407" y2="98" class="s-mut" stroke-width="1.6"/><line x1="413" y1="121" x2="413" y2="98" class="s-mut" stroke-width="1.6"/><circle cx="462" cy="128" r="9" class="s-head"/><line x1="459" y1="121" x2="459" y2="98" class="s-mut" stroke-width="1.6"/><line x1="465" y1="121" x2="465" y2="98" class="s-mut" stroke-width="1.6"/><text class="s-ts" x="24" y="172">WATER (inside / cytosol)</text><text class="s-ta" x="300" y="20">heads = love water</text><line x1="430" y1="26" x2="470" y2="46" stroke="var(--accent)" stroke-width="1.6" fill="none"/><polygon points="470.0,46.0 463.0,45.7 465.6,40.6" fill="var(--accent)"/><text class="s-tk" x="150" y="94">tails = hide from water</text><line x1="505" y1="40" x2="505" y2="140" class="s-mut" stroke-width="1.4"/><line x1="501" y1="40" x2="509" y2="40" class="s-mut" stroke-width="1.4"/><line x1="501" y1="140" x2="509" y2="140" class="s-mut" stroke-width="1.4"/><text class="s-t" x="486" y="95" transform="rotate(90 486 95)">~5 nm</text></svg><figcaption>The basic bilayer: two rows of lipids kissing tail-to-tail. Heads point out toward water on both sides; greasy tails hide in the middle. The whole thing is only ~5 nm thick.</figcaption></figure>
+
+<h4>The four jobs of a membrane</h4>
+<ul>
+<li><b>Compartmentalization</b> — walls off the cell and divides it into rooms (organelles) so different chemistry runs separately.</li>
+<li><b>Scaffold</b> — gives enzymes and signaling complexes a surface to bolt onto, so parts aren't floating around randomly.</li>
+<li><b>Selective permeability barrier</b> — blocks most things; everything (ions, glucose, amino acids) needs its own transporter to cross. Only small hydrophobic molecules slip through.</li>
+<li><b>Respond to signals</b> — holds receptors that detect the outside and trigger responses inside.</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> A membrane is a building: rooms (compartments), walls to bolt things to (scaffold), a bouncer (barrier), doorbells (signals).</div>
+
+<h3>The fluid mosaic model + asymmetry</h3>
+<p>The <span class="term">fluid mosaic model</span> = a fluid sea of lipids with proteins floating in it. <b>Fluid</b> = things slide around sideways; <b>mosaic</b> = a patchwork of different proteins, like croutons in soup.</p>
+<p>The two halves (leaflets) aren't identical twins — this is <span class="term">asymmetry</span>. The <b>cytosolic</b> leaflet faces the inside of the cell; the <b>exoplasmic</b> leaflet faces away (outside world, or an organelle's inner pocket/lumen). They carry different lipids AND different proteins.</p>
+<div class="hook"><span class="lab">Hook</span> Fluid = flows like a lava lamp; mosaic = proteins scattered like croutons. Cyto = faces the inside soup; exo = faces the exit.</div>
+
+<h3>The three families of membrane lipid</h3>
+<h4>1 · Phosphoglycerides (the most common)</h4>
+<p>Built on a 3-carbon <b>glycerol</b> spine: two carbons hold greasy <b>fatty-acid tails</b>, the third holds a <b>phosphate</b> + head group (joined by a <span class="term">phosphodiester bond</span>). Two tails + one head = amphipathic.</p>
+<p>The three common head groups: phosphatidyl<b>ethanolamine</b> (PE), phosphatidyl<b>serine</b> (PS), phosphatidyl<b>choline</b> (PC). Only <b>PS carries a charge — negative (−1)</b>; PE and PC are neutral (0).</p>
+<div class="hook"><span class="lab">Hook</span> Glycerol E-shape: TWO greasy tails + ONE phosphate head. Heads = "Please Stop Cheating" (PE, PS, PC). PS = Pretty Salty = the charged (negative) one.</div>
+
+<h4>PI — the rare signaling lipid</h4>
+<p><span class="term">PI (phosphatidylinositol)</span> is a minor phosphoglyceride (a few %) but important in signaling. Its six-carbon <b>inositol</b> ring gets phosphate tags added by <b>kinases</b> and removed by <b>phosphatases</b>. Tagged PI either acts as a <b>docking site</b> (a landing pad for signaling proteins) or gets cut to release <b>IP3</b> (a messenger). PI sits on the <b>inner (cytosolic)</b> face, where its partners are.</p>
+<div class="trap"><span class="lab">Exam trap</span> PI can NEVER be net positive — phosphates are negative, so a phosphorylated lipid is negative or neutral. (This is a real practice-exam "which is FALSE" answer.)</div>
+<div class="connect"><span class="lab">Connects forward</span> PI is your first taste of Lecture 4 — "where there's a kinase, there's a phosphatase" and "docking sites" both come back as core signaling ideas.</div>
+
+<h4>2 · Sphingolipids</h4>
+<p>Built on a <b>sphingosine</b> backbone (a long-chain amino alcohol) instead of glycerol, plus a fatty-acid tail and a head group.</p>
+<ul>
+<li>Cap it with <b>phosphocholine</b> → <b>sphingomyelin</b> (insulates nerves). It has a phosphate, so it's a phospholipid.</li>
+<li>Cap it with <b>sugar</b> → <b>glycolipid</b>. One sugar = <b>cerebroside</b>; several branched sugars = <b>ganglioside</b> (often negatively charged).</li>
+</ul>
+<p><b>Glycolipid jobs:</b> protect the membrane against harsh conditions, bind ions (when charged), and help cells stick together — their sugars are read by <b>lectins</b> (<span class="def">sugar-grabbing proteins</span>).</p>
+<div class="hook"><span class="lab">Hook</span> Sphingosine = the spine of sphingolipids. Sphingomyelin wraps your nerve "wires." One sugar = cerebroside (brain); many = ganglioside (a "gang" of sugars). Lectin = "lick-tin," licks sugar.</div>
+
+<h4>Phospholipids, defined</h4>
+<p><span class="term">Phospholipid</span> = any membrane lipid with a <b>phosphate head</b>. That umbrella covers the glycerol-based phosphoglycerides AND the sphingosine-based sphingomyelin.</p>
+<div class="hook"><span class="lab">Hook</span> Got a phosphate on your head? You're a phospholipid. (Includes sphingomyelin.)</div>
+
+<h4>3 · Sterols</h4>
+<p>Four fused rings + a tiny polar <b>–OH</b> head + a greasy tail. The animal version is <b>cholesterol</b> (fungi use ergosterol, plants stigmasterol).</p>
+<div class="prof"><span class="lab">She emphasized — statin backstory</span> <b>Statins</b> lower cholesterol by blocking <b>HMG-CoA reductase</b>, the rate-limiting enzyme of cholesterol synthesis. They were first found as a <em>fungus-killer</em>; because yeast make ergosterol through a nearly identical pathway, the drug also blocks the human enzyme. Her point: "the importance of basic research" — 20–30 years of basic science turned into a blockbuster drug.</div>
+
+<h3>Sugars face out, and WHY (topology)</h3>
+<p>Glycolipid/glycoprotein sugars are added in the <b>Golgi lumen</b>, which is topologically the same space as the <b>outside</b> of the cell. So sugars always end up facing out.</p>
+<div class="connect"><span class="lab">The topology rule (use it everywhere)</span> The inside (lumen) of the ER, Golgi, and vesicles = the outside of the cell. Imagine turning a sock inside-out: the inner surface becomes the outer one. This explains sugar placement here, protein orientation below, GPI anchors below, and it reappears in L2 and L3.</div>
+<figure class="fig"><svg viewBox="0 0 540 190" role="img" aria-label="A vesicle whose inside lumen carries sugars; when it fuses with the plasma membrane the lumen becomes the outside, so the sugars end up facing out and orientation never flips."><circle cx="110" cy="95" r="48" class="s-fillnone s-accentst" fill="none" stroke-width="6"/><circle cx="168" cy="95" r="4" class="s-key"/><circle cx="151" cy="136" r="4" class="s-key"/><circle cx="110" cy="153" r="4" class="s-key"/><circle cx="69" cy="136" r="4" class="s-key"/><circle cx="52" cy="95" r="4" class="s-key"/><circle cx="69" cy="54" r="4" class="s-key"/><circle cx="110" cy="37" r="4" class="s-key"/><circle cx="151" cy="54" r="4" class="s-key"/><text class="s-ts" x="78" y="99">lumen</text><text class="s-tk" x="60" y="165">sugars face the lumen</text><line x1="175" y1="95" x2="245" y2="95" stroke="var(--muted)" stroke-width="2" fill="none"/><polygon points="245.0,95.0 238.6,97.9 238.6,92.1" fill="var(--muted)"/><text class="s-ts" x="185" y="86">fuses</text><rect x="275" y="70" width="250" height="20" class="s-slab"/><text class="s-ts" x="300" y="40">OUTSIDE of cell</text><text class="s-ts" x="300" y="130">INSIDE / cytosol</text><circle cx="295" cy="60" r="4" class="s-key"/><line x1="295" y1="64" x2="295" y2="70" class="s-keyst" stroke-width="1.5"/><circle cx="323" cy="60" r="4" class="s-key"/><line x1="323" y1="64" x2="323" y2="70" class="s-keyst" stroke-width="1.5"/><circle cx="351" cy="60" r="4" class="s-key"/><line x1="351" y1="64" x2="351" y2="70" class="s-keyst" stroke-width="1.5"/><circle cx="379" cy="60" r="4" class="s-key"/><line x1="379" y1="64" x2="379" y2="70" class="s-keyst" stroke-width="1.5"/><circle cx="407" cy="60" r="4" class="s-key"/><line x1="407" y1="64" x2="407" y2="70" class="s-keyst" stroke-width="1.5"/><circle cx="435" cy="60" r="4" class="s-key"/><line x1="435" y1="64" x2="435" y2="70" class="s-keyst" stroke-width="1.5"/><circle cx="463" cy="60" r="4" class="s-key"/><line x1="463" y1="64" x2="463" y2="70" class="s-keyst" stroke-width="1.5"/><circle cx="491" cy="60" r="4" class="s-key"/><line x1="491" y1="64" x2="491" y2="70" class="s-keyst" stroke-width="1.5"/><text class="s-tk" x="300" y="150">same sugars now face OUT</text></svg><figcaption>The master topology rule: the inside (lumen) of a vesicle/ER/Golgi = the outside of the cell. Sugars added facing the lumen automatically end up facing OUT once the membrane fuses &#8212; and a protein&#8217;s orientation set in the ER never flips.</figcaption></figure>
+
+<h3>Leaflet distribution (which lipid on which side)</h3>
+<div class="tablewrap"><table>
+<tr><th>Inner (cytosolic) face</th><th>Outer (exoplasmic) face</th></tr>
+<tr><td>PS (negative), PE, and PI</td><td>Glycolipids and sphingomyelin</td></tr>
+</table></div>
+<p>The inside keeps the charged/signaling lipids (PS's negative charge recruits proteins inside); the outside keeps the sugary lipids (sugars face out).</p>
+<div class="connect"><span class="lab">The PS "eat me" signal</span> Normally PS hides inside. During <b>apoptosis</b> (programmed cell death), PS flips to the <em>outer</em> face as an "eat me" flag, so neighbouring cells engulf the dying cell before it makes a mess.</div>
+<div class="hook"><span class="lab">Hook</span> Inside = charged/signaling crowd (PS, PE, PI). Outside = sugary crowd (glycolipids, sphingomyelin). Dying cell flips PS out = "eat me" flag.</div>
+
+<h3>Lipid composition — how to ID a membrane from its fingerprint</h3>
+<div class="prof"><span class="lab">She emphasized — the "thinking question"</span> She showed a table of lipid composition and said "do NOT memorize the numbers" — instead you should be able to look at a lipid fingerprint and <em>reason out</em> which membrane it is. She did this live: "if I'd asked, do you think mitochondria have glycolipids? — I've already told you enough that you should be sitting there thinking, probably not." That's the skill she's testing. Here's how to do it every time.</div>
+
+<h4>The one idea behind all of it: trace the "address" in the secretory pathway</h4>
+<p>Each lipid is made in a specific place, so <b>where a lipid is made tells you which membranes can have it.</b> Two facts unlock everything:</p>
+<ul>
+<li><b>Sphingomyelin and glycolipids are made/finished in the Golgi.</b> So they pile up in membranes <em>at or past</em> the Golgi — the plasma membrane most of all (and glycolipids especially in myelin). They're low in the ER (which comes <em>before</em> the Golgi), and basically absent in mitochondria (never in the pathway) and bacteria (no Golgi at all).</li>
+<li><b>Cholesterol is concentrated at the plasma membrane.</b> So the plasma membrane is cholesterol-rich; internal membranes (ER, mitochondria) are cholesterol-poor; and bacteria make <b>zero</b> cholesterol.</li>
+</ul>
+<div class="connect"><span class="lab">This is the topology/pathway thread again</span> Same logic as "sugars face out": anything added in the Golgi only reaches membranes that travel Golgi → surface. A membrane's lipid mix is basically a receipt showing where it's been.</div>
+
+<h4>The "tells" — read these first</h4>
+<p>Scan the fingerprint for these giveaways, in roughly this order:</p>
+<ul>
+<li><b>Cholesterol = 0 AND sphingomyelin = 0?</b> → it's a <b>bacterium (E. coli)</b>. Bacteria make neither. (Bonus tell: it's dominated by PE, ~70%.)</li>
+<li><b>The highest glycolipids of the whole set?</b> → <b>myelin</b> (the glycolipids are protective insulation for nerves).</li>
+<li><b>Glycolipids trace/absent, but it's clearly eukaryotic (has PC, some cholesterol)?</b> → an <b>internal membrane that never reaches the surface: ER or mitochondria</b> (glycolipids are a Golgi add-on).
+  <ul>
+  <li>Split those two: <b>very low cholesterol + a big "others" slice</b> (that's cardiolipin) → <b>mitochondrial inner membrane</b>. More cholesterol than mito, lots of PC, still no glycolipids → <b>ER</b>.</li>
+  </ul>
+</li>
+<li><b>High cholesterol + sphingomyelin present + some glycolipids?</b> → a <b>plasma membrane</b> (e.g. liver cell, red blood cell). This is the cholesterol-and-sphingomyelin-rich one.</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Zero cholesterol = bacteria. Most glycolipids = myelin. No glycolipids but eukaryotic = internal (ER/mito). Cholesterol-rich + sphingomyelin = plasma membrane. ("Others" big = mito's cardiolipin.)</div>
+
+<h4>The pattern table (patterns, NOT numbers to memorize)</h4>
+<p>Don't learn the digits — learn the <b>shape</b> of each column (what's high, what's zero):</p>
+<div class="tablewrap"><table>
+<tr><th>Lipid</th><th>Plasma membrane (liver / RBC)</th><th>Myelin</th><th>Mitochondria</th><th>ER</th><th>E. coli</th></tr>
+<tr><td><b>Cholesterol</b></td><td>High</td><td>High</td><td>Very low</td><td>Low</td><td><b>0</b></td></tr>
+<tr><td><b>Sphingomyelin</b></td><td>Present</td><td>Low</td><td><b>0</b></td><td>Low</td><td><b>0</b></td></tr>
+<tr><td><b>Glycolipids</b></td><td>Some</td><td><b>Highest</b></td><td>Trace</td><td>Trace</td><td><b>0</b></td></tr>
+<tr><td><b>PC / PE</b></td><td>High</td><td>Moderate</td><td>High</td><td>Highest PC</td><td>PE dominates (~70%)</td></tr>
+<tr><td><b>"Others"</b></td><td>Moderate</td><td>Low</td><td><b>High</b> (cardiolipin)</td><td>High</td><td>High</td></tr>
+</table></div>
+
+<h4>Worked example (her exact reasoning)</h4>
+<p><b>"Does this membrane have glycolipids? It has cholesterol but essentially no sphingomyelin and a huge 'others' fraction."</b> Walk it: glycolipids are added in the Golgi, so only membranes that travel to the surface carry them — is this one of those? The zero sphingomyelin and big cardiolipin ("others") slice say this is an <b>internal</b> membrane, specifically the <b>mitochondrion</b>, which never passes through the Golgi. So: <b>no, it won't have glycolipids</b> — you reasoned it, you didn't memorize it.</p>
+
+<h4>Practice — name that membrane</h4>
+<ul>
+<li><b>Cholesterol 0, sphingomyelin 0, glycolipids 0, PE ~70%.</b> → <b>E. coli</b> (zero cholesterol + zero sphingomyelin = bacterium; PE-dominated).</li>
+<li><b>Glycolipids ~28% (by far the highest), decent cholesterol.</b> → <b>Myelin</b> (glycolipid insulation).</li>
+<li><b>Cholesterol very low, sphingomyelin 0, glycolipids trace, big "others" (cardiolipin).</b> → <b>Mitochondrial inner membrane</b> (internal, never in the pathway).</li>
+<li><b>High cholesterol, sphingomyelin present, some glycolipids.</b> → a <b>plasma membrane</b> (liver cell or red blood cell).</li>
+<li><b>No cholesterol-zero, but low cholesterol, no glycolipids, highest PC.</b> → <b>ER</b> (before the Golgi, so no glycolipids yet; eukaryotic, so not bacteria).</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Lipid mix = a receipt of where the membrane has been. Been to the Golgi/surface → has sphingomyelin + glycolipids + cholesterol. Never went → missing them. No Golgi at all → bacteria.</div>
+
+<h3>Fatty acids: saturated vs unsaturated</h3>
+<p><b>Saturated</b> = no double bonds, straight, pack tightly (like uncooked spaghetti). <b>Unsaturated</b> = a double bond puts a <b>kink</b> in (like a bent straw), so they can't pack. Fatty acids usually have an <b>even</b> number of carbons (commonly 16 or 18) because they're built two carbons at a time.</p>
+<h4>Two naming conventions</h4>
+<ul>
+<li>Shorthand = carbons:double bonds (18:1 = 18 carbons, 1 double bond).</li>
+<li><b>Delta</b> system counts double-bond position from the carboxyl (C1) end.</li>
+<li><b>Omega</b> system counts from the far methyl (omega) end — "omega-3" = first double bond 3 carbons in from that end.</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Saturated = straight spaghetti (packs tight). Unsaturated = bent straw (loose). Omega is the LAST Greek letter = the far END of the tail.</div>
+
+<h3>Membrane fluidity</h3>
+<p><b>Stiffer (gel-like):</b> long tails, saturated (straight) tails, lower temperature. <b>Runnier (fluid):</b> short tails, unsaturated (kinked) tails, higher temperature. The <span class="term">transition temperature</span> is where the membrane switches between gel and fluid, set by its lipid mix.</p>
+<p><b>Cholesterol</b> is a two-faced buffer: at <b>high</b> levels it immobilizes tails (stiffer); at <b>low</b> levels it keeps tails apart (slightly more fluid). It fights big swings either way.</p>
+<div class="connect"><span class="lab">Classic "reason it out" questions</span> (1) <b>Which organism has the most unsaturated fats?</b> The coldest one (e.g. Antarctic fish) — cold threatens to freeze the membrane, so it adds kinks to stay fluid. (2) <b>E. coli</b> grown cold makes more unsaturated fats; grown hot, more saturated. She said these "make for great exam questions because they're thinking questions."</div>
+<div class="hook"><span class="lab">Hook</span> Straight + long + cold = stiff. Kinked + short + warm = runny. Cholesterol = thermostat (too fluid → stiffens; too stiff → loosens).</div>
+<figure class="fig"><svg viewBox="0 0 520 210" role="img" aria-label="Saturated straight tails pack tightly into a stiff gel membrane; unsaturated kinked tails cannot pack, making a fluid membrane."><text class="s-t" x="20" y="22">SATURATED (straight)</text><text class="s-ts" x="20" y="186">packs tight &#8594; STIFF / gel-like</text><circle cx="40" cy="44" r="7" class="s-head"/><line x1="40" y1="51" x2="40" y2="150" class="s-mut" stroke-width="2"/><circle cx="58" cy="44" r="7" class="s-head"/><line x1="58" y1="51" x2="58" y2="150" class="s-mut" stroke-width="2"/><circle cx="76" cy="44" r="7" class="s-head"/><line x1="76" y1="51" x2="76" y2="150" class="s-mut" stroke-width="2"/><circle cx="94" cy="44" r="7" class="s-head"/><line x1="94" y1="51" x2="94" y2="150" class="s-mut" stroke-width="2"/><circle cx="112" cy="44" r="7" class="s-head"/><line x1="112" y1="51" x2="112" y2="150" class="s-mut" stroke-width="2"/><circle cx="130" cy="44" r="7" class="s-head"/><line x1="130" y1="51" x2="130" y2="150" class="s-mut" stroke-width="2"/><text class="s-t" x="300" y="22">UNSATURATED (kinked)</text><text class="s-ts" x="300" y="186">can&#8217;t pack &#8594; FLUID</text><circle cx="330" cy="44" r="7" class="s-head"/><polyline points="330,51 330,80 340,100 330,120 330,150" class="s-mut s-fillnone" fill="none" stroke-width="2"/><circle cx="340" cy="100" r="2.5" class="s-key"/><circle cx="355" cy="44" r="7" class="s-head"/><polyline points="355,51 355,80 365,100 355,120 355,150" class="s-mut s-fillnone" fill="none" stroke-width="2"/><circle cx="365" cy="100" r="2.5" class="s-key"/><circle cx="380" cy="44" r="7" class="s-head"/><polyline points="380,51 380,80 390,100 380,120 380,150" class="s-mut s-fillnone" fill="none" stroke-width="2"/><circle cx="390" cy="100" r="2.5" class="s-key"/><circle cx="405" cy="44" r="7" class="s-head"/><polyline points="405,51 405,80 415,100 405,120 405,150" class="s-mut s-fillnone" fill="none" stroke-width="2"/><circle cx="415" cy="100" r="2.5" class="s-key"/><circle cx="430" cy="44" r="7" class="s-head"/><polyline points="430,51 430,80 440,100 430,120 430,150" class="s-mut s-fillnone" fill="none" stroke-width="2"/><circle cx="440" cy="100" r="2.5" class="s-key"/><text class="s-tk" x="300" y="170">red dot = double-bond kink</text><line x1="260" y1="30" x2="260" y2="160" class="s-line" stroke-width="1" stroke-dasharray="3 3"/></svg><figcaption>Straight (saturated) tails stack neatly, so the membrane is stiff. A double bond puts a kink in the tail (red dot), so unsaturated tails can&#8217;t pack &#8212; the membrane stays fluid. Cold organisms add kinks to avoid freezing.</figcaption></figure>
+
+<h3>Movement in the membrane + flip-flop</h3>
+<p>Lipids freely <b>diffuse sideways</b> and <b>rotate</b>. But <span class="term">flip-flop</span> (jumping to the other leaflet) almost never happens on its own — you'd have to drag the water-loving head through the greasy middle. Enzymes called <b>flippases</b> (and scramblases) force it when needed (e.g. to balance new lipids across the ER bilayer).</p>
+<p>Speed detail she gave: a lipid diffuses the length of an <b>animal cell in ~20 seconds</b>, a <b>bacterial cell in ~1 second</b>. Uncatalyzed flip-flop has a half-life of ~days (negligible).</p>
+<div class="hook"><span class="lab">Hook</span> Sideways + spin = easy/fast. Flip-flop = dragging a wet head through grease = needs a flippase.</div>
+
+<h4>FRAP and single-particle tracking</h4>
+<p><span class="term">FRAP</span> (fluorescence recovery after photobleaching): label the surface so it glows, bleach a spot with a laser, watch if glow moves back. <b>Full recovery</b> = freely mobile; <b>partial recovery</b> (e.g. 50%) = some is anchored (often tethered to the cytoskeleton on the inside). An earlier cell-fusion experiment (red + green labeled cells intermixing) first showed proteins diffuse in the membrane. Modern <b>single-particle tracking</b> follows individual dots.</p>
+<div class="hook"><span class="lab">Hook</span> FRAP = bleach a spot, watch it "heal." Full re-glow = movers; partial = some pinned to the skeleton.</div>
+<figure class="fig"><svg viewBox="0 0 520 210" role="img" aria-label="FRAP graph: fluorescence is steady, drops to zero when a spot is bleached, then recovers fully if proteins are mobile or only partway if some are anchored."><line x1="55" y1="20" x2="55" y2="170" class="s-mut" stroke-width="1.5"/><line x1="55" y1="170" x2="490" y2="170" class="s-mut" stroke-width="1.5"/><text class="s-ts" x="8" y="95" transform="rotate(-90 18 95)">fluorescence</text><text class="s-ts" x="250" y="195">time &#8594;</text><polyline points="55,45 150,45 150,160" class="s-fillnone s-mut" fill="none" stroke-width="2.5"/><text class="s-tk" x="118" y="182">bleach</text><path d="M150,160 C210,70 300,48 470,46" class="s-fillnone s-accentst" fill="none" stroke-width="2.5"/><text class="s-ta" x="360" y="40">full recovery = mobile</text><path d="M150,160 C210,120 300,108 470,105" class="s-fillnone s-keyst" fill="none" stroke-width="2.5" stroke-dasharray="5 4"/><text class="s-tk" x="330" y="122">partial = some anchored</text></svg><figcaption>FRAP: bleach a glowing spot, then watch it &#8216;heal.&#8217; Fluorescence returning fully means the molecules move freely; only partial return means a fraction is anchored (e.g. tethered to the cytoskeleton).</figcaption></figure>
+
+<h3>Lipid rafts</h3>
+<p><span class="term">Lipid rafts</span> = patches rich in <b>cholesterol + sphingolipids</b>. Because sphingolipids have long saturated tails that pack tightly with cholesterol, rafts are slightly <b>thicker and more ordered</b>. First found as detergent-resistant patches. They gather <b>GPI-anchored and signaling proteins</b> like meeting tables.</p>
+<div class="hook"><span class="lab">Hook</span> Rafts = thick, orderly VIP tables of cholesterol + sphingolipids.</div>
+
+<h3>Proteins in the membrane</h3>
+<p>Three ways to associate: <b>integral</b> (spans through, like a nail through a board), <b>lipid-anchored</b> (tied on by a greasy tag), <b>peripheral</b> (clings to the surface/other proteins, never enters the greasy core).</p>
+
+<h4>Spanning the membrane</h4>
+<ul>
+<li>The usual way: a hydrophobic <b>α-helix</b>, ~20–30 amino acids long, held by van der Waals contacts with lipid tails + ionic contacts with head groups. <b>Glycophorin</b> (red blood cell) is the single-helix example.</li>
+<li>A <b>hydropathy plot</b> scans the sequence for greasy stretches; a <b>positive</b> value = it would cost energy to put that piece in water (i.e. hydrophobic → crosses the membrane).</li>
+<li><b>Bacteriorhodopsin</b> = seven transmembrane passes — the same architecture as the huge, heavily-drugged <b>GPCR</b> family.</li>
+<li><b>Beta-barrels</b>: beta strands rolled into a tube forming a pore — greasy outside (fits the membrane), water-friendly channel inside. Found in outer membranes of gram-negative bacteria, mitochondria, chloroplasts.</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Positive hydropathy = greasy = crosses (20–30 residues = one pass). Seven crossings = GPCR. Beta-barrel = barrel of planks, greasy outside, watery channel inside.</div>
+<figure class="fig"><svg viewBox="0 0 540 210" role="img" aria-label="Ways proteins sit in a membrane: integral single-pass helix, seven-pass GPCR, beta-barrel pore, peripheral protein, and lipid anchors inside versus GPI anchor outside."><rect x="10" y="80" width="520" height="54" class="s-slab"/><text class="s-ts" x="12" y="24">OUTSIDE</text><text class="s-ts" x="12" y="202">INSIDE (cytosol)</text><rect x="40" y="70" width="12" height="74" rx="6" class="s-accent"/><text class="s-ts" x="22" y="160">integral</text><text class="s-ts" x="20" y="172">(1 helix)</text><rect x="120" y="76" width="7" height="62" rx="3" class="s-accent"/><rect x="129" y="76" width="7" height="62" rx="3" class="s-accent"/><rect x="138" y="76" width="7" height="62" rx="3" class="s-accent"/><rect x="147" y="76" width="7" height="62" rx="3" class="s-accent"/><rect x="156" y="76" width="7" height="62" rx="3" class="s-accent"/><rect x="165" y="76" width="7" height="62" rx="3" class="s-accent"/><rect x="174" y="76" width="7" height="62" rx="3" class="s-accent"/><text class="s-ts" x="118" y="160">7-pass</text><text class="s-ts" x="118" y="172">(GPCR)</text><ellipse cx="250" cy="107" rx="20" ry="28" class="s-fillnone s-accentst" fill="none" stroke-width="3"/><text class="s-ts" x="228" y="160">&#946;-barrel</text><text class="s-ts" x="232" y="172">(pore)</text><circle cx="330" cy="66" r="12" class="s-head2"/><line x1="330" y1="78" x2="330" y2="80" stroke="var(--muted)" stroke-width="1.2" fill="none"/><polygon points="330.0,80.0 327.1,73.6 332.9,73.6" fill="var(--muted)"/><text class="s-ts" x="304" y="160">peripheral</text><text class="s-ts" x="312" y="172">(on top)</text><circle cx="400" cy="150" r="11" class="s-head2"/><line x1="400" y1="139" x2="400" y2="120" class="s-key" stroke-width="3"/><text class="s-tk" x="372" y="190">acyl/prenyl</text><text class="s-tk" x="378" y="202">INSIDE</text><circle cx="480" cy="58" r="11" class="s-head2"/><line x1="480" y1="69" x2="480" y2="92" class="s-key" stroke-width="3"/><text class="s-tk" x="458" y="30">GPI</text><text class="s-tk" x="452" y="186">GPI OUTSIDE</text></svg><figcaption>Four ways to span/attach: an integral single helix, a seven-pass GPCR, a &#946;-barrel pore, and a peripheral protein resting on top. Lipid anchors (orange): acyl/prenyl pin proteins to the INSIDE face; a GPI anchor holds them on the OUTSIDE face.</figcaption></figure>
+
+<h4>Orientation is set in the ER and never flips</h4>
+<p>However a protein is first inserted at the <b>rough ER</b> — which part faces the lumen vs the cytosol — is locked in, and maintained all the way through Golgi → vesicle → surface. (Topology rule again: lumen-facing → outward-facing.)</p>
+
+<h4>Lipid anchors</h4>
+<div class="connect"><span class="lab">Inside vs outside anchors</span>
+<b>Inside (cytosolic) face:</b> <b>acylation</b> (a straight fatty acid — myristate 14C or palmitate 16C) or <b>prenylation</b> (a branched prenyl group — farnesyl 15C or geranylgeranyl 20C, built from 5-carbon isoprene units). <b>Outside (exoplasmic) face:</b> a <b>GPI anchor</b>, attached to the protein in the ER lumen (so it ends up facing out). Ras and Rho (L4 signaling proteins) use the inside anchors to stay parked at the membrane.</div>
+<div class="hook"><span class="lab">Hook</span> Acyl + prenyl = INSIDE (Ras/Rho). GPI = OUTSIDE (built in ER lumen = faces out). Prenyl = branched; acyl = straight. MyRIState = 14, PALmitate = 16.</div>
+
+<h4>Peripheral vs integral (how to release them)</h4>
+<p><b>Peripheral</b> proteins cling by ionic/hydrogen bonds, so mild changes (pH, ionic strength, Ca²⁺ chelation, urea/carbonate) knock them off. <b>Integral</b> proteins are wedged in the bilayer — only <b>detergent</b> frees them. How hard it is to remove tells you which type.</p>
+
+<h3>Detergents (studying membrane proteins)</h3>
+<p><span class="term">Detergents</span> are soap-like (amphipathic) molecules that dissolve membranes. <b>Non-ionic</b> (Triton X-100) is gentle and keeps the protein folded/functional; <b>ionic</b> (SDS) denatures it (used for gels). Above the <span class="term">critical micelle concentration (CMC)</span>, detergent molecules stop floating alone and clump into <b>micelles</b> (a tipping point, different for every detergent). You can then reconstitute a purified protein in a test-tube bilayer to study it.</p>
+<div class="hook"><span class="lab">Hook</span> Peripheral = pH/salt nudge. Integral = detergent. Triton = gentle (survives); SDS = harsh (destroys). CMC = the "crowd tipping point" where loners clump into micelles.</div>
+
+<h3>Glycosylation (sugar-coating)</h3>
+<div class="tablewrap"><table>
+<tr><th></th><th>N-linked</th><th>O-linked</th></tr>
+<tr><td>Where</td><td>ER</td><td>Golgi</td></tr>
+<tr><td>On which amino acid</td><td>Asparagine (Asn)</td><td>Serine / threonine</td></tr>
+<tr><td>How</td><td>A 14-sugar block transferred from dolichol, then trimmed</td><td>Sugars added one at a time (few to hundreds)</td></tr>
+</table></div>
+<p>Disulfide bonds (between cysteines) also form in the ER lumen. <b>Jobs of sugars:</b> help folding/chaperone binding, resist being chewed up (proteolysis), form protective coats (gut/lung mucus), act as ID badges read by lectins (adhesion), and set <b>antigenic</b> identity.</p>
+<div class="hook"><span class="lab">Hook</span> N-linked = asparagiNe, in the ER (14-sugar block from dolichol). O-linked = the O–H of Ser/Thr, in the Golgi.</div>
+
+<h4>Blood types (the human perspective)</h4>
+<p>ABO type = a sugar difference on red blood cells. <b>O</b> = base sugar (no cap). <b>A</b> = adds GalNAc. <b>B</b> = adds galactose. Have both enzymes = AB; neither = O. You make antibodies against any A/B sugar you <em>lack</em>, so <b>O (no caps) = universal donor</b>, <b>AB (all caps) = universal recipient</b>.</p>
+<div class="hook"><span class="lab">Hook</span> A adds GalNAc, B adds galactose (B for Bgalactose), O = no cap. O = universal donor; AB = universal recipient. You attack only the sugars you don't carry.</div>
+</section>
+
+<hr>
+
+<!-- ============ LECTURE 2 ============ -->
+<section id="l2">
+<p class="eyebrow">Lecture 2</p>
+<h2>ECM & Integrins — the stuff outside cells</h2>
+
+<p>We've done the cell wall; now step <b>outside</b>. The <span class="term">extracellular matrix (ECM)</span> = <span class="def">the organized web of sugars and proteins that cells secrete and then sit inside.</span> It's not just filler: it sets tissue shape and mechanics, glues cells together, and can be remodeled (e.g. to let cells crawl into a wound). In bone, cartilage, and connective tissue the ECM is <b>most of the volume</b> — cells are just scattered through it, like fruit in jelly.</p>
+
+<h3>Two classes of ECM</h3>
+<ul>
+<li><span class="term">Basal lamina</span> (basement membrane) — a thin sheet-like mat <b>under every epithelium</b> (epithelia = sheets of cells lining surfaces: skin, gut, lungs, blood vessels). Secreted jobs: cell attachment/support, a selective <b>filter</b> (critical in the kidney), signaling that guides cell behaviour, and a <b>scaffold for wound healing</b> (new cells crawl along it to reseal a surface). Cancer cells must breach it to spread; immune cells must cross it to reach infection.</li>
+<li><span class="term">Connective tissue</span> — the bulky, load-bearing matrix (tendon, bone, cartilage, ligament), secreted mostly by cells called <b>fibroblasts</b>.</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Basal lamina = thin floor-mat under skin-like layers (kidney = the classic filter). Connective tissue = the bulky stuffing (tendon, cartilage, bone).</div>
+<figure class="fig"><svg viewBox="0 0 520 230" role="img" aria-label="Epithelial cells sit on a thin basal lamina, below which is connective tissue containing fibroblasts, collagen fibres and proteoglycans."><rect x="60" y="20" width="74" height="60" rx="8" class="s-card"/><circle cx="97" cy="50" r="10" class="s-head2"/><rect x="144" y="20" width="74" height="60" rx="8" class="s-card"/><circle cx="181" cy="50" r="10" class="s-head2"/><rect x="228" y="20" width="74" height="60" rx="8" class="s-card"/><circle cx="265" cy="50" r="10" class="s-head2"/><rect x="312" y="20" width="74" height="60" rx="8" class="s-card"/><circle cx="349" cy="50" r="10" class="s-head2"/><rect x="396" y="20" width="74" height="60" rx="8" class="s-card"/><circle cx="433" cy="50" r="10" class="s-head2"/><text class="s-ts" x="60" y="15">epithelial cells (a sheet)</text><rect x="50" y="88" width="430" height="10" rx="5" class="s-accent"/><text class="s-ta" x="50" y="112">basal lamina (thin mat under the sheet)</text><rect x="50" y="120" width="430" height="95" rx="8" class="s-slab" opacity="0.5"/><ellipse cx="120" cy="170" rx="26" ry="14" class="s-head2"/><text class="s-ts" x="96" y="205">fibroblast</text><line x1="200" y1="150" x2="340" y2="150" class="s-keyst" stroke-width="3"/><line x1="200" y1="172" x2="340" y2="172" class="s-keyst" stroke-width="3"/><line x1="200" y1="194" x2="340" y2="194" class="s-keyst" stroke-width="3"/><text class="s-tk" x="210" y="214">collagen fibres</text><circle cx="420" cy="165" r="16" class="s-accentst s-fillnone" fill="none" stroke-width="2.5"/><text class="s-ta" x="388" y="205">proteoglycan gel</text></svg><figcaption>The two ECM homes: a sheet of epithelial cells sits on a thin BASAL LAMINA; below it is bulky CONNECTIVE TISSUE, where fibroblasts secrete collagen fibres and a proteoglycan gel.</figcaption></figure>
+
+<h3>The three building blocks of ECM</h3>
+<div class="tablewrap"><table>
+<tr><th>Block</th><th>Job</th><th>Examples</th></tr>
+<tr><td><b>Structural proteins</b></td><td>Strength & stretch</td><td>Collagen (rope), elastin (elastic)</td></tr>
+<tr><td><b>Proteoglycans</b></td><td>Water-filled cushion gel</td><td>Aggrecan</td></tr>
+<tr><td><b>Adhesive glycoproteins</b></td><td>Double-sided tape: cells ↔ matrix</td><td>Laminin, fibronectin</td></tr>
+</table></div>
+<div class="hook"><span class="lab">Hook</span> "SPA" = Structural, Proteoglycans, Adhesive. A spa has a strong frame, a water gel, and grip.</div>
+
+<h3>Collagen — the body's rope</h3>
+<p><span class="term">Collagen</span> is the most abundant protein in the body (~25% of total protein). Its signature is a long, stiff <b>triple helix</b> (three strands wound like rope) with a repeating <b>Gly-X-Y</b> motif — every third residue is <b>glycine</b>, the smallest amino acid, the only one that fits the crowded core; X and Y are often proline and hydroxyproline. The genome has <b>42 collagen α-chains</b> that assemble into a limited set of collagen types.</p>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Where / what</th><th>Disease if faulty</th></tr>
+<tr><td><b>I</b></td><td>Fibril-forming; ~90% of body collagen — bone, tendon, ligament, skin</td><td>Osteogenesis imperfecta (brittle bone)</td></tr>
+<tr><td><b>II</b></td><td>Cartilage (~50% of cartilage protein)</td><td>Chondrodysplasias</td></tr>
+<tr><td><b>III</b></td><td>Skin, blood vessels</td><td>Ehlers-Danlos (fragile, stretchy)</td></tr>
+<tr><td><b>IV</b></td><td>Network/sheet-forming; the basal lamina</td><td>Alport syndrome (kidney)</td></tr>
+</table></div>
+<div class="trap"><span class="lab">Exam trap</span> In osteogenesis imperfecta, a glycine is swapped for a <b>bulkier</b> residue → it can't fit the core → the helix kinks and weakens → brittle bones. Only tiny Gly fits.</div>
+<div class="hook"><span class="lab">Hook</span> Gly every 3rd (only tiny fits). carTWOlage = II. IV = 4 = the FLOOR (basal lamina) — fours make a flat net, not a rope.</div>
+
+<h4>Making collagen (and scurvy)</h4>
+<p>Collagen is made as a precursor (<b>procollagen</b>) with extra end-caps (pro-peptides) that stop it assembling too early inside the cell. Only after secretion do proteases snip the caps off so the molecules line up into fibrils. Inside the cell, specific <b>proline and lysine</b> residues are <b>hydroxylated</b> (–OH added), a step needing <b>vitamin C</b>.</p>
+<p>In a fibril, molecules are staggered by <b>67 nm</b> (giving the banded look) and then covalently <b>cross-linked</b> for strength.</p>
+<p><b>Scurvy</b> = vitamin C deficiency → no hydroxylation → unstable collagen → bleeding gums, poor healing.</p>
+<div class="hook"><span class="lab">Hook</span> Procollagen wears safety caps so it can't set inside the cell. 67 nm stagger = overlapping bricks, then cemented (cross-linked) = strong. No vitamin C → weak collagen → scurvy (sailors ate limes).</div>
+<figure class="fig"><svg viewBox="0 0 520 220" role="img" aria-label="Three strands wind into a collagen triple helix with glycine at every third position in the core; many molecules stagger by 67 nanometres and cross-link into a strong fibril."><polyline points="30,50 44,58 58,60 72,54 86,46 100,40 114,42 128,50 142,58 156,60 170,54 184,45 198,40 212,42 226,50 240,58 254,60 268,54 282,45 296,40 310,42 324,51 338,58 352,60 366,54 380,45" class="s-fillnone s-accentst" fill="none" stroke-width="2.5"/><polyline points="30,56 44,64 58,66 72,60 86,52 100,46 114,48 128,56 142,64 156,66 170,60 184,51 198,46 212,48 226,56 240,64 254,66 268,60 282,51 296,46 310,48 324,57 338,64 352,66 366,60 380,51" class="s-fillnone s-keyst" fill="none" stroke-width="2.5"/><polyline points="30,62 44,70 58,72 72,66 86,58 100,52 114,54 128,62 142,70 156,72 170,66 184,57 198,52 212,54 226,62 240,70 254,72 268,66 282,57 296,52 310,54 324,63 338,70 352,72 366,66 380,57" class="s-fillnone s-mut" fill="none" stroke-width="2.5"/><text class="s-t" x="30" y="30">3 strands wound like a rope = triple helix</text><text class="s-tk" x="30" y="100">every 3rd amino acid = glycine (only the tiniest fits the core)</text><rect x="30" y="135" width="150" height="8" rx="4" class="s-accent"/><rect x="200" y="135" width="150" height="8" rx="4" class="s-accent"/><rect x="64" y="150" width="150" height="8" rx="4" class="s-accent"/><rect x="234" y="150" width="150" height="8" rx="4" class="s-accent"/><rect x="98" y="165" width="150" height="8" rx="4" class="s-accent"/><rect x="268" y="165" width="150" height="8" rx="4" class="s-accent"/><rect x="132" y="180" width="150" height="8" rx="4" class="s-accent"/><rect x="302" y="180" width="150" height="8" rx="4" class="s-accent"/><text class="s-ts" x="30" y="128">fibril: molecules offset by ~67 nm, then cross-linked</text><text class="s-ta" x="360" y="175">staggered = strong (like</text><text class="s-ta" x="360" y="190">overlapping bricks)</text></svg><figcaption>Collagen = three strands wound into a triple helix, with glycine (the smallest amino acid) forced at every third spot in the crowded core. Many molecules line up offset by ~67 nm and cross-link &#8212; like overlapping bricks, that stagger makes the fibril strong.</figcaption></figure>
+
+<h4>More collagen details she covered</h4>
+<ul>
+<li><b>Tendons</b> = strong type I fibres, but heal slowly because they're poorly <b>vascularized</b> (little blood supply).</li>
+<li><b>Bone</b> = ~70% mineral (<b>hydroxyapatite</b>, a calcium-phosphate crystal) + ~30% protein (mostly type I collagen). Collagen gives flexibility; mineral gives hardness.</li>
+<li><b>Fibril-associated collagens</b> (types IX, XII) organize fibrils; in cartilage, type IX rides along type II fibrils so they pack loosely and bind proteoglycans.</li>
+<li><b>Cartilage zones:</b> collagen runs <b>parallel</b> to the surface up top (resists shear), <b>perpendicular</b> deep down (resists compression).</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Bone = collagen rebar + hydroxyapatite concrete (70% mineral, 30% protein). Tendon = strong rope, almost no plumbing → slow to heal.</div>
+
+<h3>Elastin — the elastic band</h3>
+<p><span class="term">Elastin</span> gives tissues springiness; it's ~5× more stretchable than a rubber band of equal size and dominates <b>artery</b> walls (which expand and recoil with each heartbeat).</p>
+<div class="hook"><span class="lab">Hook</span> Elastin = the ECM's elastic band; arteries need it to bounce back with each pulse.</div>
+
+<h3>Proteoglycans & GAGs — the water cushion</h3>
+<p>A <span class="term">proteoglycan</span> = a core protein carrying long sugar chains called <b>GAGs</b> (glycosaminoglycans) — picture a <b>bottle brush</b> (wire = protein, bristles = GAGs). GAGs are unbranched chains of repeating <b>disaccharides</b> (two-sugar units): one is an amino sugar (usually <b>sulfated</b>), the other usually a uronic acid. Both carry negative charges.</p>
+<p>Because GAGs are highly <b>negatively charged</b> and hydrophilic, they pull in cations and water → a porous gel with swelling pressure → resists <b>compression</b>. GAGs are less than a tenth of the weight of the fibrous proteins yet fill most of the space.</p>
+<p>Core protein is made in the rough ER; GAG chains are built and <b>sulfated in the Golgi</b>.</p>
+<h4>The four GAG classes</h4>
+<p><b>Hyaluronan</b>, <b>chondroitin/dermatan sulfate</b>, <b>heparin/heparan sulfate</b>, <b>keratan sulfate</b>. <b>Hyaluronan is the rule-breaker</b>: no sulfate, not attached to a core protein, and made at the plasma membrane (not the Golgi). It's a huge free chain, a joint lubricant/shock absorber, and the backbone other proteoglycans clip onto.</p>
+<h4>Aggrecan</h4>
+<p><span class="term">Aggrecan</span> is cartilage's main proteoglycan: 100+ aggrecan molecules clip onto one long hyaluronan strand to form giant aggregates. Its enormous negative charge drags in water → compression-resisting gel.</p>
+<div class="connect"><span class="lab">How cartilage works</span> Collagen net + aggrecan water-balloon = shock absorber. Aggrecan pulls in water and swells; the collagen network resists the swelling and holds the shape.</div>
+<div class="hook"><span class="lab">Hook</span> Proteoglycan = bottle brush. GAGs: Hungry Cats Have Kittens (Hyaluronan, Chondroitin, Heparan, Keratan). Hyaluronan = the lone wolf (free, unsulfated, made at the surface). Negative charge grabs water → knee cushion.</div>
+<figure class="fig"><svg viewBox="0 0 520 210" role="img" aria-label="A proteoglycan is a core protein with many sugar GAG chains like a bottle brush; in aggrecan, many of these attach along one long hyaluronan strand and the negative charge pulls in water."><line x1="40" y1="40" x2="190" y2="40" class="s-accentst" stroke-width="3"/><line x1="50" y1="40" x2="50" y2="22" class="s-keyst" stroke-width="2"/><line x1="50" y1="40" x2="50" y2="58" class="s-keyst" stroke-width="2"/><line x1="64" y1="40" x2="64" y2="22" class="s-keyst" stroke-width="2"/><line x1="64" y1="40" x2="64" y2="58" class="s-keyst" stroke-width="2"/><line x1="78" y1="40" x2="78" y2="22" class="s-keyst" stroke-width="2"/><line x1="78" y1="40" x2="78" y2="58" class="s-keyst" stroke-width="2"/><line x1="92" y1="40" x2="92" y2="22" class="s-keyst" stroke-width="2"/><line x1="92" y1="40" x2="92" y2="58" class="s-keyst" stroke-width="2"/><line x1="106" y1="40" x2="106" y2="22" class="s-keyst" stroke-width="2"/><line x1="106" y1="40" x2="106" y2="58" class="s-keyst" stroke-width="2"/><line x1="120" y1="40" x2="120" y2="22" class="s-keyst" stroke-width="2"/><line x1="120" y1="40" x2="120" y2="58" class="s-keyst" stroke-width="2"/><line x1="134" y1="40" x2="134" y2="22" class="s-keyst" stroke-width="2"/><line x1="134" y1="40" x2="134" y2="58" class="s-keyst" stroke-width="2"/><line x1="148" y1="40" x2="148" y2="22" class="s-keyst" stroke-width="2"/><line x1="148" y1="40" x2="148" y2="58" class="s-keyst" stroke-width="2"/><line x1="162" y1="40" x2="162" y2="22" class="s-keyst" stroke-width="2"/><line x1="162" y1="40" x2="162" y2="58" class="s-keyst" stroke-width="2"/><line x1="176" y1="40" x2="176" y2="22" class="s-keyst" stroke-width="2"/><line x1="176" y1="40" x2="176" y2="58" class="s-keyst" stroke-width="2"/><text class="s-ta" x="40" y="78">one proteoglycan = bottle brush</text><text class="s-ts" x="40" y="92">(wire = core protein, bristles = GAG sugars)</text><line x1="30" y1="140" x2="490" y2="140" class="s-mut" stroke-width="4"/><text class="s-ts" x="30" y="132">hyaluronan backbone</text><line x1="70" y1="140" x2="70" y2="112" class="s-accentst" stroke-width="2.5"/><line x1="63" y1="116" x2="77" y2="116" class="s-keyst" stroke-width="1.5"/><line x1="63" y1="122" x2="77" y2="122" class="s-keyst" stroke-width="1.5"/><line x1="63" y1="128" x2="77" y2="128" class="s-keyst" stroke-width="1.5"/><line x1="70" y1="140" x2="70" y2="168" class="s-accentst" stroke-width="2.5"/><line x1="63" y1="152" x2="77" y2="152" class="s-keyst" stroke-width="1.5"/><line x1="63" y1="158" x2="77" y2="158" class="s-keyst" stroke-width="1.5"/><line x1="63" y1="164" x2="77" y2="164" class="s-keyst" stroke-width="1.5"/><line x1="140" y1="140" x2="140" y2="112" class="s-accentst" stroke-width="2.5"/><line x1="133" y1="116" x2="147" y2="116" class="s-keyst" stroke-width="1.5"/><line x1="133" y1="122" x2="147" y2="122" class="s-keyst" stroke-width="1.5"/><line x1="133" y1="128" x2="147" y2="128" class="s-keyst" stroke-width="1.5"/><line x1="140" y1="140" x2="140" y2="168" class="s-accentst" stroke-width="2.5"/><line x1="133" y1="152" x2="147" y2="152" class="s-keyst" stroke-width="1.5"/><line x1="133" y1="158" x2="147" y2="158" class="s-keyst" stroke-width="1.5"/><line x1="133" y1="164" x2="147" y2="164" class="s-keyst" stroke-width="1.5"/><line x1="210" y1="140" x2="210" y2="112" class="s-accentst" stroke-width="2.5"/><line x1="203" y1="116" x2="217" y2="116" class="s-keyst" stroke-width="1.5"/><line x1="203" y1="122" x2="217" y2="122" class="s-keyst" stroke-width="1.5"/><line x1="203" y1="128" x2="217" y2="128" class="s-keyst" stroke-width="1.5"/><line x1="210" y1="140" x2="210" y2="168" class="s-accentst" stroke-width="2.5"/><line x1="203" y1="152" x2="217" y2="152" class="s-keyst" stroke-width="1.5"/><line x1="203" y1="158" x2="217" y2="158" class="s-keyst" stroke-width="1.5"/><line x1="203" y1="164" x2="217" y2="164" class="s-keyst" stroke-width="1.5"/><line x1="280" y1="140" x2="280" y2="112" class="s-accentst" stroke-width="2.5"/><line x1="273" y1="116" x2="287" y2="116" class="s-keyst" stroke-width="1.5"/><line x1="273" y1="122" x2="287" y2="122" class="s-keyst" stroke-width="1.5"/><line x1="273" y1="128" x2="287" y2="128" class="s-keyst" stroke-width="1.5"/><line x1="280" y1="140" x2="280" y2="168" class="s-accentst" stroke-width="2.5"/><line x1="273" y1="152" x2="287" y2="152" class="s-keyst" stroke-width="1.5"/><line x1="273" y1="158" x2="287" y2="158" class="s-keyst" stroke-width="1.5"/><line x1="273" y1="164" x2="287" y2="164" class="s-keyst" stroke-width="1.5"/><line x1="350" y1="140" x2="350" y2="112" class="s-accentst" stroke-width="2.5"/><line x1="343" y1="116" x2="357" y2="116" class="s-keyst" stroke-width="1.5"/><line x1="343" y1="122" x2="357" y2="122" class="s-keyst" stroke-width="1.5"/><line x1="343" y1="128" x2="357" y2="128" class="s-keyst" stroke-width="1.5"/><line x1="350" y1="140" x2="350" y2="168" class="s-accentst" stroke-width="2.5"/><line x1="343" y1="152" x2="357" y2="152" class="s-keyst" stroke-width="1.5"/><line x1="343" y1="158" x2="357" y2="158" class="s-keyst" stroke-width="1.5"/><line x1="343" y1="164" x2="357" y2="164" class="s-keyst" stroke-width="1.5"/><line x1="420" y1="140" x2="420" y2="112" class="s-accentst" stroke-width="2.5"/><line x1="413" y1="116" x2="427" y2="116" class="s-keyst" stroke-width="1.5"/><line x1="413" y1="122" x2="427" y2="122" class="s-keyst" stroke-width="1.5"/><line x1="413" y1="128" x2="427" y2="128" class="s-keyst" stroke-width="1.5"/><line x1="420" y1="140" x2="420" y2="168" class="s-accentst" stroke-width="2.5"/><line x1="413" y1="152" x2="427" y2="152" class="s-keyst" stroke-width="1.5"/><line x1="413" y1="158" x2="427" y2="158" class="s-keyst" stroke-width="1.5"/><line x1="413" y1="164" x2="427" y2="164" class="s-keyst" stroke-width="1.5"/><text class="s-tk" x="90" y="200">aggrecan = 100+ brushes on 1 strand &#8594; grabs water</text></svg><figcaption>A proteoglycan is a core protein studded with long sugar (GAG) chains &#8212; a bottle brush. In cartilage&#8217;s aggrecan, 100+ of these clip onto one long hyaluronan strand; the dense negative charge pulls in water, making the gel that resists compression.</figcaption></figure>
+
+<h3>Adhesive glycoproteins (cells ↔ matrix)</h3>
+<p><span class="term">Laminin</span> (basal lamina) and <span class="term">fibronectin</span> (connective tissue) are the double-sided tape.</p>
+<ul>
+<li><b>Laminin</b> = cross-shaped <b>heterotrimer</b> (three different chains: α, β, γ). Binds integrins, type IV collagen, perlecan, dystroglycan. <b>Nidogen (entactin)</b> helps cross-link basal-lamina components (ties laminin to type IV collagen).</li>
+<li><b>Fibronectin</b> = a large <b>dimer</b> (two chains joined by disulfide bonds at their C-termini). Has separate regions binding collagen, heparan sulfate, and integrins.</li>
+<li>Laminin pairs with <b>type IV</b> collagen (basal lamina); fibronectin with <b>type I</b> (connective tissue).</li>
+<li>Fibronectin's cell-grabbing tag is <b>RGD</b> (Arg-Gly-Asp). Mutate RGD → no binding; flood cells with free RGD peptides → they compete away adhesion.</li>
+</ul>
+<div class="connect"><span class="lab">Fibronectin fibril assembly (force-driven)</span> Soluble fibronectin won't self-assemble alone. Cells must bind it via integrins and <b>pull</b> (through actin), which unfolds the molecule and exposes hidden (cryptic) sites that let fibronectin link into fibrils — important in blood clotting. (This is a real practice-exam answer.)</div>
+<div class="hook"><span class="lab">Hook</span> Laminin = the cross (A-B-G), lives with type IV. Fibronectin = fiber-connector, lives with type I. RGD = Really Good Docking site. Pull on fibronectin → it unzips → sticky sites appear → fibers.</div>
+
+<h3>Integrins — the cell's ECM receptors</h3>
+<p><span class="term">Integrins</span> are transmembrane <b>heterodimers</b>: one <b>α</b> + one <b>β</b> subunit (humans: 18 α, 8 β). The α/β combo sets which ligand they bind — e.g. <b>α5 → fibronectin</b>, <b>α6 → laminin</b>; β1 is on most cells, β2 only on white blood cells. Outside they grab ECM; inside they link to the cytoskeleton <b>through adaptors</b> (talin, kindlin, vinculin), never directly.</p>
+<h4>Active vs inactive (allostery) + two-way signaling</h4>
+<p>Integrins switch shape: <b>bent = low-affinity (off)</b>, <b>extended = high-affinity (on)</b>.</p>
+<ul>
+<li><b>Outside-in:</b> an ECM ligand (the RGD of fibronectin) binds → integrin snaps extended → exposes the talin-binding site inside → links to actin and fires inside signals (survival, growth).</li>
+<li><b>Inside-out:</b> an inside signal activates <b>talin</b> → talin grabs the β tail, pries the subunits apart → integrin becomes sticky outside. (E.g. a macrophage told to migrate.)</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Integrins INTEGRATE outside ECM with inside skeleton (always α+β). Bent = shy (off); extended = grabby (on). Talin is the on-switch either way. (α5 → Fibronectin, α6 → Laminin.)</div>
+<figure class="fig"><svg viewBox="0 0 520 210" role="img" aria-label="An integrin bent and inactive with low affinity, versus extended and active binding the matrix outside and talin plus actin inside."><rect x="20" y="95" width="140" height="18" class="s-slab"/><path d="M76,95 L70,60 L84,72 Z" class="s-head2"/><path d="M104,95 L110,60 L96,72 Z" class="s-head2"/><text class="s-ts" x="60" y="50">head folded down</text><text class="s-t" x="46" y="206">BENT = OFF</text><rect x="260" y="95" width="140" height="18" class="s-slab"/><rect x="314" y="40" width="12" height="55" rx="5" class="s-accent"/><rect x="334" y="40" width="12" height="55" rx="5" class="s-head2"/><text class="s-ta" x="308" y="34">&#945;</text><text class="s-ts" x="336" y="34">&#946;</text><rect x="304" y="20" width="52" height="10" rx="5" class="s-keyst s-fillnone" fill="none" stroke-width="2.5"/><text class="s-tk" x="296" y="14">ECM (RGD)</text><circle cx="330" cy="128" r="9" class="s-key"/><text class="s-tk" x="314" y="150">talin</text><line x1="300" y1="170" x2="360" y2="170" class="s-accentst" stroke-width="3"/><text class="s-ta" x="312" y="188">actin</text><text class="s-t" x="286" y="206">EXTENDED = ON</text><line x1="200" y1="95" x2="300" y2="95" stroke="var(--muted)" stroke-width="2" fill="none"/><polygon points="300.0,95.0 293.6,97.9 293.6,92.1" fill="var(--muted)"/><text class="s-ts" x="205" y="88">signal</text></svg><figcaption>Integrins switch shape: bent = low-affinity (off). When activated they stand up (extended = high-affinity), gripping ECM (the RGD tag) outside and linking through talin to actin inside. Talin is the on-switch for both inside-out and outside-in signaling.</figcaption></figure>
+<div class="connect"><span class="lab">Big connection: anchorage, anoikis & cancer</span> Normal cells need an integrin–ECM anchor to survive; detach and they self-destruct by <b>anoikis</b> (Greek for "homelessness"). This is why culture dishes are coated with ECM proteins. <b>Cancer cells alter/downregulate integrins to bypass anoikis</b>, so they survive detachment, travel through blood, and colonize distant sites (metastasis).</div>
+<h4>Human-perspective diseases</h4>
+<ul>
+<li><b>Epidermolysis bullosa</b> — mutations in integrin <b>α6β4</b> (the hemidesmosome integrin) → skin can't anchor to the basal lamina → severe blisters.</li>
+<li><b>Glanzmann's thrombasthenia</b> — a platelet integrin (GPIIb/IIIa) fails → platelets can't clot → bleeding.</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Anoikis = no home → cell suicide. Cancer turns off the alarm → roams. α6β4 broken → skin won't stick → blisters (epidermolysis bullosa).</div>
+</section>
+
+<hr>
+
+<!-- ============ LECTURE 3 ============ -->
+<section id="l3">
+<p class="eyebrow">Lecture 3</p>
+<h2>Junctions — how cells hook together</h2>
+
+<p>Cell wall and outside matrix: done. Now, how do cells connect to <b>each other</b> and to that matrix? First a setup idea.</p>
+
+<h3>Cells have a top and a bottom (polarity)</h3>
+<p>An epithelial cell is <span class="term">polarized</span>: the <b>apical</b> side faces the lumen/outside (loaded with nutrient transporters and protective glycolipids), the <b>basolateral</b> side (sides + base) faces neighbours and sits on the basal lamina. The two membranes have very different lipids and proteins — a gut cell grabs nutrients on top and ships them out the bottom. Tight junctions (below) keep the two ends separate.</p>
+<div class="hook"><span class="lab">Hook</span> Apical = the top (apex). Basolateral = base + sides. Top toolkit (grab food) vs bottom toolkit (ship to blood).</div>
+
+<h3>Three jobs a junction can do</h3>
+<div class="tablewrap"><table>
+<tr><th>Group</th><th>Job</th><th>Examples</th></tr>
+<tr><td><b>Anchoring</b></td><td>Rivets — hold cells together / to matrix</td><td>Adherens, desmosome, hemidesmosome</td></tr>
+<tr><td><b>Tight</b></td><td>Caulking — seal the gap between cells</td><td>Tight junction</td></tr>
+<tr><td><b>Gap / channel</b></td><td>Tunnels — share small molecules</td><td>Gap junction</td></tr>
+</table></div>
+<div class="connect"><span class="lab">The rule that repeats for every junction</span> The transmembrane adhesion protein (a <b>CAM</b>, cell adhesion molecule) <b>never grabs the skeleton directly</b> — it hands off to an <b>adaptor protein</b> first. The only thing that changes between junctions is <em>which</em> skeleton it reaches (actin vs intermediate filaments). Binding can be <b>homophilic</b> (same protein on both cells, e.g. cadherins) or <b>heterophilic</b> (different partners, e.g. integrin grabbing matrix).</div>
+<figure class="fig"><svg viewBox="0 0 540 240" role="img" aria-label="Between two epithelial cells from top to bottom: tight junction sealing the gap, adherens junction linked to actin, desmosome linked to intermediate filaments, gap junction channels, and at the base a hemidesmosome anchoring to the basal lamina."><rect x="150" y="20" width="14" height="210" class="s-slab"/><rect x="376" y="20" width="14" height="210" class="s-slab"/><text class="s-ts" x="120" y="16">cell A</text><text class="s-ts" x="398" y="16">cell B</text><line x1="164" y1="44" x2="376" y2="44" stroke="var(--hook)" stroke-width="4"/><text class="s-tk" x="200" y="38">TIGHT junction</text><text class="s-ts" x="200" y="58">seals the gap (claudins) &#8226; fence + barrier</text><line x1="164" y1="92" x2="376" y2="92" stroke="var(--accent)" stroke-width="4"/><text class="s-ta" x="200" y="86">ADHERENS junction</text><text class="s-ts" x="200" y="106">cadherins &#8594; ACTIN</text><line x1="164" y1="140" x2="376" y2="140" stroke="var(--accent)" stroke-width="4"/><text class="s-ta" x="200" y="134">DESMOSOME</text><text class="s-ts" x="200" y="154">&#8594; INTERMEDIATE FILAMENTS (tough)</text><line x1="164" y1="188" x2="376" y2="188" stroke="var(--hook)" stroke-width="4"/><text class="s-tk" x="200" y="182">GAP junction</text><text class="s-ts" x="200" y="202">connexon tunnels (ions, cAMP)</text></svg><figcaption>The junction line-up between two cells (apical at top): a TIGHT junction seals the gap, an ADHERENS junction ties to actin, a DESMOSOME ties to tough intermediate filaments, and GAP junctions are open tunnels. (A hemidesmosome &#8212; not shown &#8212; anchors the cell&#8217;s base to the basal lamina, also via intermediate filaments.)</figcaption></figure>
+
+<h3>Adherens junctions & cadherins</h3>
+<p><span class="term">Classical cadherins</span> are the sticky proteins of the adherens junction. Two rules: they need <b>calcium</b>, and they're <b>homophilic</b> (E-cadherin grabs E-cadherin). A classical cadherin has <b>five</b> cadherin repeats, and adhesion happens at the very <b>tip (EC1)</b> — a fingertip handshake. Named for tissue: <b>E</b> (epithelia), <b>N</b> (neural), <b>P</b> (placenta).</p>
+<h4>How calcium works</h4>
+<p>Calcium binds in the linker loops between repeats. Without it the cadherin is <b>floppy</b>; with it the hinges lock into a <b>rigid, extended rod</b> that can bind. A single cadherin bond is <b>weak</b>, but <b>hundreds clustered</b> in a junction = strong adhesion.</p>
+<div class="hook"><span class="lab">Hook</span> CADherin needs CAlcium. Floppy noodle without it → rigid grabby rod with it. One bond = weak tape strip; a junction = hundreds of strips = strong. E/N/P = Epithelia/Neural/Placenta.</div>
+<figure class="fig"><svg viewBox="0 0 520 210" role="img" aria-label="Without calcium a cadherin is floppy and cannot bind; with calcium it stiffens into a rigid rod whose tip binds the matching cadherin on the next cell."><rect x="40" y="150" width="90" height="16" class="s-slab"/><path d="M85,150 C70,130 100,120 80,100 C65,85 95,80 82,62" class="s-fillnone s-mut" fill="none" stroke-width="3"/><text class="s-t" x="30" y="188">NO calcium</text><text class="s-ts" x="40" y="46">floppy &#8211; can&#8217;t bind</text><rect x="250" y="150" width="90" height="16" class="s-slab"/><rect x="430" y="150" width="60" height="16" class="s-slab"/><line x1="295" y1="150" x2="330" y2="50" class="s-accentst" stroke-width="4"/><line x1="455" y1="150" x2="420" y2="50" class="s-accentst" stroke-width="4"/><circle cx="307" cy="117" r="3.5" class="s-key"/><circle cx="443" cy="117" r="3.5" class="s-key"/><circle cx="318" cy="84" r="3.5" class="s-key"/><circle cx="432" cy="84" r="3.5" class="s-key"/><circle cx="330" cy="50" r="5" class="s-accent"/><circle cx="420" cy="50" r="5" class="s-accent"/><text class="s-t" x="250" y="188">WITH calcium</text><text class="s-ta" x="300" y="30">tips (EC1) clasp</text><text class="s-tk" x="360" y="120">red = Ca&#178;&#8314;</text><text class="s-ts" x="248" y="206">cell A</text><text class="s-ts" x="440" y="206">cell B</text></svg><figcaption>Cadherins need calcium. Without it they&#8217;re floppy noodles that can&#8217;t bind. Calcium (red) slots between the repeats and locks the cadherin into a rigid rod, so its tip (EC1) can clasp the matching cadherin on the next cell. Hundreds together = strong adhesion.</figcaption></figure>
+
+<h4>Cell sorting & development</h4>
+<p>Because like sticks to like, cells sort by cadherin <b>type</b> and by <b>amount</b> (high-cadherin cells cluster with high). Cadherins are the main glue holding <b>embryonic</b> tissues together. At the <b>8-cell stage</b> they drive <b>compaction</b> (loose cells pulled into a tight ball).</p>
+<div class="connect"><span class="lab">Practice-exam short answer</span> Antibodies that block compaction (and so does removing calcium) are recognizing a <b>classical cadherin (E-cadherin)</b> — because compaction is cadherin-mediated adhesion and classical cadherins need calcium to work. Two clues (holds embryo cells together + calcium-dependent) → one answer.</div>
+<div class="connect"><span class="lab">EMT — development AND cancer</span> Switching which cadherin a cell makes lets it leave one group and join another. Downregulating E-cadherin lets a cell detach and become migratory — the <b>epithelial-to-mesenchymal transition (EMT)</b>. Normal in development (neural crest cells leaving the neural tube); disastrous in cancer, where loss of E-cadherin lets tumour cells detach and spread. Pairs with the anoikis story from L2.</div>
+<div class="hook"><span class="lab">Hook</span> Same cadherin = same team. Change your cadherin = leave the crowd and form a new tissue. Lose E-cadherin = cells escape (EMT / cancer).</div>
+
+<h4>Inside: catenins</h4>
+<p>Cadherins link to <b>actin</b> through adaptor proteins called <b>catenins</b>.</p>
+<ul>
+<li><b>α-catenin = tension gauge.</b> Pulling force unfolds it → exposes a cryptic site → recruits <b>vinculin</b> → brings in more actin. Harder pull = stronger junction (mechanotransduction — turning force into a signal).</li>
+<li><b>β-catenin = double agent.</b> Adaptor gluing cadherin to actin AND a key player in the <b>Wnt</b> signaling pathway (a transcription co-activator), which misbehaves in cancer.</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Cadherin → catenin → actin (the "cats" grab the actin). α-catenin = stretchy tension gauge. β-catenin = double agent (glue by day, Wnt by night).</div>
+
+<h4>Nectin — the scout</h4>
+<p><span class="term">Nectin</span> is a second adhesion protein at adherens junctions, from the <b>IgSF</b> (immunoglobulin superfamily, antibody-like folds), and it's <b>calcium-independent</b>. It arrives first when two cells touch and recruits the cadherins (the heavy lifters). It links to actin via the adaptor <b>afadin</b>, and is the entry gateway for <b>herpes simplex virus</b>.</p>
+<div class="hook"><span class="lab">Hook</span> Nectin = the SCOUT (arrives first, calcium-free), calls in cadherin (the heavy lifter). Nectin → afadin → actin. "Nectin lets the herpes in."</div>
+
+<h3>Desmosomes & hemidesmosomes (the tough holds)</h3>
+<p><span class="term">Desmosomes</span> = spot-welds between cells using special cadherins (<b>desmoglein, desmocollin</b>), connecting inside to <b>intermediate filaments</b> (keratin) via adaptors <b>plakoglobin and desmoplakin</b> — not actin. <span class="term">Hemidesmosomes</span> ("half-desmosomes") pin a cell's bottom to the basal lamina using integrin <b>α6β4</b> (binds laminin → which links to type IV collagen), also connecting to intermediate filaments.</p>
+<div class="connect"><span class="lab">The contrast she loves</span> <b>Actin crew</b> = adherens junctions + focal adhesions (agile, moving). <b>Intermediate-filament crew</b> = desmosomes + hemidesmosomes (durable, heavy-duty). Match the junction to its skeleton.</div>
+<div class="trap"><span class="lab">Human perspective</span> <b>Pemphigus</b> = autoantibodies attack <b>desmoglein</b> → skin cells lose their spot-welds → blisters.</div>
+<div class="hook"><span class="lab">Hook</span> "D and H hold on hard" — Desmosome + Hemidesmosome use tough Intermediate filaments. Desmosome uses desmoglein/desmocollin → plakoglobin/desmoplakin. Hemidesmosome = α6β4.</div>
+
+<h3>Tight junctions (the seal)</h3>
+<p><span class="term">Tight junctions</span> sit <b>apical to</b> (above) the adherens junction and do two jobs: a <b>fence</b> (blocks proteins/lipids drifting between apical and basolateral membranes → preserves polarity) and a <b>barrier</b> (seals the gap between cells, walling off body cavities like the gut lumen from blood; essential in the blood-brain barrier).</p>
+<p>Main structural protein = <b>claudin</b> (4 transmembrane domains; extracellular loops zip together). <b>Occludin</b> is a non-essential helper that fine-tunes stability/leakiness. <b>Which claudin isoforms</b> a tissue uses sets its leakiness and ion selectivity (e.g. <b>claudin-16</b> in the kidney controls <b>magnesium</b>; <b>claudin-1</b> seals skin against water loss). Inside, tight junctions link to actin via <b>ZO</b> (zonula occludens) scaffold proteins.</p>
+<div class="trap"><span class="lab">Exam trap</span> <b>Trans</b>cellular = THROUGH the cell (via transporters). <b>Para</b>cellular = PAST/beside it (between cells) — the route tight junctions guard. And don't confuse <b>claudins</b> (tight junctions) with <b>connexins</b> (gap junctions).</div>
+<div class="hook"><span class="lab">Hook</span> Tight junction = Fence (keeps top/bottom separate) + Barrier (seals leaks). CLAUDin = the CLASP/zipper; its flavour = the leak setting. ZO holds the zipper to actin.</div>
+
+<h3>Gap junctions (the tunnels)</h3>
+<p><span class="term">Gap junctions</span> couple cells <b>electrically and metabolically</b> — ions and small molecules flow straight between cells so they act as one unit. Built from <b>connexins</b>: <b>6 connexins = 1 connexon</b> (hemichannel), and two connexons (one per cell) dock to form one channel; hundreds cluster into a plaque. Cutoff ~<b>1000 daltons</b>: ions, small sugars, nucleotides, and second messengers like <b>cAMP</b> pass; proteins (even a small one ~15,000 Da), nucleic acids, and organelles are too big.</p>
+<p><b>Examples:</b> heart muscle cells contract in sync via ions (calcium) flowing through; smooth muscle in the intestine (peristalsis); and during childbirth a specific connexin is massively upregulated in the uterus so its muscle contracts together.</p>
+<div class="hook"><span class="lab">Hook</span> 6 connexins = 1 connexon; two kiss = a tunnel. Cutoff ~1000 Da: ions/cAMP yes, proteins no (too fat). Syncs the heartbeat.</div>
+<figure class="fig"><svg viewBox="0 0 520 210" role="img" aria-label="Six connexins form a ring called a connexon; two connexons, one in each cell membrane, line up to form a continuous channel that passes small molecules."><text class="s-t" x="55" y="28">6 connexins = 1 connexon</text><circle cx="144" cy="100" r="13" class="s-accent"/><circle cx="127" cy="129" r="13" class="s-accent"/><circle cx="93" cy="129" r="13" class="s-accent"/><circle cx="76" cy="100" r="13" class="s-accent"/><circle cx="93" cy="71" r="13" class="s-accent"/><circle cx="127" cy="71" r="13" class="s-accent"/><circle cx="110" cy="100" r="10" class="s-card"/><text class="s-ts" x="92" y="104">pore</text><rect x="300" y="55" width="200" height="16" class="s-slab"/><rect x="300" y="130" width="200" height="16" class="s-slab"/><text class="s-ts" x="300" y="48">cell A membrane</text><text class="s-ts" x="300" y="172">cell B membrane</text><rect x="346" y="48" width="12" height="30" rx="4" class="s-key"/><rect x="362" y="48" width="12" height="30" rx="4" class="s-key"/><rect x="346" y="123" width="12" height="30" rx="4" class="s-key"/><rect x="362" y="123" width="12" height="30" rx="4" class="s-key"/><line x1="360" y1="88" x2="360" y2="113" stroke="var(--accent)" stroke-width="2" fill="none"/><polygon points="360.0,113.0 357.1,106.6 362.9,106.6" fill="var(--accent)"/><rect x="426" y="48" width="12" height="30" rx="4" class="s-key"/><rect x="442" y="48" width="12" height="30" rx="4" class="s-key"/><rect x="426" y="123" width="12" height="30" rx="4" class="s-key"/><rect x="442" y="123" width="12" height="30" rx="4" class="s-key"/><line x1="440" y1="88" x2="440" y2="113" stroke="var(--accent)" stroke-width="2" fill="none"/><polygon points="440.0,113.0 437.1,106.6 442.9,106.6" fill="var(--accent)"/><text class="s-ta" x="296" y="205">small molecules pass (&lt;1000 Da)</text></svg><figcaption>Gap junction build: six connexins ring up into one connexon (hemichannel). A connexon in each cell&#8217;s membrane docks with its partner to form one continuous tunnel. Ions and small messengers like cAMP pass (cutoff ~1000 Da); proteins are too big.</figcaption></figure>
+
+<h3>Loose adhesion molecules</h3>
+<ul>
+<li><b>Selectins</b> = calcium-dependent carbohydrate-binding proteins (lectins) on blood-vessel (endothelial) cells that catch and slow rolling <b>white blood cells</b> so they can exit at infection — the start of <b>extravasation</b> (squeezing out into tissue).</li>
+<li><b>IgSF CAMs</b> (antibody-fold, calcium-free): <b>NCAM</b> on neural cells (homophilic, fine-tunes connections), <b>ICAM</b> on endothelial cells (heterophilic, grabs integrins on white blood cells). These can be spread diffusely, not just concentrated in junctions.</li>
+</ul>
+<div class="connect"><span class="lab">N-cadherin vs NCAM (development)</span> N-cadherin = calcium-dependent, strong structural glue; knockout is embryonically lethal (neural tube/heart fail). NCAM = calcium-independent, fine-tuning; knockout survivable but causes brain miswiring. Strong glue vs fine adjustment.</div>
+<div class="hook"><span class="lab">Hook</span> SELECTins SELECTively grab rolling white cells (via sugars) to slow them for exit. Lectin = sugar-grabber (same idea from L1). NCAM = Neural; ICAM = grabs Integrins.</div>
+
+<h3>Tunneling nanotubes (the cool extra)</h3>
+<p><span class="term">Tunneling nanotubes</span> are long, thin membrane bridges (50–1500 nm wide) connecting cells over <b>long distances</b> (not just touching neighbours). They shuttle cargo — even mitochondria — and calcium along actin/microtubule tracks. Fragile, discovered ~15 years ago. Hijacked by <b>cancer cells</b> (to trade material in the tumour microenvironment) and <b>viruses</b> (to spread cell-to-cell while dodging the immune system).</p>
+<div class="hook"><span class="lab">Hook</span> Nanotubes = long-distance phone lines between cells. Cancer trades supplies, viruses sneak along them.</div>
+</section>
+
+<hr>
+
+<!-- ============ LECTURE 4 ============ -->
+<section id="l4">
+<p class="eyebrow">Lecture 4 · midterm cutoff</p>
+<h2>Signaling — how cells talk</h2>
+
+<p>Final step outward. A <span class="term">signal</span> is a molecule (the <b>ligand</b>) one cell releases; another catches it with a <b>receptor</b>; that fires a relay inside (the <b>signal transduction cascade</b>). Doorbell: finger (ligand), button (receptor), chime echoing through the house (cascade).</p>
+
+<h3>What a pathway changes, and how far it reaches</h3>
+<p><b>Three outcomes:</b> flip a metabolic enzyme (fast), switch gene transcription on/off (slow — needs transcription/translation, 30 min–hours), or rearrange the cytoskeleton (e.g. so an immune cell crawls toward infection).</p>
+<h4>Signaling ranges</h4>
+<ul>
+<li><b>Contact-dependent</b> — membrane-bound ligand touches the next cell.</li>
+<li><b>Paracrine</b> — a local squirt to neighbours (a few cell diameters).</li>
+<li><b>Synaptic</b> — a neuron fires; fast (~ms), neurotransmitter released at <b>high</b> concentration right at the target.</li>
+<li><b>Endocrine</b> — hormones into the blood, bodywide; slow, and very <b>dilute</b>.</li>
+<li><b>Autocrine</b> — a cell signals itself (cancer uses this to drive its own growth).</li>
+</ul>
+<div class="hook"><span class="lab">Hook</span> Touch → neighbours → nerve wire → bloodwide broadcast → talking to yourself. Far = slow + dilute; close = fast + strong.</div>
+<div class="connect"><span class="lab">Same signal, different cell</span> The receiving cell decides what a signal means. <b>Acetylcholine</b> slows heart pacemaker cells but triggers secretion in salivary cells. <b>Adrenaline</b> (one hormone, fight-or-flight) raises heart rate, dumps glucose, raises blood pressure — each tissue plays its own part.</div>
+
+<h3>Binding: specificity, affinity, KD</h3>
+<p><b>Specificity</b> = does the key fit? <b>Affinity</b> = how tight is the grip, measured by <b>KD</b> (dissociation constant). Backwards rule: a <b>smaller KD = stronger binding</b> (you need very little ligand to half-fill the receptors). So 10⁻¹⁰ binds tighter than 10⁻⁸.</p>
+<p>You measure it by adding labeled ligand and subtracting non-specific binding (binding to cells with no receptor, which rises linearly and never saturates) from total binding to get <b>specific binding</b>, which <b>saturates</b> (finite receptors). KD = the concentration where half the receptors are bound.</p>
+<div class="connect"><span class="lab">Amplification — you don't need all receptors</span> Maximum response happens with <b>well under 100%</b> of receptors bound, because each cascade step multiplies the signal. Her example: the erythropoietin (Epo) receptor gives a 50% response with only ~18% of receptors bound (~180 of ~1000). The "many weak things = big effect" thread, now inside the cell.</div>
+<div class="hook"><span class="lab">Hook</span> KD = how LITTLE ligand you need. Low number, strong grip. A few lit receptors → full response.</div>
+
+<h3>The two main switch types</h3>
+<h4>Kinases & phosphatases</h4>
+<p><b>Kinases</b> add a phosphate (to serine, threonine, or tyrosine); <b>phosphatases</b> remove it. The phosphate adds a <b>negative charge</b> that reshapes the protein and changes what it binds — which can turn it <b>ON or OFF</b> (not always on). The genome has ~1600 kinases / ~100+ phosphatases.</p>
+<div class="trap"><span class="lab">Exam trap</span> Phosphate doesn't always mean "on." Her key example: PKA phosphorylates glycogen synthase and turns it <b>OFF</b>.</div>
+<h4>G proteins (GTPases)</h4>
+<p>Molecular switches: <b>GTP = ON, GDP = OFF</b>. Two classes: <b>monomeric (small)</b> — Ras, Rho, Rap (~20–25 kDa, single proteins); <b>trimeric</b> — three subunits, used by GPCRs.</p>
+<p>For small G proteins: <b>GEF</b> (guanine-nucleotide exchange factor) turns them ON (swaps GDP for GTP); <b>GAP</b> (GTPase-activating protein) turns them OFF (speeds GTP → GDP); <b>GDI</b> holds them inactive. They're <b>lipid-anchored</b> (acylation/prenylation) to the membrane (e.g. Ras, Rho).</p>
+<div class="hook"><span class="lab">Hook</span> GTP = Go, GDP = Done. GEF = Gets 'Em Firing (ON); GAP = Gets 'em to stoP (OFF). Grease tags pin them to the membrane.</div>
+
+<h3>Building blocks: docking, domains, feedback</h3>
+<p>Activated receptors (and phosphorylated membrane lipids) become <b>docking sites</b> that assemble signaling complexes so the cascade fires fast. Proteins snap together with plug-in <b>domains</b>:</p>
+<div class="tablewrap"><table>
+<tr><th>Domain</th><th>Plugs into</th></tr>
+<tr><td><b>PH</b> (pleckstrin homology)</td><td>Phosphoinositides (tagged membrane lipids)</td></tr>
+<tr><td><b>SH2</b> and <b>PTB</b></td><td>Phosphorylated tyrosine</td></tr>
+<tr><td><b>SH3</b></td><td>Proline-rich sequences</td></tr>
+</table></div>
+<p>(<b>SH2</b> = Src Homology 2, named after the Src virus; conserved in hundreds of proteins. There's no logic to the name — just memorize that it grabs phosphotyrosine.)</p>
+<h4>Feedback</h4>
+<p><b>Positive feedback</b> sustains/amplifies a signal (e.g. an active kinase phosphorylates itself), so the response outlasts the trigger. <b>Negative feedback</b> shuts it down (a downstream product inhibits an upstream part); with a <b>delay</b> it produces <b>oscillations</b>.</p>
+<h4>Turning receptors off</h4>
+<p>Beyond removing the ligand: receptors get <b>downregulated</b> or <b>endocytosed</b> (pulled inside), then either <b>recycled</b> to the surface or sent to the <b>lysosome</b> and degraded.</p>
+<div class="hook"><span class="lab">Hook</span> PH → lipids. SH2/PTB → phospho-tyrosine. SH3 → proline. Positive feedback = mic feedback loop; negative feedback = thermostat (delayed = oscillations).</div>
+
+<h3>Second messengers</h3>
+<p>The ligand is the "first messenger" outside; <span class="term">second messengers</span> are small molecules inside that spike/drop fast and amplify the signal. Key ones: <b>cAMP, cGMP, calcium, IP3, DAG</b>. Most diffuse through the cytosol — <b>DAG is the only membrane-bound one</b> (it's a lipid).</p>
+<div class="trap"><span class="lab">Exam trap</span> <b>ATP is NOT a second messenger</b> — it's the energy currency and the raw material cAMP is made from.</div>
+<div class="hook"><span class="lab">Hook</span> Second messengers spread fast inside: cAMP, cGMP, Ca²⁺, IP3, DAG. DAG = the only membrane one. ATP = fuel, not a messenger.</div>
+
+<h3>Intracellular (nuclear hormone) receptors</h3>
+<p>Most ligands can't cross the membrane (too big/charged). But <b>small, hydrophobic</b> ones — steroid hormones (cortisol, estradiol, testosterone) and vitamin D — slip straight through and bind <b>nuclear hormone receptors</b> inside. These ARE gene switches, with three parts: a C-terminal <b>ligand-binding domain</b>, a <b>DNA-binding domain</b> (highly conserved), and a variable <b>transcription-activating domain</b>. Hormone binds → receptor goes to the nucleus → switches target genes on. They ride the blood on carrier proteins and work as dimers.</p>
+<div class="hook"><span class="lab">Hook</span> Small + greasy = slips through to an INSIDE receptor that flips genes on. (Steroids and vitamin D.)</div>
+
+<h3>GPCRs — the main event</h3>
+<p><span class="term">GPCRs</span> = the biggest receptor family and biggest drug target. <b>Seven transmembrane passes</b> (remember from L1). Their ligands range from hormones and peptides to <b>light photons</b> (vision) and <b>odorants</b> (smell).</p>
+<h4>The trimeric G protein cycle</h4>
+<p>A trimeric G protein has <b>α, β, γ</b> subunits, lipid-anchored to the membrane; <b>α holds GDP/GTP</b>. Ligand binds the GPCR → it nudges the G protein → <b>Gα swaps GDP for GTP</b> → Gα <b>dissociates</b> from βγ → active Gα switches on a downstream effector. To reset, Gα hydrolyzes GTP → GDP (helped by its GAP, called <b>RGS</b>) → rejoins βγ.</p>
+<div class="trap"><span class="lab">Exam trap</span> The <b>active</b> Gα is bound to <b>GTP</b>, not GDP. "Active + GDP" is the classic FALSE statement.</div>
+<h4>The three effectors + Gα classes</h4>
+<p>Gα activates one of: <b>adenylyl cyclase</b>, <b>phospholipase C</b>, or <b>ion channels</b>. The letter names the job:</p>
+<div class="tablewrap"><table>
+<tr><th>Gα</th><th>Effect</th></tr>
+<tr><td><b>Gαs</b></td><td><b>S</b>timulates adenylyl cyclase → cAMP up</td></tr>
+<tr><td><b>Gαi</b></td><td><b>I</b>nhibits adenylyl cyclase → cAMP down</td></tr>
+<tr><td><b>Gαq</b></td><td>Activates phospholipase C</td></tr>
+<tr><td><b>Gαt</b></td><td>Transducin — vision</td></tr>
+</table></div>
+<div class="hook"><span class="lab">Hook</span> Seven crossings = GPCR (even senses light + smell). Ligand → Receptor → G protein → effector. Gα: s = Stimulate, i = Inhibit, q = cue PLC, t = Transducin. RGS resets it.</div>
+<figure class="fig"><svg viewBox="0 0 540 230" role="img" aria-label="Adrenaline binds a seven-pass GPCR, which activates Gs, which switches on adenylyl cyclase to make cAMP, which activates PKA, which breaks down glycogen."><rect x="20" y="70" width="500" height="20" class="s-slab"/><text class="s-ts" x="20" y="34">OUTSIDE</text><text class="s-ts" x="20" y="200">INSIDE (cytosol)</text><circle cx="90" cy="44" r="10" class="s-key"/><text class="s-tk" x="66" y="30">adrenaline</text><line x1="90" y1="55" x2="90" y2="66" stroke="var(--hook)" stroke-width="2" fill="none"/><polygon points="90.0,66.0 87.1,59.6 92.9,59.6" fill="var(--hook)"/><rect x="72" y="66" width="5" height="28" rx="2" class="s-accent"/><rect x="79" y="66" width="5" height="28" rx="2" class="s-accent"/><rect x="86" y="66" width="5" height="28" rx="2" class="s-accent"/><rect x="93" y="66" width="5" height="28" rx="2" class="s-accent"/><rect x="100" y="66" width="5" height="28" rx="2" class="s-accent"/><rect x="107" y="66" width="5" height="28" rx="2" class="s-accent"/><rect x="114" y="66" width="5" height="28" rx="2" class="s-accent"/><text class="s-ta" x="70" y="112">GPCR (7-pass)</text><circle cx="150" cy="104" r="12" class="s-head2"/><text class="s-ts" x="138" y="130">G&#945;s</text><line x1="168" y1="104" x2="210" y2="104" stroke="var(--muted)" stroke-width="1.6" fill="none"/><polygon points="210.0,104.0 203.6,106.9 203.6,101.1" fill="var(--muted)"/><rect x="214" y="66" width="24" height="28" rx="5" class="s-accent"/><text class="s-ta" x="200" y="112">adenylyl</text><text class="s-ta" x="204" y="124">cyclase</text><line x1="240" y1="104" x2="282" y2="104" stroke="var(--muted)" stroke-width="1.6" fill="none"/><polygon points="282.0,104.0 275.6,106.9 275.6,101.1" fill="var(--muted)"/><circle cx="300" cy="104" r="12" class="s-key"/><text class="s-tk" x="288" y="132">cAMP</text><line x1="318" y1="104" x2="360" y2="104" stroke="var(--muted)" stroke-width="1.6" fill="none"/><polygon points="360.0,104.0 353.6,106.9 353.6,101.1" fill="var(--muted)"/><rect x="364" y="92" width="34" height="24" rx="6" class="s-accent"/><text class="s-ta" x="368" y="108">PKA</text><line x1="400" y1="104" x2="442" y2="104" stroke="var(--muted)" stroke-width="1.6" fill="none"/><polygon points="442.0,104.0 435.6,106.9 435.6,101.1" fill="var(--muted)"/><text class="s-t" x="446" y="100">glycogen</text><text class="s-t" x="446" y="114">broken down</text><text class="s-ts" x="150" y="210">each step multiplies the signal (amplification)</text></svg><figcaption>The adrenaline chain, drawn out: ligand &#8594; 7-pass GPCR &#8594; G&#945;s &#8594; adenylyl cyclase &#8594; a burst of cAMP &#8594; PKA &#8594; glycogen broken down for fast fuel. Each enzyme step multiplies the signal, so one hormone molecule triggers a huge response.</figcaption></figure>
+
+<h3>The adenylyl cyclase → cAMP → PKA pathway</h3>
+<p><span class="term">Adenylyl cyclase</span> is a membrane enzyme that turns <b>ATP → cAMP</b>. <b>cAMP</b> is a fast second messenger, destroyed quickly by <b>phosphodiesterase</b> (so it's a sharp spike, not a plateau — fun fact: caffeine blocks phosphodiesterase). cAMP activates <b>PKA</b> (protein kinase A, a serine/threonine kinase): PKA normally has 2 regulatory + 2 catalytic subunits; cAMP binds the regulatory subunits (cooperatively) → releases the active catalytic subunits.</p>
+<div class="big-picture">
+<div class="chain" style="margin-top:0">
+<span class="step">Adrenaline</span><span class="arr">→</span>
+<span class="step">GPCR</span><span class="arr">→</span>
+<span class="step">Gαs</span><span class="arr">→</span>
+<span class="step">adenylyl cyclase</span><span class="arr">→</span>
+<span class="step">cAMP</span><span class="arr">→</span>
+<span class="step">PKA</span><span class="arr">→</span>
+<span class="step">glycogen broken down</span>
+</div>
+<p style="margin-bottom:0;font-size:.9rem"><b>The glycogen pathway (fight-or-flight needs instant fuel):</b> PKA does two things at once. It <b>inhibits</b> glycogen synthesis by phosphorylating and inactivating <b>glycogen synthase</b> (stop storing glucose). And it <b>stimulates</b> breakdown by phosphorylating <b>glycogen phosphorylase kinase</b> → which activates <b>glycogen phosphorylase</b> → which chops glycogen into glucose. Stop saving, start spending.</p>
+</div>
+<div class="connect"><span class="lab">Amplification in action</span> One adrenaline molecule → one receptor → but each enzyme in the cascade processes thousands of substrates, so you can end up activating ~10⁸ molecules of glycogen phosphorylase. A whisper becomes a roar.</div>
+<div class="hook"><span class="lab">Hook</span> Relay runs top-down: Ligand → Receptor → G protein → Cyclase → cAMP → PKA → payoff. Adrenaline/PKA: stop storing (synthase OFF), start spending (break glycogen down).</div>
+
+<h3>Drugs on receptors</h3>
+<p>An <b>agonist</b> mimics the ligand and activates the receptor (often even more strongly — lower KD); e.g. isoproterenol relaxes bronchial muscle to treat asthma. An <b>antagonist</b> blocks the binding site without activating it; <b>beta blockers</b> (e.g. propranolol) are antagonists that stop adrenaline from raising heart rate — used for arrhythmias and stage fright.</p>
+<div class="hook"><span class="lab">Hook</span> Agonist = fake key that works (ON). Antagonist = key that jams the lock (ANTI = against). Beta blocker = antagonist.</div>
+</section>
+
+<hr>
+
+<!-- ============ CHEAT SHEET ============ -->
+<section id="cheat">
+<p class="eyebrow">Last-minute</p>
+<h2>One-glance cheat sheet</h2>
+<div class="cheat">
+<h3>The connections that unlock everything</h3>
+<ul>
+<li><span class="k">Lumen = outside.</span> Sugars face out, GPI anchors outside, protein orientation (set in ER) never flips.</li>
+<li><span class="k">Many weak = one strong.</span> Membrane van der Waals, cadherin clusters, signal amplification.</li>
+<li><span class="k">Anchors + adaptors.</span> Lipid tags pin proteins to membranes; junctions reach the skeleton only through adaptors.</li>
+<li><span class="k">Every ON has an OFF.</span> Kinase/phosphatase, GEF/GAP, make/destroy cAMP, receptor endocytosis.</li>
+<li><span class="k">Detach = danger.</span> Lose ECM anchor → anoikis; lose E-cadherin → EMT. Both let cancer spread.</li>
+<li><span class="k">Lectins twice.</span> Sugar-grabbers for cell recognition (L1) and selectins catching white cells (L3).</li>
+</ul>
+</div>
+<div class="cheat">
+<h3>Fast facts</h3>
+<ul>
+<li><span class="k">Biggest membrane:</span> rough ER (not plasma membrane).</li>
+<li><span class="k">3 lipids:</span> Please Ship Sterols (Phosphoglycerides, Sphingolipids, Sterols).</li>
+<li><span class="k">Heads:</span> PE/PS/PC — only PS charged (negative). PI = rare, signaling, inner face.</li>
+<li><span class="k">Sides:</span> inside = PS/PE/PI (charged); outside = glycolipids/sphingomyelin (sugary).</li>
+<li><span class="k">Fluidity:</span> straight + long + cold = stiff; kinked + short + warm = runny. Cholesterol = buffer.</li>
+<li><span class="k">Anchors:</span> acyl/prenyl = inside; GPI = outside (built in ER lumen).</li>
+<li><span class="k">Glycosylation:</span> N = asparagine/ER; O = Ser-Thr/Golgi.</li>
+<li><span class="k">Blood:</span> O = no cap = universal donor; AB = all caps = universal recipient.</li>
+<li><span class="k">ECM blocks:</span> SPA (Structural, Proteoglycans, Adhesive).</li>
+<li><span class="k">Collagen:</span> Gly every 3rd; I bone, II carTWOlage, III skin/vessels, IV floor. Vitamin C / scurvy. 67 nm stagger. Bone 70/30.</li>
+<li><span class="k">Laminin</span> = cross (αβγ) + type IV; <span class="k">fibronectin</span> = type I + RGD (force unfolds it).</li>
+<li><span class="k">GAGs:</span> Hungry Cats Have Kittens; hyaluronan = rule-breaker; aggrecan + collagen = knee cushion.</li>
+<li><span class="k">Integrins:</span> α+β; bent off / extended on; talin = on-switch; detach → anoikis (cancer bypasses).</li>
+<li><span class="k">Cadherins:</span> need CAlcium; → catenins → actin. α = tension gauge; β = also Wnt. E/N/P tissues. Compaction, EMT.</li>
+<li><span class="k">Skeleton:</span> Actin crew = adherens + focal adhesion; IF crew = desmosome + hemidesmosome (α6β4).</li>
+<li><span class="k">Tight junction</span> = fence + barrier (claudins; ZO → actin). Trans = through, para = between.</li>
+<li><span class="k">Gap junction</span> = 6 connexins/connexon, ~1000 Da cutoff (ions/cAMP yes, proteins no).</li>
+<li><span class="k">Signaling ranges:</span> contact, paracrine, synaptic, endocrine, autocrine.</li>
+<li><span class="k">KD:</span> lower = tighter. Amplification → full response below 100% occupancy.</li>
+<li><span class="k">Switches:</span> kinase/phosphatase (phosphate can turn OFF); GTP on/GDP off; GEF on/GAP off (RGS = trimeric GAP).</li>
+<li><span class="k">Domains:</span> PH → lipids, SH2/PTB → phospho-Tyr, SH3 → proline.</li>
+<li><span class="k">2nd messengers:</span> cAMP, cGMP, Ca²⁺, IP3, DAG (DAG membrane-bound; ATP is NOT one).</li>
+<li><span class="k">Gα:</span> s stimulate, i inhibit AC; q = PLC; t = transducin.</li>
+<li><span class="k">Adrenaline chain:</span> Ligand→GPCR→Gαs→adenylyl cyclase→cAMP→PKA→glycogen breakdown (synthase OFF).</li>
+<li><span class="k">Drugs:</span> agonist activates; antagonist blocks (beta blocker).</li>
+</ul>
+</div>
+</section>
+
+<footer>MBB 322 · Lectures 1–4 · full-detail companion to your flashcards and practice exam. Cutoff: end of Lecture 4.</footer>
+</div>
+
+<script>
+document.querySelectorAll('nav.top a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+
+</body></html>

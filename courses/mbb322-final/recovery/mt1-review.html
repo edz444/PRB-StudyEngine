@@ -1,0 +1,574 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MBB 322 Midterm 1 Review</title>
+<style>
+/* Layout: single-column study worksheet; sticky header with lecture filter + live score; question cards reveal answer + teaching explanation */
+:root{
+  --bg:#f3f1ec; --surface:#ffffff; --surface-2:#f7f6f2;
+  --ink:#1c2321; --muted:#5d6865; --line:#e2ded5;
+  --accent:#0e7490; --accent-soft:#d6ebef;
+  --hook:#c2410c; --hook-soft:#fbe6da;
+  --good:#15803d; --good-soft:#dcf0e1; --bad:#b91c1c; --bad-soft:#f6dcdc;
+  --shadow:0 1px 2px rgba(28,35,33,.06),0 2px 10px rgba(28,35,33,.05);
+  --serif:"Fraunces","Iowan Old Style",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13181a; --surface:#1b2225; --surface-2:#20282b;
+  --ink:#eef2f1; --muted:#9aa8a5; --line:#2d373a;
+  --accent:#4cc3d6; --accent-soft:#113038;
+  --hook:#f08a53; --hook-soft:#3a2013;
+  --good:#5bd38a; --good-soft:#123222; --bad:#f28b8b; --bad-soft:#3a1717;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 12px rgba(0,0,0,.25);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#13181a; --surface:#1b2225; --surface-2:#20282b;
+  --ink:#eef2f1; --muted:#9aa8a5; --line:#2d373a;
+  --accent:#4cc3d6; --accent-soft:#113038;
+  --hook:#f08a53; --hook-soft:#3a2013;
+  --good:#5bd38a; --good-soft:#123222; --bad:#f28b8b; --bad-soft:#3a1717;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 12px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:0 64px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px;margin-bottom:8px}
+.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.82rem;margin:2px 0 0}
+.score{font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.score b{color:var(--accent);font-size:1rem}
+.controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.filter{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:.78rem;font-weight:500;padding:5px 11px;border-radius:999px;cursor:pointer;transition:.12s}
+.filter:hover{border-color:var(--accent)}
+.filter[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+:root[data-theme="dark"] .filter[aria-pressed="true"],
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .filter[aria-pressed="true"]{color:#06222a}}
+.spacer{flex:1}
+.textbtn{background:none;border:none;color:var(--muted);font:inherit;font-size:.76rem;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:4px}
+.textbtn:hover{color:var(--accent)}
+
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0 22px;box-shadow:var(--shadow)}
+.intro p{margin:0;font-size:.86rem;color:var(--muted)}
+.intro b{color:var(--ink)}
+
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:120px}
+.q.hidden{display:none}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:4px}
+.qnum{font-family:var(--serif);font-weight:600;color:var(--accent);font-size:1rem;line-height:1.4;min-width:1.7em}
+.tag{font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.tag.app{background:var(--hook-soft);color:var(--hook);border-color:transparent}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.stem{font-size:.95rem;margin:2px 0 12px;line-height:1.5}
+.stem .lead{color:var(--muted);font-style:italic}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:.9rem;padding:9px 12px;border-radius:9px;cursor:pointer;transition:.1s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .ltr{font-weight:700;color:var(--muted);min-width:1.1em}
+.opt:disabled{cursor:default}
+.opt.correct{background:var(--good-soft);border-color:var(--good)}
+.opt.correct .ltr{color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.picked{box-shadow:0 0 0 2px var(--accent) inset}
+
+.reveal{margin-top:12px}
+.showbtn{border:1px solid var(--accent);background:none;color:var(--accent);font:inherit;font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer}
+.showbtn:hover{background:var(--accent-soft)}
+.answer{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.answer.hidden{display:none}
+.verdict{font-size:.8rem;font-weight:700;margin:0 0 6px}
+.verdict.ok{color:var(--good)} .verdict.no{color:var(--bad)}
+.ansline{font-size:.86rem;margin:0 0 8px}
+.ansline .key{font-weight:700;color:var(--good)}
+.explain{font-size:.88rem;color:var(--accent);line-height:1.55;margin:0}
+.hook{display:block;margin-top:8px;font-size:.84rem;color:var(--ink)}
+.hook b{color:var(--hook)}
+.model{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:.88rem;line-height:1.55;margin:4px 0 0}
+.model .ml{font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}
+.fillbox{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:.9rem;align-items:center;margin:4px 0 2px}
+.fillbox .lab{color:var(--ink)}
+.fillbox .val{font-weight:700;color:var(--good);text-align:right;font-size:.86rem}
+footer{color:var(--muted);font-size:.76rem;text-align:center;margin-top:28px;line-height:1.6}
+@media (max-width:480px){h1{font-size:1.25rem}.stem{font-size:.9rem}.opt{font-size:.86rem}}
+</style>
+
+<header class="top">
+  <div class="wrap" style="padding-block:0">
+    <div class="title-row">
+      <div>
+        <h1>MBB 322 Midterm 1 Review</h1>
+        <p class="sub">Lectures 1–4 · built in Prof's question style · tap an answer, then reveal</p>
+      </div>
+      <div class="score" id="score">Attempted <b id="sAtt">0</b> · Correct <b id="sCor">0</b></div>
+    </div>
+    <div class="controls" id="filters">
+      <button class="filter" data-f="all" aria-pressed="true">All</button>
+      <button class="filter" data-f="L1">Membranes</button>
+      <button class="filter" data-f="L2">ECM &amp; Integrins</button>
+      <button class="filter" data-f="L3">Junctions</button>
+      <button class="filter" data-f="L4">Signaling</button>
+      <button class="filter" data-f="INT">Integration</button>
+      <span class="spacer"></span>
+      <button class="textbtn" id="revealAll">Reveal all</button>
+      <button class="textbtn" id="reset">Reset</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <p><b>How to use this.</b> These questions mirror how she actually asks: tricky "which is FALSE / INCORRECT" multiple choice, application scenarios where you combine ideas, reason-from-logic tables, and short answers that want the <i>why</i>. For MC, pick an option first — it gets scored — then hit <b>Show answer</b> for the full explanation. Short-answer and table questions have a model answer to check yourself against. The <b>Integration</b> set pulls across lectures, like her hardest questions. Midterm cutoff is the end of Lecture 4 (GPCRs → adenylyl cyclase → glycogen breakdown).</p>
+  </div>
+  <div id="quiz"></div>
+  <footer>Study tool · not an official exam · work a section, reveal, and re-run the ones you miss.</footer>
+</div>
+
+<script>
+const Q = [
+/* ========================= LECTURE 1 — MEMBRANES ========================= */
+{l:"L1",app:0,stem:"Which of the following is a glycolipid?",
+opts:["Phosphatidic acid","Galactocerebroside","Sphingomyelin","Phosphatidylserine","Phosphatidylcholine"],a:1,
+ex:"A glycolipid is a sphingolipid capped with sugar. Galactocerebroside is sphingosine + one sugar (galactose). Sphingomyelin is also sphingosine-based but its cap is phosphocholine (a phosphate), so it's a phospholipid, not a glycolipid. The phosphatidyl- lipids are all glycerol-based phospholipids.",
+hook:"Glyco = sugar. 'Cerebroside' = one sugar on sphingosine. 'Sphingomyelin' sounds sugary but its cap is phosphate."},
+
+{l:"L1",app:1,stem:"Which statement concerning phosphatidylinositol (PI) is FALSE?",
+opts:["It is enriched on the cytoplasmic face of the plasma membrane","It can be modified by phosphorylation","It is a phosphoglyceride","It has a net positive charge","It has roles in cell signaling"],a:3,
+ex:"PI's inositol-ring head gets phosphate groups added (by kinases) — phosphates are negative, and the lipid is never net positive. Everything else is true: PI is a glycerol-based phosphoglyceride, sits on the inner (cytosolic) face where its signaling partners live, and its phosphorylated forms are docking sites / give rise to IP3.",
+hook:"Phosphates are NEGATIVE. A phosphorylated lipid can't be net positive — that's the fake option."},
+
+{l:"L1",app:0,stem:"What are the building blocks of a phosphoglyceride?",
+opts:["Glycerol + 2 phosphates + 1 fatty acid","Glycerol + 1 phosphate + 2 fatty acids","Glycerol + 1 phosphate","Glycerol + 3 fatty acids","Glycerol + 1 phosphate + 3 fatty acids"],a:1,
+ex:"Glycerol has 3 carbons. Two carbons hold fatty-acid tails; the third holds one phosphate (which connects to the head group). Two tails + one phosphate head = amphipathic, which is what lets it form a bilayer.",
+hook:"Glycerol E-shape: TWO greasy tails + ONE phosphate head."},
+
+{l:"L1",app:0,stem:"Which phospholipid is enriched in the cytoplasmic (inner) leaflet of the plasma membrane?",
+opts:["Sphingomyelin","Phosphatidylcholine","Phosphatidylserine","Glycolipids","Cholesterol"],a:2,
+ex:"The inner face carries the negatively charged / signaling lipids: PS, PE, and PI. PS's negative charge recruits proteins inside the cell — and flipping it outward is the apoptosis 'eat me' signal. Sphingomyelin and glycolipids face OUT (sugars face out).",
+hook:"Inside = charged/signaling crowd (PS, PE, PI). Outside = sugary crowd (sphingomyelin, glycolipids)."},
+
+{l:"L1",app:0,stem:"What property of lipids allows them to aggregate when mixed with water?",
+opts:["Negative charge on phosphatidylserine","Their amphipathic nature","The hydrophilic fatty acid tails","A high concentration of cholesterol","Ionic bonds"],a:1,
+ex:"Amphipathic = water-loving head + water-fearing tails. In water, heads face out and tails hide inward, so the lipids self-assemble into micelles, bilayers, or vesicles. Note the trap: fatty-acid tails are hydrophobic, not hydrophilic.",
+hook:"Amphipathic = 'amphibian,' happy in water and out of it. That split is what drives self-assembly."},
+
+{l:"L1",app:0,stem:"Fluorescence recovery after photobleaching (FRAP) is used to:",
+opts:["Identify membrane proteins","Determine if a protein is on the outside or inside of the membrane","Determine if a protein is free to move in the plane of the membrane","Irreversibly photobleach a fluorescent protein","Determine if a lipid is on the basolateral surface"],a:2,
+ex:"FRAP bleaches a glowing spot with a laser, then watches whether glow moves back in. Recovery = lateral mobility. Full recovery means freely mobile; partial recovery means a fraction is anchored (e.g. tethered to the cytoskeleton).",
+hook:"FRAP = bleach a spot, watch it 'heal.' Full re-glow = movers; partial = some anchored down."},
+
+{l:"L1",app:0,stem:"The backbone of a glycolipid is:",
+opts:["Sphingosine","Glycerol","Isoprene","Fatty acid","Peptide"],a:0,
+ex:"Glycolipids are sphingolipids with sugar heads, and all sphingolipids are built on sphingosine (a long-chain amino alcohol), not glycerol. Glycerol is the backbone of phosphoglycerides; isoprene builds prenyl groups/sterols.",
+hook:"Glycolipid = sugary SPHINGOlipid → SPHINGOsine backbone."},
+
+{l:"L1",app:1,stem:"You're told a newly discovered membrane has essentially NO glycolipids. Which membrane is the most likely candidate, and what's the reasoning?",
+opts:["Myelin — because it needs heavy insulation","The mitochondrial inner membrane — because glycolipid sugars are added only in the Golgi lumen, and mitochondrial membranes never pass through the Golgi","The apical gut membrane — because it faces a harsh pH","The exoplasmic leaflet of the plasma membrane — because sugars face inward there"],a:1,
+ex:"This is a reason-from-logic question she loves. Glycolipid sugars are attached in the Golgi lumen (topologically = outside the cell). A membrane that never travels through the Golgi — mitochondria, ER — therefore can't acquire glycolipids. Myelin is the opposite: it's glycolipid-rich.",
+hook:"No Golgi visit = no sugar coat. Mitochondria skip the Golgi sugar shop, so no glycolipids."},
+
+{l:"L1",app:1,stem:"TABLE: mark each change as makes the membrane MORE fluid, LESS fluid, or NO EFFECT. (Reveal for the key.)",
+type:"fill",rows:[["More saturated fatty acids","LESS fluid"],["More longer-chain fatty acids","LESS fluid"],["A lower temperature","LESS fluid"]],
+ex:"All three push toward the stiff, gel-like state. Saturated = straight tails that pack tightly. Longer tails = more van der Waals contacts holding them together. Lower temperature = less motion. Fluidity is raised instead by short tails, unsaturated (kinked) tails, and higher temperature.",
+hook:"Straight + long + cold = stiff. Kinked + short + warm = fluid."},
+
+{l:"L1",app:1,stem:"PREDICT & EXPLAIN: Which organism most likely has the HIGHEST percentage of unsaturated fatty acids in its membranes — (A) Antarctic fish, (B) desert iguana, (C) human, (D) polar bear? Explain.",
+type:"short",
+model:"Antarctic fish (A). It lives in near-freezing water, where membranes risk becoming too rigid (gel-like) and freezing. To keep membranes fluid at that low temperature, it packs in more unsaturated fatty acids, whose kinks prevent tight packing. Warm-bodied/warm-environment animals need fewer kinks to stay at the right fluidity.",
+ex:"Same logic as E. coli adjusting its lipids: cold organisms add double-bond kinks to stop the membrane freezing. The coldest environment wins, so the Antarctic fish needs the most unsaturation.",
+hook:"Cold = add kinks to stay fluid. Coldest animal = most unsaturated."},
+
+{l:"L1",app:1,stem:"Uncatalyzed lipid 'flip-flop' between leaflets is extremely rare. Why — and what makes it happen when it needs to?",
+opts:["The tails are too long to move; special lipases shorten them","The polar head must be dragged through the hydrophobic core, which is very unfavorable; flippases/scramblases catalyze it when needed","Charged heads repel each other electrostatically; cholesterol shields them","The leaflets are covalently cross-linked; proteases must cut them first"],a:1,
+ex:"Sideways diffusion and rotation are fast, but flipping to the other leaflet means forcing a water-loving head through the greasy middle — thermodynamically awful, so it basically doesn't happen on its own (half-life ~days). Enzymes (flippases, scramblases) catalyze it, e.g. to balance newly made lipids across the ER bilayer.",
+hook:"Flip-flop = dragging a wet head through grease. Nearly never happens alone; needs a flippase."},
+
+{l:"L1",app:1,stem:"Cholesterol's effect on membrane fluidity is best described as:",
+opts:["It always increases fluidity regardless of amount","It always decreases fluidity regardless of amount","It buffers fluidity: at high levels it stiffens (immobilizes tails), at low levels it slightly increases fluidity by keeping tails apart","It has no effect on fluidity, only on permeability"],a:2,
+ex:"Cholesterol is a two-faced buffer. A lot of it wedges in and locks tails down (stiffer). A little keeps tails from packing too tightly (slightly more fluid). Net effect: it resists big swings in either direction.",
+hook:"Cholesterol = the thermostat: too fluid → stiffens; too stiff → loosens."},
+
+{l:"L1",app:0,stem:"Lipid rafts are best described as membrane microdomains that are:",
+opts:["Enriched in cholesterol and sphingolipids, slightly thicker and more ordered, gathering signaling and GPI-anchored proteins","Enriched in phosphatidylserine on the inner leaflet, triggering apoptosis","Regions where the bilayer has free edges","Pores made of connexins that let ions pass"],a:0,
+ex:"Rafts are cholesterol + sphingolipid clusters. The long saturated sphingolipid tails pack tightly with cholesterol, so rafts are thicker and more ordered, and act as platforms concentrating signaling and GPI-anchored proteins. First identified as detergent-resistant membrane patches.",
+hook:"Rafts = thick, orderly VIP tables of cholesterol + sphingolipids."},
+
+{l:"L1",app:1,stem:"On a hydropathy plot of a protein's sequence, a stretch of ~20–30 residues giving a strongly POSITIVE value most likely represents:",
+opts:["A disulfide-bonded loop in the ER lumen","A hydrophobic membrane-spanning α-helix","A glycosylation site facing outside","A peripheral protein binding site"],a:1,
+ex:"A positive hydropathy value means it would cost free energy to put that stretch in water — i.e. it's hydrophobic. A hydrophobic run of ~20–30 residues is just long and greasy enough to cross the bilayer as an α-helix.",
+hook:"Positive hydropathy = greasy = crosses the membrane. 20–30 residues = one helix pass."},
+
+{l:"L1",app:0,stem:"Bacteriorhodopsin has seven transmembrane domains. This seven-pass architecture is shared by which major, heavily drug-targeted family?",
+opts:["Integrins","G-protein coupled receptors (GPCRs)","Cadherins","Beta-barrel porins"],a:1,
+ex:"Seven transmembrane passes should immediately flag GPCRs — the largest receptor family and the target of a huge fraction of drugs. Bacteriorhodopsin is the studied structural example of the 7-TM fold.",
+hook:"Seven crossings = GPCR club. Bacteriorhodopsin is the poster child."},
+
+{l:"L1",app:1,stem:"A GPI-anchored protein ends up on the OUTSIDE (exoplasmic) face of the plasma membrane. Why does its orientation come out this way?",
+opts:["It flips across the membrane at the cell surface via a flippase","The GPI anchor is attached in the ER lumen, which is topologically equivalent to the outside of the cell, and that orientation is maintained through trafficking","It is synthesized directly on the outer leaflet by surface enzymes","Its hydrophobic helix spontaneously rotates to face outward"],a:1,
+ex:"Topology again: the ER lumen = the future cell exterior. A protein clipped onto a pre-built GPI anchor in the ER lumen is already facing what becomes the outside, and that orientation is locked and carried through Golgi → vesicle → surface. Nothing flips later.",
+hook:"Lumen = outside. Attached in the ER lumen → ends up facing out. Orientation never flips."},
+
+{l:"L1",app:1,stem:"Acylation and prenylation both anchor proteins to the membrane. Which statement is correct?",
+opts:["Both anchor proteins to the exoplasmic (outer) face","Both anchor to the cytosolic (inner) face; acylation uses a straight fatty acid (myristate/palmitate), prenylation uses a branched isoprenoid (farnesyl/geranylgeranyl)","Acylation anchors outside, prenylation anchors inside","Both require attachment in the ER lumen like GPI anchors"],a:1,
+ex:"Acylation (myristate 14C / palmitate 16C, straight) and prenylation (farnesyl 15C / geranylgeranyl 20C, branched) both tether proteins to the CYTOSOLIC face. GPI is the one that anchors outside. Ras and Rho use these inner-face lipid anchors.",
+hook:"Acyl + prenyl = INSIDE anchors (Ras/Rho). GPI = OUTSIDE anchor. Prenyl = branched, acyl = straight."},
+
+{l:"L1",app:1,stem:"Which correctly contrasts N-linked and O-linked glycosylation?",
+opts:["N-linked occurs in the Golgi on Ser/Thr; O-linked in the ER on Asn","N-linked occurs in the ER on asparagine (a 14-sugar block from dolichol); O-linked in the Golgi on serine/threonine","Both occur only in the ER on asparagine","Both occur only in the Golgi on cysteine"],a:1,
+ex:"N-linked: in the ER, a preassembled 14-sugar block is transferred from dolichol onto asparagiNe (N). O-linked: later, in the Golgi, sugars are added onto the O–H of serine/threonine. Proteoglycans and mucins are heavily O-linked.",
+hook:"N-linked = asparagiNe, in the ER. O-linked = the O–H of Ser/Thr, in the Golgi."},
+
+{l:"L1",app:1,stem:"Why is type O considered the universal blood donor?",
+opts:["Type O red cells carry no A or B sugar antigens, so a recipient's immune system has nothing foreign to attack","Type O cells carry both A and B antigens, so they match everyone","Type O makes no antibodies, so it accepts any blood","Type O cells lack a plasma membrane"],a:0,
+ex:"You raise antibodies against any A/B sugar you personally lack. O red cells have no A or B cap at all, so no recipient sees a foreign sugar → universal donor. (Flip side: AB has both caps, attacks nothing, so it's the universal recipient.)",
+hook:"O = no caps → nothing foreign to attack → universal donor. AB = all caps → attacks nothing → universal recipient."},
+
+{l:"L1",app:1,stem:"To extract a functional INTEGRAL membrane protein for study, which approach is correct?",
+opts:["A change in pH or ionic strength, because integral proteins are loosely surface-bound","A mild non-ionic detergent (e.g. Triton X-100), which solubilizes it while keeping it folded; an ionic detergent like SDS would denature it","Boiling in SDS, to keep it functional","Water alone, since integral proteins are water-soluble"],a:1,
+ex:"Integral proteins are wedged in the bilayer, so only detergent can free them (pH/salt changes only release peripheral proteins). Use a gentle non-ionic detergent (Triton X-100) to keep the protein functional; SDS (ionic) rips structure apart and is for gels.",
+hook:"Peripheral = pH/salt nudge. Integral = detergent. Triton = gentle (works), SDS = harsh (destroys)."},
+
+{l:"L1",app:1,stem:"The hydrophobic effect that drives bilayer assembly is best described as:",
+opts:["An attractive force pulling the greasy tails toward each other","Not an attraction at all — it's driven by repulsion from water, which forces nonpolar groups together to preserve its hydrogen-bond network","Covalent bonding between adjacent fatty-acid tails","Electrostatic attraction between phosphate heads"],a:1,
+ex:"Classic trap. The tails aren't magnetically attracted. Water shoves nonpolar groups together to protect its own hydrogen-bonding, so the tails clump. It's a push from water, not a pull between tails. Van der Waals forces then add stability once they're packed.",
+hook:"Tails don't love each other — water BULLIES them together. Push, not pull."},
+
+/* ========================= LECTURE 2 — ECM & INTEGRINS ========================= */
+{l:"L2",app:1,stem:"Both proteoglycans and standard glycoproteins carry carbohydrate. Which feature is characteristic of PROTEOGLYCANS but not standard glycoproteins?",
+opts:["Carbs attached via covalent O- or N-linked glycosylation","Processing through the ER and Golgi lumen","The carbohydrate dominates the molecular mass, as long unbranched repeating disaccharide (GAG) chains","They function only as intracellular mitochondrial enzymes","They can be transmembrane proteins"],a:2,
+ex:"A standard glycoprotein has a few short sugar decorations. A proteoglycan is sugar-dominated: its GAG chains are long, unbranched, repeating disaccharides that make up most of the molecule's weight. The other options are true of both (so they don't distinguish) or simply false.",
+hook:"Proteoglycan = bottle brush: the GAG bristles (long repeating disaccharides) outweigh the protein handle."},
+
+{l:"L2",app:0,stem:"What is the subunit composition of a functional laminin molecule?",
+opts:["A homodimer of two identical α chains","A single continuous monomer of repeating disaccharides","A heterotetramer of two α + two β chains","A heterotrimer of three distinct chains: α, β, and γ","A hexameric ring forming an aqueous channel"],a:3,
+ex:"Laminin is a cross-shaped heterotrimer: one α, one β, one γ chain. Its different arms bind type IV collagen, perlecan, integrins, and dystroglycan, letting it cross-link the basal lamina and anchor cells to it.",
+hook:"Laminin = the cross, built from A-B-G (alpha-beta-gamma) chains."},
+
+{l:"L2",app:1,stem:"Laminin binds preferentially to __________, while fibronectin associates heavily with __________.",
+opts:["Fibrillar type I collagen; sheet-forming type IV collagen","Sheet-forming type IV collagen; fibrillar type I collagen","Type II collagen; type III collagen","Type XVII collagen; type V collagen"],a:1,
+ex:"Laminin lives in the basal lamina, whose collagen is the sheet/network-forming type IV — so laminin pairs with type IV. Fibronectin lives in connective tissue, built on fibrillar type I collagen — so it pairs with type I. Match each adhesive protein to its neighbourhood's collagen.",
+hook:"Laminin = basal lamina = type IV (the floor/network). Fibronectin = connective tissue = type I (the cables)."},
+
+{l:"L2",app:1,stem:"Soluble fibronectin dimers don't self-assemble into fibers on their own. What is strictly required to START fibronectin fibrillogenesis?",
+opts:["Enzymatic destruction of all integrin receptors","A drop in pH that denatures it into crystals","Adding GAG chains inside the ER lumen","A sudden influx of water forcing molecules together by osmosis","Cells bind fibronectin via integrins and pull, unfolding it to expose cryptic self-association sites"],a:4,
+ex:"Fibronectin assembly is force-driven. Integrins grab the fibronectin and, pulling through the actin cytoskeleton, physically stretch the molecule open. Stretching exposes normally hidden (cryptic) binding sites that let fibronectin molecules link into fibrils.",
+hook:"Cells PULL on fibronectin → it unzips → hidden sticky sites appear → fibers form. Tension, not chemistry."},
+
+{l:"L2",app:1,stem:"Collagen's triple helix requires glycine at every third position (Gly-X-Y). Why, and what happens if a glycine is replaced by a bulkier residue?",
+opts:["Glycine is charged and forms salt bridges; a swap removes the charge, loosening the helix","Glycine is the smallest amino acid and the only one that fits the crowded helix core; a bulkier residue won't fit, kinking and weakening the helix — the basis of osteogenesis imperfecta","Glycine is hydrophobic and anchors the helix to the membrane; a swap releases it","Glycine is hydroxylated by vitamin C; a swap blocks hydroxylation"],a:1,
+ex:"Three chains wind so tightly that only glycine (the smallest residue) fits at the center, which is why every third position must be Gly. Substitute anything bigger and the strands can't pack — the helix kinks. Because type I collagen is bone's scaffold, this causes brittle-bone disease (osteogenesis imperfecta).",
+hook:"Only tiny Gly fits the core. Jam in a bigger residue → kink → brittle bones."},
+
+{l:"L2",app:0,stem:"Match the collagen 'odd one out': which type is network/sheet-forming (not fibrillar) and is the collagen of the basal lamina?",
+opts:["Type I","Type II","Type III","Type IV"],a:3,
+ex:"Types I/II/III are fibrillar (rope-like cables in bone/tendon/skin, cartilage, and vessels). Type IV is the flat branching MESH of the basal lamina. Defective type IV → Alport syndrome (kidney filter fails).",
+hook:"IV = 4 = the FLOOR = basal lamina. Fours make a flat network, not a rope."},
+
+{l:"L2",app:1,stem:"A patient with scurvy has weak collagen, bleeding gums, and poor wound healing. The underlying molecular defect is:",
+opts:["A mutation replacing glycine in the collagen helix","Vitamin C deficiency blocking the hydroxylation of proline and lysine, destabilizing the triple helix","Loss of type IV collagen in the basal lamina","Failure to cleave procollagen pro-peptides"],a:1,
+ex:"Vitamin C is the cofactor for the enzymes that add –OH groups to proline and lysine in collagen. Without hydroxylation the triple helix is unstable, so connective tissue and vessels weaken. (British sailors ate limes to prevent it.)",
+hook:"No vitamin C → no hydroxy-Pro/Lys → unstable collagen → scurvy. Limeys ate limes."},
+
+{l:"L2",app:1,stem:"GAGs (like those on aggrecan) let cartilage resist compression. What's the mechanism?",
+opts:["GAGs form covalent cross-links that make the tissue rigid like bone","GAGs are highly negatively charged, so they pull in cations and water, creating a swelling (osmotic) pressure that pushes back when squeezed — resisted by the collagen network","GAGs are hydrophobic, so they exclude water and harden the tissue","GAGs contract like muscle when loaded"],a:1,
+ex:"Dense negative charge on GAGs attracts cations and, with them, water — creating turgor. The trapped water pushes back against compression, while the collagen network resists the swelling. Collagen net + aggrecan water-balloon = shock absorber.",
+hook:"Negative GAGs grab salt → salt grabs water → a water cushion that resists squishing (a water balloon in your knee)."},
+
+{l:"L2",app:0,stem:"Integrins are the main cell-surface receptors for ECM. Structurally they are:",
+opts:["Homodimers of two identical chains","Transmembrane heterodimers of one α and one β subunit; the combination sets ligand specificity","Seven-transmembrane single chains","Peripheral proteins bound only to the outer leaflet"],a:1,
+ex:"Each integrin is an α + β transmembrane pair (humans: 18 α, 8 β). The specific α/β combination decides what ECM ligand it binds (e.g. α5 → fibronectin, α6 → laminin). Outside it grabs ECM; inside it links (via adaptors like talin) to the cytoskeleton.",
+hook:"Integrins INTEGRATE outside ECM with inside cytoskeleton — always an α+β pair."},
+
+{l:"L2",app:1,stem:"A normal epithelial cell detaches from the ECM and loses its integrin survival signal. What happens, and how do cancer cells evade it?",
+opts:["It divides faster; cancer cells slow this down","It undergoes anoikis (anchorage-dependent apoptosis); cancer cells alter/downregulate integrins to bypass anoikis, survive detachment, and metastasize","It fuses with neighbours; cancer cells block fusion","It becomes a fibroblast; cancer cells reverse this"],a:1,
+ex:"For most normal cells, being attached IS a survival signal. Lose the integrin–ECM anchor and the cell self-destructs by anoikis. Cancer's trick: change its integrins so it no longer needs an ECM home, escaping anoikis to travel through blood and colonize distant sites.",
+hook:"Anoikis = cell 'homelessness' suicide. Cancer switches off the alarm so it can roam (metastasize)."},
+
+{l:"L2",app:1,stem:"The short peptide motif in fibronectin that integrins recognize for cell binding is:",
+opts:["RGD (Arg-Gly-Asp)","Gly-X-Y","Poly-proline","GalNAc"],a:0,
+ex:"The exact docking tag is three amino acids: Arg-Gly-Asp (RGD), in fibronectin's type III repeats. Integrins recognize RGD. Proof it matters: mutate RGD and binding is lost; flood cells with free RGD peptides and they compete away cell–fibronectin adhesion.",
+hook:"RGD = Really Good Docking site for integrins."},
+
+/* ========================= LECTURE 3 — JUNCTIONS ========================= */
+{l:"L3",app:1,stem:"Classical cadherins need extracellular Ca²⁺ to work. What is the precise mechanical consequence of calcium binding?",
+opts:["Calcium forms disulfide bridges between cysteines","Calcium binds linker loops between EC domains, locking the hinges to convert a floppy chain into a rigid, extended rod that can bind","Calcium activates a cytoplasmic tyrosine kinase domain","Calcium neutralizes the inner leaflet so cadherin flips into the cytosol"],a:1,
+ex:"Calcium slots into the joints between cadherin repeats and stiffens the arm from floppy to a rigid rod. Only the rigid, extended cadherin can reach out so its tip (EC1) interlocks with a cadherin on the neighbouring cell. No calcium = limp, no adhesion.",
+hook:"Calcium = the splint. Floppy noodle → rigid grabby rod. CADherin needs CAlcium."},
+
+{l:"L3",app:1,stem:"During development, a group of cells downregulates E-cadherin and upregulates N-cadherin. Based on homophilic binding, the result is:",
+opts:["The cells immediately become cancerous","The cells fuse with the basal lamina via hemidesmosomes","The cells lose affinity for the surrounding E-cadherin epithelium and segregate to form a distinct structure (e.g. the neural tube)","The paracellular barrier becomes more permeable"],a:2,
+ex:"Cadherins are homophilic — like sticks to like. Switching from E- to N-cadherin means these cells no longer match their E-cadherin neighbours, so they separate out and sort into their own tissue (classic neural tube / neural crest behaviour). Same principle as cell-sorting experiments.",
+hook:"Change your cadherin, change your team. E→N cadherin = leave the E-crowd and form a new tissue."},
+
+{l:"L3",app:0,stem:"To which intracellular cytoskeletal network do hemidesmosomes bind?",
+opts:["Contractile actin microfilaments","α/β-tubulin microtubules","Myosin motor bundles","Extracellular type I collagen","Intermediate filaments (keratins)"],a:4,
+ex:"Hemidesmosomes pin epithelial cells to the basal lamina (via integrin α6β4 → laminin outside) and connect to keratin INTERMEDIATE FILAMENTS inside — the tough, durable skeleton. Note: outside they touch collagen only indirectly, through laminin.",
+hook:"Hemidesmosome = Heavy-Duty Hold: α6β4 → keratin Intermediate Filaments."},
+
+{l:"L3",app:1,stem:"Different epithelia vary from 'leaky' to 'tight.' Which molecular feature explains these tissue-specific paracellular permeabilities?",
+opts:["The specific mix of claudin isoforms, whose charged extracellular loops form ion-selective paracellular channels","The thickness of the type IV collagen sheet below","The combination of connexins in the tight junction","The cholesterol content of the inner leaflet","Open gap-junction pores running through the claudin strands"],a:0,
+ex:"Claudins are the sealing planks of tight junctions, and which claudin isoforms a tissue expresses sets the leakiness and ion selectivity of the paracellular route. (E.g. claudin-16 forms the kidney's Mg²⁺ pathway; claudin-1 seals skin against water loss.) Connexins belong to gap junctions, not tight junctions — that's the trap.",
+hook:"Claudin flavour = the junction's leak setting. (Connexins are GAP junctions — don't be fooled.)"},
+
+{l:"L3",app:1,stem:"Both adherens junctions and desmosomes are cadherin-based anchoring junctions. The key difference inside the cell is:",
+opts:["Adherens link to microtubules; desmosomes link to actin","Adherens link to actin; desmosomes link to intermediate filaments (and use desmoglein/desmocollin)","Both link to actin, but desmosomes need calcium and adherens don't","Adherens are calcium-independent; desmosomes are calcium-dependent"],a:1,
+ex:"Adherens junctions (classical cadherins → catenins) tie to ACTIN. Desmosomes (desmoglein/desmocollin → plakoglobin/desmoplakin) tie to INTERMEDIATE FILAMENTS (keratin) for real toughness. Both are cadherin-based and both need calcium.",
+hook:"Actin crew = Adherens. IF crew = Desmosome + Hemidesmosome (the durable, heavy-duty holds)."},
+
+{l:"L3",app:1,stem:"Gap junctions couple cells electrically and metabolically. Which statement is correct?",
+opts:["They are built from claudins and block all ions","Six connexins form a connexon; two connexons (one per cell) align to form a channel passing molecules under ~1000 Da (ions, cAMP) but not proteins","They are integrin-based and link to intermediate filaments","They pass proteins and organelles freely between cells"],a:1,
+ex:"Six connexins = one connexon (half-tube); two connexons dock to make one tunnel. The ~1000 Da cutoff lets ions, small sugars, nucleotides, and second messengers like cAMP through, but blocks proteins (even a small one is ~15,000 Da). This syncs heart muscle and spreads signals.",
+hook:"6 connexins = 1 connexon; two kiss = a tunnel. Cutoff ~1000 Da: ions/cAMP yes, proteins no."},
+
+{l:"L3",app:1,stem:"Glucose crossing a gut epithelial cell from lumen to blood goes THROUGH the cell. What is this route called, and what controls the alternative route BETWEEN cells?",
+opts:["Paracellular; controlled by connexins","Transcellular; the between-cell (paracellular) route is gated by tight junctions (their claudins)","Transcellular; the paracellular route is gated by desmosomes","Paracellular; controlled by integrins"],a:1,
+ex:"Through the cell = transcellular (in one side via a transporter, out the other). Between cells = paracellular, and that route is sealed/tuned by tight junctions via their claudins. 'Para' = beside/next-to the cells.",
+hook:"Trans = THROUGH the cell. Para = PAST/beside it. Tight junctions guard the para route."},
+
+{l:"L3",app:1,stem:"At an adherens junction, α-catenin acts as a 'tension gauge.' What does that mean mechanistically?",
+opts:["It phosphorylates cadherin when calcium rises","Pulling force from a neighbour unfolds α-catenin, exposing a cryptic site that recruits vinculin to bring in more actin — so pulling strengthens the junction (mechanotransduction)","It pumps calcium into the junction to stiffen cadherins","It cleaves β-catenin to release it for Wnt signaling"],a:1,
+ex:"When a neighbour pulls on the cadherin, the tension travels inward and physically stretches α-catenin open. The exposed cryptic site grabs vinculin, which recruits more actin to reinforce the junction. Harder pull → stronger junction. That's turning a mechanical force into a signal (mechanotransduction).",
+hook:"α-catenin = stretchy tension gauge. Pull → unfold → hidden hook → vinculin → more actin."},
+
+{l:"L3",app:1,stem:"β-catenin is famous for doing two very different jobs. They are:",
+opts:["An ion channel and a protease","An adaptor linking cadherins to actin at adherens junctions, AND a signaling protein / transcription co-activator in the Wnt pathway","A kinase and a phosphatase","A connexin and a claudin"],a:1,
+ex:"β-catenin is a double agent. Job 1: adaptor gluing cadherin to actin at the junction. Job 2 (totally separate): a key Wnt-pathway player that can act as a transcription co-activator — and its misbehaviour drives cancers. Same protein, two lives.",
+hook:"β-catenin = double agent: glues cadherins by day, runs Wnt signaling by night."},
+
+{l:"L3",app:1,stem:"Circulating white blood cells must slow down to exit a vessel at a site of infection. Which adhesion molecules first catch and slow the rolling cells?",
+opts:["Cadherins, via calcium-dependent homophilic binding","Selectins, which are calcium-dependent carbohydrate-binding proteins (lectins) on endothelial cells that grab sugar tags on the white cells","Connexins, forming channels into the vessel wall","Integrins alone, with no other molecules involved"],a:1,
+ex:"Selectins on the vessel-lining (endothelial) cells are lectins (sugar-grabbers) that hook sugar ligands on the rolling white blood cells, slowing them to a roll and then a stop. This begins extravasation (squeezing out into tissue); integrins then firm up the grip.",
+hook:"SELECTins SELECTively grab rolling white cells (via sugars) to slow them for exit."},
+
+{l:"L3",app:1,stem:"SHORT ANSWER: In the late 1970s, antibodies against a mouse cell-surface protein blocked embryo compaction at the 8-cell stage — and so did removing calcium from the medium. What kind of protein do the antibodies most likely recognize, and why? (≤2 sentences)",
+type:"short",
+model:"A classical cadherin (specifically E-cadherin). Compaction is cadherin-mediated cell–cell adhesion, and because classical cadherins require calcium to adopt their rigid, binding-competent form, both blocking the protein with antibodies AND removing calcium prevent the cells from adhering.",
+ex:"Two clues point to the same answer: (1) it's a cell-surface adhesion protein that holds early embryonic cells together (compaction), and (2) it's calcium-dependent. Both scream classical cadherin. This is her style — combine 'what holds embryo cells together' with 'calcium matters' to name the molecule.",
+hook:"Embryo adhesion + calcium-dependent = classical cadherin (E-cadherin)."},
+
+/* ========================= LECTURE 4 — SIGNALING ========================= */
+{l:"L4",app:1,stem:"Which statement concerning heterotrimeric G proteins is INCORRECT?",
+opts:["They are composed of three subunits: α, β, γ","They can activate adenylyl cyclase","They can be activated by G-protein coupled receptors","The activated α subunit is bound to GDP","Both the activated α subunit and βγ complex can signal target proteins"],a:3,
+ex:"The ACTIVE α subunit is bound to GTP, not GDP — GDP is the OFF state. All the others are true. Watch for this classic swap: active = GTP, inactive = GDP.",
+hook:"GTP = Go (ON), GDP = Done (OFF). 'Active + GDP' is always the fake statement."},
+
+{l:"L4",app:0,stem:"Which of the following is NOT a common intracellular second messenger?",
+opts:["IP3 (inositol 1,4,5-trisphosphate)","DAG (1,2-diacylglycerol)","ATP (adenosine triphosphate)","cGMP (cyclic GMP)","Calcium"],a:2,
+ex:"ATP is the cell's energy currency (and the raw material adenylyl cyclase converts into cAMP) — not itself a second messenger. The real second messengers here are IP3, DAG, cGMP, and calcium (plus cAMP). Note DAG is the only membrane-bound one.",
+hook:"ATP = fuel/raw material, not a messenger. (It's what cAMP is MADE from.)"},
+
+{l:"L4",app:1,stem:"Which correctly pairs a small-GTPase regulator with its exact biochemical effect?",
+opts:["GAP: phosphorylates GDP back to GTP to activate","GEF: hydrolyzes GTP to GDP to turn off","GEF: induces a conformational change that makes the GTPase release GDP, letting GTP bind (ON)","GDI: promotes rapid exchange by stabilizing an empty pocket","GAP: adds a prenyl anchor to force the GTPase into vesicles"],a:2,
+ex:"GEF = guanine-nucleotide EXCHANGE factor: it pops out GDP so fresh GTP can load → turns the switch ON. (GAP turns it OFF by boosting GTP hydrolysis; GDI holds the GTPase inactive.) The other options scramble these jobs.",
+hook:"GEF = Gets 'Em Firing (kicks out GDP, loads GTP, ON). GAP = Gets 'em to stoP (OFF)."},
+
+{l:"L4",app:1,stem:"What is the precise mechanism by which cAMP activates PKA?",
+opts:["cAMP competitively blocks the active site of PKA's catalytic subunits","cAMP adds a phosphate to a tyrosine on PKA","cAMP dimerizes PKA with receptor tyrosine kinases at lipid rafts","cAMP imports PKA into the lysosome for activation","cAMP binds allosterically to PKA's regulatory subunits, causing them to release the active catalytic subunits"],a:4,
+ex:"Inactive PKA = 2 regulatory + 2 catalytic subunits. cAMP binds the REGULATORY subunits (cooperatively — first binding eases the second), which makes them let go of the catalytic subunits. The freed catalytic subunits are the active kinase that phosphorylates Ser/Thr targets.",
+hook:"cAMP grabs the regulatory subunits → lets the catalytic (kinase) subunits loose."},
+
+{l:"L4",app:0,stem:"Among Gα classes, which pairing is correct?",
+opts:["Gαs inhibits adenylyl cyclase; Gαi stimulates it","Gαs stimulates adenylyl cyclase (↑cAMP); Gαi inhibits it (↓cAMP); Gαq activates phospholipase C","Gαq activates adenylyl cyclase; Gαs activates phospholipase C","All Gα classes do exactly the same thing"],a:1,
+ex:"The little letter is the job. s = Stimulates adenylyl cyclase (cAMP up). i = Inhibits it (cAMP down). q = activates phospholipase C. (t = transducin, vision.) A cell can push cAMP up or down depending on which Gα a hormone triggers.",
+hook:"s = Stimulate cyclase, i = Inhibit, q = cue phospholipase C, t = Transducin (vision)."},
+
+{l:"L4",app:1,stem:"In the fight-or-flight response, PKA inhibits glycogen synthesis by phosphorylating glycogen synthase. Why is this a notable example?",
+opts:["It shows phosphorylation always activates enzymes","It shows phosphorylation can INACTIVATE an enzyme (not always 'on') — turning off glucose storage so glucose can be mobilized","It shows glycogen synthase is a kinase","It shows cAMP directly degrades glycogen"],a:1,
+ex:"Textbooks oversimplify phosphate = 'on.' Here PKA phosphorylates glycogen synthase and shuts it OFF, stopping glucose from being stored. Meanwhile PKA activates the phosphorylase-kinase → phosphorylase cascade that breaks glycogen down. Stop saving, start spending.",
+hook:"Phosphate isn't always ON. Glycogen synthase gets phosphorylated OFF (no storing during fight-or-flight)."},
+
+{l:"L4",app:0,stem:"A short-range signal where a secreted molecule acts locally on neighbouring cells (a few cell diameters away) is:",
+opts:["Autocrine signaling","Endocrine signaling","Synaptic signaling","Paracrine signaling","Contact-dependent signaling"],a:3,
+ex:"Paracrine = a local squirt to nearby neighbours ('para' = beside). Autocrine = onto itself; endocrine = hormones through blood (bodywide); synaptic = nerve to target; contact-dependent = membrane-bound ligand touching the adjacent cell.",
+hook:"Paracrine = your local neighbourhood. (Autocrine = yourself; endocrine = bloodwide broadcast.)"},
+
+{l:"L4",app:1,stem:"Receptor R1 binds hormone X with KD = 10⁻¹⁰ M; receptor R2 binds X with KD = 10⁻⁸ M. Which binds X more tightly, and why?",
+opts:["R2, because 10⁻⁸ is a larger number","R1, because a lower KD means stronger (higher-affinity) binding — less ligand is needed to half-occupy the receptor","They bind equally; KD doesn't measure affinity","R2, because higher KD means lower K-off"],a:1,
+ex:"KD is the ligand concentration that half-fills the receptors — so a SMALLER KD means you need very little ligand, i.e. tighter binding. 10⁻¹⁰ (tiny) beats 10⁻⁸. Lower KD = stronger grip.",
+hook:"KD = how LITTLE you need. Low number, high love (tighter binding)."},
+
+{l:"L4",app:1,stem:"Only ~18% of a cell's Epo receptors need to be bound to get a 50% maximal response. What does this illustrate?",
+opts:["The cell is defective and wastes receptors","Signal amplification downstream means maximal cellular response occurs with well under 100% of receptors occupied","KD must be very high","Second messengers are unnecessary"],a:1,
+ex:"Each enzyme in a cascade processes many substrates, so the signal multiplies at every step. A few occupied receptors therefore produce a large response — you don't need all receptors bound. The cell is very sensitive, not wasteful.",
+hook:"Amplification: a few lit receptors → full response. You don't need 100% bound."},
+
+{l:"L4",app:1,stem:"Propranolol blocks adrenaline's receptor on heart muscle to slow heart rate; it's used for arrhythmias and stage fright. Pharmacologically it is a(n):",
+opts:["Agonist — it mimics adrenaline and activates the receptor","Antagonist (beta blocker) — it occupies the receptor and blocks the natural ligand without activating it","Second messenger","GEF for the heart's G protein"],a:1,
+ex:"An antagonist binds the site but does NOT activate — it just blocks the real ligand out. Propranolol is a beta blocker occupying the adrenaline receptor so adrenaline can't raise heart rate. (An agonist, by contrast, mimics and activates — e.g. isoproterenol relaxing bronchial muscle for asthma.)",
+hook:"Antagonist = ANTI = jams the lock. Agonist = fake key that works. Beta blocker = antagonist."},
+
+{l:"L4",app:1,stem:"Cortisol, estradiol, testosterone and vitamin D signal differently from most ligands. Why can they use INTRACELLULAR receptors?",
+opts:["They are large and charged, so they need surface receptors","They are small and hydrophobic, so they cross the plasma membrane and bind nuclear hormone receptors that act as transcription factors","They are broken down at the membrane and rebuilt inside","They enter only through gap junctions"],a:1,
+ex:"Most ligands can't cross the membrane (too big/charged) and use surface receptors. But small, greasy (hydrophobic) steroids and vitamin D slip straight through and bind nuclear hormone receptors inside, which then bind DNA and switch target genes on. They ride the blood on carrier proteins.",
+hook:"Small + greasy = slips through to an INSIDE receptor that flips genes on."},
+
+{l:"L4",app:1,stem:"Acetylcholine slows heart pacemaker cells but triggers secretion in salivary gland cells — the same ligand, often similar receptors. What principle does this show?",
+opts:["Acetylcholine changes its structure between tissues","The same signaling molecule can produce different responses depending on the cell type's own machinery","Only the heart has acetylcholine receptors","The response depends solely on ligand concentration"],a:1,
+ex:"A signal isn't a fixed command — the receiving cell decides what it means based on its own downstream toolkit. Same acetylcholine, different cell, different output (slow the heart vs secrete). Adrenaline is the big example: one hormone, many tissue-specific effects.",
+hook:"Same signal, different cell, different result. Like 'fire!' meaning shoot vs evacuate."},
+
+/* ========================= INTEGRATION — PULL IT TOGETHER ========================= */
+{l:"INT",app:1,stem:"A recurring logic she uses: the ER lumen, Golgi lumen, and vesicle interior are all topologically equivalent to the OUTSIDE of the cell. Which set of facts does this single idea explain?",
+opts:["Why PS is negatively charged and flips during apoptosis","Why glycolipid/glycoprotein sugars face OUT, why GPI-anchored proteins end up facing OUT, and why a membrane protein's orientation set in the ER is never reversed at the surface","Why cholesterol buffers fluidity","Why cadherins need calcium"],a:1,
+ex:"One topology rule unlocks three membrane facts: sugars added in the ER/Golgi lumen end up on the exterior; GPI anchors attached in the ER lumen end up outside; and the orientation locked in at the ER is maintained through trafficking (lumen-facing → outward-facing). She tests this as 'do you get the big idea.'",
+hook:"Lumen = outside (sock turned inside-out). One rule explains sugars-out, GPI-out, and fixed orientation."},
+
+{l:"INT",app:1,stem:"'Where there's a kinase, there's a phosphatase; and whatever you can turn on, you can turn off.' Which pairing does NOT fit this reversibility theme?",
+opts:["Kinase adds a phosphate / phosphatase removes it","GEF turns a G protein on / GAP turns it off","Adenylyl cyclase makes cAMP / phosphodiesterase destroys cAMP","Ligand binds a receptor / the receptor permanently stays active and cannot be downregulated"],a:3,
+ex:"Everything in signaling is reversible/controllable — the false one is the 'permanent, can't-be-turned-off receptor.' Receptors ARE downregulated (desensitized, endocytosed, recycled, or degraded). The other three are textbook on/off pairs she stresses.",
+hook:"Every ON has an OFF. A receptor that 'can never be turned off' is the fake — they get endocytosed/degraded."},
+
+{l:"INT",app:1,stem:"A tumor cell leaves an epithelium, survives in the bloodstream, and seeds a distant organ. Which combination of changes best fits what you've learned?",
+opts:["Upregulate E-cadherin, upregulate integrins, enhance anoikis","Downregulate E-cadherin (EMT, lose cell–cell adhesion) AND alter/downregulate integrins to bypass anoikis (survive without ECM anchorage)","Gain tight junctions and increase claudin sealing","Increase gap-junction coupling to neighbours"],a:1,
+ex:"Two threads converge. Losing E-cadherin (EMT) lets the cell detach from its epithelial neighbours. Altering integrins lets it ignore the normal 'no ECM anchor = die' rule (anoikis) so it survives detachment and travels. This is exactly how junction biology + integrin biology explain metastasis.",
+hook:"Metastasis = let go of neighbours (lose E-cadherin) + ignore the homeless alarm (dodge anoikis)."},
+
+{l:"INT",app:1,stem:"'Many weak interactions sum to strong adhesion/response.' Which example does this principle NOT describe?",
+opts:["Hundreds of cadherin tip-to-tip bonds clustering to hold cells firmly together","Many van der Waals contacts between fatty-acid tails stabilizing a bilayer","A downstream enzyme cascade amplifying one ligand into many product molecules","A single high-affinity covalent bond permanently locking two proteins together"],a:3,
+ex:"The theme is that lots of individually weak, NON-covalent interactions add up. A single covalent bond is the opposite kind of thing. Cadherin clustering, bilayer van der Waals forces, and (relatedly) cascade amplification all rely on 'many small events = big effect.'",
+hook:"Strength in numbers = many WEAK non-covalent bonds. A single covalent lock is the odd one out."},
+
+{l:"INT",app:1,stem:"Both lipid-anchored small G proteins (Ras/Rho) and the trimeric G protein's Gα/Gγ are held at the membrane by lipid modifications. What's the shared logic?",
+opts:["Lipid anchors let them diffuse freely into the nucleus","Membrane anchoring keeps signaling components concentrated and co-localized where they act, instead of floating randomly in the cytosol","Lipid anchors give them enzymatic activity","Anchoring makes them water-soluble"],a:1,
+ex:"Acylation/prenylation (and Gγ's lipid tag) park these switches on the inner membrane, right next to their receptors and effectors. This keeps signaling fast and efficient — components are pre-positioned together rather than relying on random cytosolic collisions. Same reason receptors build docking complexes.",
+hook:"Grease tags pin signaling parts to the membrane so the right players are already together (fast relay)."},
+
+{l:"INT",app:1,stem:"A membrane-protein orientation diagram shows a protein with a GPI anchor and N-linked sugars on one side, and a bound cytosolic adaptor on the other. How do you reliably identify the CYTOPLASMIC side?",
+type:"short",
+model:"The cytoplasmic side is the one WITHOUT the GPI anchor and sugars. GPI anchors and N-/O-linked carbohydrates are always on the exoplasmic (outside/luminal) face, because they're added in the ER/Golgi lumen (= outside the cell). So the sugar/GPI side is extracellular, and the opposite side — the one with cytosolic adaptor proteins or lipid-anchored (acyl/prenyl) partners — is cytoplasmic.",
+ex:"This is the reasoning behind her 'label L or R for the cytoplasmic side' diagram question. Anchor it on two rules: (1) sugars and GPI anchors face OUT; (2) acylation/prenylation and cytosolic adaptors face IN. Find the sugars → that's outside → the other side is the cytoplasm.",
+hook:"Sugars + GPI = OUTSIDE. So the cytoplasmic side is the sugar-free side (with acyl/prenyl anchors or cytosolic adaptors)."},
+
+{l:"INT",app:1,stem:"Trace the adrenaline (epinephrine) pathway in muscle in the correct order.",
+opts:["Adrenaline → adenylyl cyclase → Gαs → GPCR → cAMP → PKA → glycogen breakdown","Adrenaline → GPCR → Gαs → adenylyl cyclase → cAMP → PKA → glycogen breakdown","Adrenaline → PKA → cAMP → Gαs → GPCR → adenylyl cyclase → glycogen synthesis","Adrenaline → GPCR → phospholipase C → IP3 → PKA → glycogen synthesis"],a:1,
+ex:"Order: ligand (adrenaline) binds the GPCR → activates Gαs (GDP→GTP, dissociates) → Gαs stimulates adenylyl cyclase → cAMP rises → cAMP activates PKA → PKA inhibits glycogen synthase and activates the phosphorylase-kinase→phosphorylase cascade → glycogen broken down for fuel. Each enzyme step amplifies the signal.",
+hook:"Ligand → Receptor → G protein → Cyclase → cAMP → PKA → payoff. (The relay always runs top-down.)"},
+
+{l:"INT",app:1,stem:"A lectin is a carbohydrate-binding protein. In which TWO contexts from this unit do lectins/sugar-recognition appear — showing the same idea reused?",
+opts:["Cadherin calcium binding and PKA activation","Glycolipid/glycoprotein sugars read by lectins for cell adhesion, AND selectins (lectins) grabbing sugar tags to slow rolling white blood cells","Collagen hydroxylation and integrin RGD binding","Gap-junction connexins and tight-junction claudins"],a:1,
+ex:"The surface is coated in sugars that act as ID badges, and lectins (sugar-grabbers) read them. Two places this unit uses it: general cell adhesion/recognition via glycolipid/glycoprotein sugars, and selectins (which ARE lectins) catching sugar ligands on white blood cells during extravasation. Same concept, two uses.",
+hook:"Lectin = sugar-grabber. Reused for cell-surface recognition AND selectins catching white cells."},
+];
+
+/* ---------- render ---------- */
+const quiz=document.getElementById('quiz');
+const LT={L1:"Membranes",L2:"ECM & Integrins",L3:"Junctions",L4:"Signaling",INT:"Integration"};
+const LTR=["A","B","C","D","E"];
+let state={}; // id -> {picked, revealed}
+try{const s=localStorage.getItem('mbb322mt1');if(s)state=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem('mbb322mt1',JSON.stringify(state))}catch(e){}}
+
+Q.forEach((q,i)=>{
+  q._id='q'+i;
+  const card=document.createElement('section');
+  card.className='q';card.id=q._id;card.dataset.l=q.l;
+  let tags=`<span class="tag">${LT[q.l]}</span>`;
+  if(q.app)tags=`<span class="tag app">Application</span>`+tags;
+  let body=`<div class="qhead"><span class="qnum">${i+1}</span><div class="tagrow">${tags}</div></div>
+    <p class="stem">${q.stem}</p>`;
+
+  if(q.type==='fill'){
+    body+=`<div class="fillbox">`+q.rows.map(r=>`<span class="lab">${r[0]}</span><span class="val" data-v>··· </span>`).join('')+`</div>`;
+    body+=`<div class="reveal"><button class="showbtn">Show key</button></div>
+      <div class="answer hidden"><p class="explain">${q.ex}</p><span class="hook"><b>Memory hook:</b> ${q.hook}</span></div>`;
+  } else if(q.type==='short'){
+    body+=`<div class="reveal"><button class="showbtn">Show model answer</button></div>
+      <div class="answer hidden">
+        <div class="model"><span class="ml">Model answer</span>${q.model}</div>
+        <p class="explain" style="margin-top:10px">${q.ex}</p>
+        <span class="hook"><b>Memory hook:</b> ${q.hook}</span></div>`;
+  } else {
+    body+=`<ul class="opts">`+q.opts.map((o,j)=>`<li><button class="opt" data-j="${j}"><span class="ltr">${LTR[j]}</span><span>${o}</span></button></li>`).join('')+`</ul>
+      <div class="reveal"><button class="showbtn">Show answer</button></div>
+      <div class="answer hidden">
+        <p class="verdict" data-verdict hidden></p>
+        <p class="ansline">Correct answer: <span class="key">${LTR[q.a]}. ${q.opts[q.a]}</span></p>
+        <p class="explain">${q.ex}</p>
+        <span class="hook"><b>Memory hook:</b> ${q.hook}</span></div>`;
+  }
+  card.innerHTML=body;
+  quiz.appendChild(card);
+
+  const ans=card.querySelector('.answer');
+  const showBtn=card.querySelector('.showbtn');
+
+  if(q.type==='fill'){
+    const vals=card.querySelectorAll('[data-v]');
+    showBtn.addEventListener('click',()=>{
+      vals.forEach((v,k)=>v.textContent=q.rows[k][1]);
+      ans.hidden=false;ans.classList.remove('hidden');showBtn.parentElement.hidden=true;
+    });
+  } else if(q.type==='short'){
+    showBtn.addEventListener('click',()=>{ans.hidden=false;ans.classList.remove('hidden');showBtn.parentElement.hidden=true;});
+  } else {
+    const opts=[...card.querySelectorAll('.opt')];
+    const verdict=card.querySelector('[data-verdict]');
+    function paint(){
+      const st=state[q._id]||{};
+      opts.forEach(o=>{
+        const j=+o.dataset.j;o.classList.remove('picked','correct','wrong');
+        if(st.picked===j)o.classList.add('picked');
+        if(st.revealed){o.disabled=true;
+          if(j===q.a)o.classList.add('correct');
+          else if(st.picked===j)o.classList.add('wrong');
+        } else {o.disabled=false;}
+      });
+      if(st.revealed){
+        ans.hidden=false;ans.classList.remove('hidden');showBtn.parentElement.hidden=true;
+        if(st.picked!=null){
+          verdict.hidden=false;
+          if(st.picked===q.a){verdict.textContent='✓ Correct';verdict.className='verdict ok';}
+          else{verdict.textContent='✗ Not quite — see below';verdict.className='verdict no';}
+        }
+      }
+    }
+    opts.forEach(o=>o.addEventListener('click',()=>{
+      const st=state[q._id]||{};if(st.revealed)return;
+      st.picked=+o.dataset.j;state[q._id]=st;save();paint();updateScore();
+    }));
+    showBtn.addEventListener('click',()=>{
+      const st=state[q._id]||{};st.revealed=true;state[q._id]=st;save();paint();updateScore();
+    });
+    paint();
+  }
+});
+
+/* ---------- score ---------- */
+function updateScore(){
+  let att=0,cor=0;
+  Q.forEach(q=>{if(q.type)return;const st=state[q._id];if(st&&st.picked!=null){att++;if(st.picked===q.a)cor++;}});
+  document.getElementById('sAtt').textContent=att;
+  document.getElementById('sCor').textContent=cor;
+}
+updateScore();
+
+/* ---------- filters ---------- */
+const fbtns=[...document.querySelectorAll('.filter')];
+fbtns.forEach(b=>b.addEventListener('click',()=>{
+  fbtns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.q').forEach(c=>{
+    c.classList.toggle('hidden',!(f==='all'||c.dataset.l===f));
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+/* ---------- reveal all / reset ---------- */
+document.getElementById('revealAll').addEventListener('click',()=>{
+  Q.forEach(q=>{const st=state[q._id]||{};st.revealed=true;state[q._id]=st;});
+  save();
+  document.querySelectorAll('.q').forEach(c=>{
+    const a=c.querySelector('.answer');if(a){a.hidden=false;a.classList.remove('hidden');}
+    const rb=c.querySelector('.reveal');if(rb)rb.hidden=true;
+  });
+  // repaint MC
+  location.reload();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  state={};save();location.reload();
+});
+</script>
+
+</body></html>
