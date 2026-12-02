@@ -55,5 +55,5 @@ CLOZE ||| EXPLANATION ~~~ MEMORY HOOK ^^^ EXAM TRAP (optional)
 
 - Group lines under `# ---------- L5 Name ----------` headers. The header names the lecture.
 - Keep the cloze text fixed once a deck has been imported, because the note ID comes from it.
-- Never use `<`, `>` or `&` in a card. Write "more than 80%".
+- Never use `<` or `>` in a card. Write "more than 80%". `&` is fine (it gets escaped).
 - The plain back, instructor wording and heads-up live in `anki/<WORDING_FILES>.py` as `B = {card_number: dict(e=..., nw=..., hu=...)}`.

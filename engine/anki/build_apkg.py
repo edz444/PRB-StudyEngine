@@ -1,7 +1,7 @@
 """Build an Anki .apkg (cloze) with the matching lecture slide image in Back Extra."""
 import re, sys, os, genanki
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import COURSE, OUT, BUILD, SLIDES as _SL, CFG
+from common import COURSE, OUT, BUILD, SLIDES as _SL, CFG, pron
 from imgmap import M
 from traps import T
 from figmap import F
@@ -32,16 +32,20 @@ for line in open(COURSE / 'anki' / 'cards.txt', encoding='utf-8'):
     trap = (trap or T.get(n) or '').strip() or None
     cloze, expl, hook = cloze.strip(), expl.strip(), hook.strip()
     for part in (cloze, expl, hook, trap or ''):
-        assert not re.search(r'[<>&\t]', part), (n, part)
-    nb = B[n]; expl = nb['e']
+        assert not re.search(r'[<>\t]', part), (n, part)
+    nb = dict(B[n])
     for part in (nb['e'], nb['nw'], nb['hu'] or ''):
-        assert not re.search(r'[<>&\t]', part), (n, part)
+        assert not re.search(r'[<>\t]', part), (n, part)
+    # "&" is allowed (poems quote it): escape it for the card HTML
+    amp = lambda x: x.replace('&', '&amp;') if x else x
+    cloze, hook, trap = amp(cloze), amp(hook), amp(trap)
+    nb = {k: amp(v) for k, v in nb.items()}; expl = nb['e']
     back = (f"<div style='color:{TEAL}'>{expl}</div><br>"
             f"<div><span style='color:{ORANGE};font-weight:bold'>Memory hook:</span> {hook}</div>")
     back += (f"<br><div style='background:#eef2ff;color:#1e1b4b;border-left:4px solid #4338ca;padding:6px 10px;border-radius:4px'>"
              f"<span style='color:#4338ca;font-weight:bold'>How {CFG.INSTRUCTOR} words it:</span> {nb['nw']}")
     if nb['hu']:
-        back += (f"<div style='margin-top:6px'><span style='color:#be123c;font-weight:bold'>Heads-up, her wording is harder than it needs to be:</span> {nb['hu']}</div>")
+        back += (f"<div style='margin-top:6px'><span style='color:#be123c;font-weight:bold'>{pron('Heads-up, her wording is harder than it needs to be:')}</span> {nb['hu']}</div>")
     back += "</div>"
     if trap:
         back += f"<br><div style='background:#f8ead2;color:#5a3405;border-left:4px solid {AMBER};padding:6px 10px;border-radius:4px'><span style='color:{AMBER};font-weight:bold'>Exam trap:</span> {trap}</div>"

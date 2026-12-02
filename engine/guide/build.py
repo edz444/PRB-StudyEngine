@@ -52,7 +52,7 @@ def fig(m):
 def slide(m):
     sid, L, p, cap = m.groups()
     return tok(f'<figure class="slide"><button class="zoom" type="button" aria-label="Enlarge slide L{L} page {p}"><img src="slides/{sid}.jpg" loading="lazy" alt="Lecture {L} slide {p}: {html.escape(cap)}"></button>'
-               f'<figcaption><span class="fig-tag">Her slide, L{L} p{p}</span>{html.escape(cap)}</figcaption></figure>')
+               f'<figcaption><span class="fig-tag">{pron("Her")} slide, L{L} p{p}</span>{html.escape(cap)}</figcaption></figure>')
 
 h = callout_re.sub(co, raw)
 h = fig_re.sub(fig, h)

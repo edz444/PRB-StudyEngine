@@ -79,3 +79,31 @@ def _():
     d.text(300, 76, "the turn", "t", size=12)
     d.text(300, 180, "\"I wanted\" (many wants)  becomes  \"what I'd wanted most\" (one want)", "t", size=13)
     return d
+
+@reg("shortanswer", "The short-answer recipe: (a) 4 marks, (b) 6 marks",
+     "His model answers follow this shape every time. (a) names and quotes; (b) splits the words apart, then stitches them together.")
+def _():
+    d = D("shortanswer", 600, 300)
+    d.box(20, 20, 260, 260, "", "fA")
+    d.text(150, 50, "(a)  4 marks", "t", size=19, weight=700)
+    d.text(150, 92, "Name and Quote", "t", size=15, weight=700)
+    d.text(150, 150, "1  device or detail\n+ exact quote\n\n2  second device\n+ its own quote", "t", size=14)
+    d.box(320, 20, 260, 260, "", "fT")
+    d.text(450, 50, "(b)  6 marks", "t", size=19, weight=700)
+    d.text(450, 92, "Split and Stitch", "t", size=15, weight=700)
+    d.text(450, 160, "word 1 suggests...\nword 2 suggests...\n\n\"Together, these...\"\n+ the question's big idea", "t", size=14)
+    return d
+
+@reg("compthesis", "A comparative thesis in three hinges",
+     "Both (what they share), but where (how they split), which shows (why it matters). The last hinge is the reason a comparison needs.")
+def _():
+    d = D("compthesis", 600, 200)
+    xs = [20, 215, 410]
+    labs = [("Both...", "the shared move\nor subject", "fG"), ("but where...", "how each poem\ndoes it differently", "fA"), ("which shows...", "why the difference\nmatters", "fT")]
+    for x, (a, b, c) in zip(xs, labs):
+        d.box(x, 30, 170, 120, "", c)
+        d.text(x + 85, 62, a, "t", size=19, weight=700)
+        d.text(x + 85, 108, b, "t", size=13)
+    d.arrow(192, 90, 213, 90); d.arrow(387, 90, 408, 90)
+    d.text(300, 182, "One similarity, one difference, one quote from each poem.", "t", size=13)
+    return d

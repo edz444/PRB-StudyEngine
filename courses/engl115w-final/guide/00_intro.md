@@ -1,10 +1,10 @@
 # ENGL 115W final guide
 
-Pop Culture in Poetry with Dr. Bogle, Fall 2026. Weeks 1, 3, 4, 5 and 6 so far, told as one story. Tap any dotted term for its definition.
+Pop Culture in Poetry with Dr. Bogle, Fall 2026. Weeks 1 and 3 to 12, told as one story. Start with Week 12: it explains the exam and shows his model answers, and every other week is practice for it. Tap any dotted term for its definition.
 
 ## The one story {#story}
 
-Every week of this course teaches one more tool for the same job: reading a poem slowly and saying why a small detail matters. The poems all borrow something from pop culture (a movie star, a TV show, a boxer, a Barbie, a browser tab), but the famous name is only the door in. Week 1 gives you the basic moves (summary, observation, interpretation). Week 3 shows how to turn those moves into an essay and adds three ideas about how poems talk to and about famous people (apostrophe, identification, representation). Weeks 4 and 5 zoom in on how a poem sounds and how its sentences and lines are built. Week 6 asks what a poem wants from the thing it praises.
+Every week of this course teaches one more tool for the same job: reading a poem slowly and saying why a small detail matters. The poems all borrow something from pop culture (a movie star, a TV show, a boxer, a Barbie, a browser tab), but the famous name is only the door in. Week 1 gives you the basic moves (summary, observation, interpretation). Week 3 shows how to turn those moves into an essay and adds three ideas about how poems talk to and about famous people (apostrophe, identification, representation). Weeks 4 and 5 zoom in on how a poem sounds and how its sentences and lines are built. Week 6 asks what a poem wants from the thing it praises. Weeks 7 to 11 widen the lens to watching films, rewriting their scripts, talking to past selves and devices, and sentences that won't stop. Week 12 brings in race, migration and history, and lays out the exam.
 
 By the end you should be able to pick up any poem on the exam, say what happens, point to one exact detail, and explain what that detail does to the meaning. That's the whole course in one sentence.
 

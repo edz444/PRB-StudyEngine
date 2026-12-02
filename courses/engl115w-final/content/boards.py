@@ -63,3 +63,56 @@ P = {
   brk=["Calling the bird scene happy"], tip="Devour to take, eat to be given"),
 ],
 }
+
+P.update({
+'l12': [
+ dict(t="Short answer: the recipe", at=["Section B", "Model answer", "The device toolkit"],
+  steps=["Read the question; circle the command word and marks", "(a) Device 1 + exact quote", "(a) Device 2 + its own quote", "(b) Word 1 suggests...", "(b) Word 2 suggests...", "Together, these... (answer the big idea)", "Grab one extra small word (\"again\")"],
+  off=["(a) 4 marks", "(b) 6 marks", "about 11 minutes per extract"],
+  brk=["Same device twice", "Explaining only one word"],
+  tip="Name and Quote, Split and Stitch"),
+ dict(t="Comparative essay in 60 minutes", at=["Section C", "Building a comparative", "Essay question"],
+  steps=["Pick the question + two poems (0-8 min)", "Similarity, difference, 2 quotes each", "Thesis: Both..., but where..., which shows...", "Plan 2-3 points (8-12 min)", "Write: both poems in every paragraph (12-52)", "Conclusion: what becomes clearer", "Reread + check every quote is explained"],
+  off=["500-700 words", "marked on argument, analysis, organization, clarity"],
+  brk=["One paragraph per poem", "Fence-sitting on a judgment"],
+  tip="Both, but where, which shows"),
+ dict(t="Victor: from craze to warning", at=["\"M Is for", "Racialization", "Admiration and racialization", "Bringing the poem"],
+  steps=["America = \"papier-mâché parody\"", "Blackness = \"just a rumor\"", "Moonwalking craze", "\"we forgot his blackness\"", "Lightning → grey hum, handcuffs", "Posters yellow, calculators \"again\"", "Prejudice grows like mold at home", "Family warning about marriage"],
+  off=["Assumed, repeated, inherited"],
+  brk=["Admiring is not understanding"], tip="The posters fade; the warning stays"),
+],
+'l7': [
+ dict(t="Watching against the screen", at=["Spectatorship", "Hughes", "Swenson", "Comparing \"Movies\""],
+  steps=["Screen asks for a feeling", "Viewer's position: race, gender, body", "Hughes: Harlem laughs in the wrong places", "\"crocodile art\" = fake feeling", "(parentheses): laughing back", "Swenson: explosion made pretty", "Grease, gum, paper interrupt", "Frame hides the man, shows the women"],
+  off=["Laugh back, look down"],
+  brk=["Laughter as rudeness", "Body details as clutter"], tip="The audience is reading the movie back"),
+],
+'l8': [
+ dict(t="Who writes the script", at=["Cultural scripts", "\"Dinosaurs", "Repetition and refusal", "\"Do the Right Thing\"", "Who controls", "When others watch", "Comparing Smith"],
+  steps=["Script: the Black boy dies", "Smith pitches the movie", "Toy dinosaur, not a gun", "\"no one kills the Black boy\" ×3", "Matejka: T-shirt for Spike Lee", "Lee \"edited\" him", "Pino allusion turns Lee's film on him", "Fans laugh; one objects", "\"missed free throw feeling\""],
+  off=["Director's chair vs cutting-room floor"],
+  brk=["\"can't be about race\" ≠ ignoring race"], tip="Who writes the script, and who refuses it?"),
+],
+'l9': [
+ dict(t="You, the screen self, the family", at=["Second-person", "Mediated identity", "Memory", "Using Week 9"],
+  steps=["Who is \"you\"?", "Present or absent?", "What does address make possible?", "What stays unresolved?", "Mediated self: protect, distort, invent, reveal, intensify", "Whose memory? What does the speaker still need?"],
+  off=["Week 9 is glue for essay pairs"],
+  brk=["Calling an online self fake"], tip="\"According to\" means \"her version\""),
+],
+'l10': [
+ dict(t="Abdurraqib's breathless sentence", at=["Extended syntax", "Metaphor", "Abdurraqib"],
+  steps=["Title: sports talk", "\"in praise of one man's hand\"", "\"hips of this vast & immovable grief\"", "Mother: \"a whole hand... pushing down on her lungs\"", "Jordan weeps for his father", "\"& so yes,\" (the break)", "\"an ocean between us the length of my arm\"", "\"seen but not... cherished\""],
+  off=["Begin, add, feel, stop"],
+  brk=["Summarizing the 1998 game"], tip="A push on the court, a push on the lungs"),
+ dict(t="Shirley's ordinary praise", at=["Praise in Week 10", "Shirley", "Comparing Abdurraqib"],
+  steps=["Title: let THIS be your praise", "Wake, dress, hum Marley", "Curse traffic, plead forgiveness", "Work, Tums, peppermint tea", "Quick prayer: another day", "\"see what God has to say about that\""],
+  off=["\"you\" = personal + general"],
+  brk=["Calling second person apostrophe"], tip="A dare to God"),
+],
+'l11': [
+ dict(t="Alexa to the worm", at=["Voice, form", "The title", "The opening", "Refusal", "The coded body", "Desire and the uncanny", "The turn", "The ending"],
+  steps=["Title: easy steps (irony)", "\"Alexa turn off the lights\"", "\"feed me... display\"", "\"I don't want\" (no object)", "\"ungovernable by algorithms\"", "\"would you date / my filtered avatar?\"", "\"worms know mud & the feeling of rain\"", "\"I waited for / water\"", "\"still breathing mist\""],
+  off=["Listen, look, watched"],
+  brk=["Texting spelling as careless"], tip="Alexa can't feel rain; a worm can"),
+],
+})
