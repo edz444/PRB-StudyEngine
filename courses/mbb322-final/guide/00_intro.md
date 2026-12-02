@@ -25,6 +25,9 @@ The course moves outward from the cell, then inward again along the signal, then
 13. The cell cycle (L13): the engine (Cdks) and its keys (cyclins) that decide when a cell divides.
 14. Cell cycle II (L14): the phosphates that hold M-Cdk off, the switch into mitosis, kinetochores, and APC/C destroying securin and cyclin.
 15. Cell cycle III (L15): G1 to S phase (Rb and E2F), copying DNA only once, and the checkpoints, with p53 as the long-term brake.
+16. The cell cycle and cancer (L16): turning L15 into a drug. INK4 and CIP/KIP inhibitors, how cancer breaks the cyclin D-CDK4/6-Rb module, and the CDK4/6 inhibitor palbociclib.
+17. Stem cells I (L17): adult stem cells, the gut crypt, Lgr5 and lineage tracing, the niche, Notch and lateral inhibition, blood stem cells, and cancer stem cells.
+18. Stem cells II (L18): embryonic stem cells, resetting the genome, the Yamanaka factors and iPS cells, organoids, and patient-matched cell therapy.
 
 :::conn
 If you remember one sentence: cells are walled rooms held in a matrix and to each other, they talk through relays of switches, and cancer is what happens when a gas pedal gets stuck ON (oncogene) or a brake gets cut (tumor suppressor).

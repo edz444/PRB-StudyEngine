@@ -1,4 +1,4 @@
-"""Settings for MBB 322 (Cell Biology) final exam: the whole course, Lectures 1 to 15 so far. Grew out of courses/mbb322-mt2."""
+"""Settings for MBB 322 (Cell Biology) final exam: the whole course, Lectures 1 to 18 so far. Grew out of courses/mbb322-mt2."""
 
 SLUG = 'mbb322'                       # short id used in file names, media names and storage keys
 INSTRUCTOR = 'Nancy'
@@ -12,6 +12,7 @@ NAV = [('story', 'Story'), ('threads', 'Threads'), ('toolkit', 'Ch 0 Toolkit'), 
        ('l5', 'L5 GPCRs'), ('l6', 'L6 Synapses'), ('l7', 'L7 Optogenetics'), ('l8', 'L8 RTKs'),
        ('l9', 'L9 Cancer I'), ('l10', 'L10 Cancer II'), ('l11', 'L11 Cancer III'),
        ('l12', 'L12 Apoptosis'), ('l13', 'L13 Cell cycle'), ('l14', 'L14 Cell cycle II'), ('l15', 'L15 Cell cycle III'),
+       ('l16', 'L16 CDK4/6 drugs'), ('l17', 'L17 Stem cells I'), ('l18', 'L18 Stem cells II'),
        ('glossary', 'Glossary'), ('practice', 'Practice'), ('cheat', 'Cheat sheet')]
 LAB_URL = 'https://claude.ai/artifact/3bbKhgTJsos4CqwyVsvP52'   # standalone Pathway Lab, optional
 GUIDE_URL = 'https://claude.ai/artifact/384TtCv1LYaSUgLPE1eHD5' # published guide, linked from the app
@@ -22,7 +23,7 @@ DEEPTUTOR_SKIP = ['## What midterm 1', '## What midterm 2', '## Practice in her 
 
 # ---------- lesson app ----------
 APP_TITLE = 'MBB 322 Lesson Path'
-APP_EYEBROW = 'MBB 322 · Final exam · Lectures 1 to 15'
+APP_EYEBROW = 'MBB 322 · Final exam · Lectures 1 to 18'
 EXAM = None          # final exam date not set yet, e.g. '2026-12-10T08:30'; None hides the countdown
 PLAN = []            # optional day plan, same shape as courses/mbb322-mt2
 LECS = [('l1', 'L1', 'Membranes', 'The wall around the cell'), ('l2', 'L2', 'ECM', 'The stuff outside cells'),
@@ -32,14 +33,18 @@ LECS = [('l1', 'L1', 'Membranes', 'The wall around the cell'), ('l2', 'L2', 'ECM
         ('l9', 'L9', 'Cancer I', 'What a cancer cell is'), ('l10', 'L10', 'Cancer II', 'Causes and gas pedals'),
         ('l11', 'L11', 'Cancer III', 'Brakes, Wnt and TGFβ'), ('l12', 'L12', 'Apoptosis', 'The tidy self-destruct'),
         ('l13', 'L13', 'Cell cycle', 'The engine and its keys'), ('l14', 'L14', 'Cell cycle II', 'Switching on mitosis'),
-        ('l15', 'L15', 'Cell cycle III', 'G1, S phase and checkpoints')]
+        ('l15', 'L15', 'Cell cycle III', 'G1, S phase and checkpoints'),
+        ('l16', 'L16', 'CDK4/6 drugs', 'Turning the cell cycle into a cancer drug'),
+        ('l17', 'L17', 'Stem cells I', 'Adult stem cells and their niches'),
+        ('l18', 'L18', 'Stem cells II', 'ES cells, iPS cells and organoids')]
 BADGE = {'l1': 'Membrane Mapper', 'l2': 'Matrix Builder', 'l3': 'Junction Joiner', 'l4': 'Signal Starter',
          'l5': 'Signal Switcher', 'l6': 'Spark Runner', 'l7': 'Light Wizard', 'l8': 'Relay Racer',
          'l9': 'Tumor Tracker', 'l10': 'Pedal Detective', 'l11': 'Brake Master', 'l12': 'Demolition Expert',
-         'l13': 'Cycle Keeper', 'l14': 'Mitosis Master', 'l15': 'Checkpoint Guard'}
+         'l13': 'Cycle Keeper', 'l14': 'Mitosis Master', 'l15': 'Checkpoint Guard',
+         'l16': 'Drug Designer', 'l17': 'Stem Seeker', 'l18': 'Cell Reprogrammer'}
 # Extra quick-check sources for lectures that have no cards.txt section (modules in anki/).
 # A module with C = [(lec_id, cloze, explanation, hook)] or CARDS = [dict(lec=N, c=..., e=..., hook=...)].
-EXTRA_CHECKS = [('checks_mt1', 1001), (['final_l12_l13', 'final_l14', 'final_l15'], 2001)]
+EXTRA_CHECKS = [('checks_mt1', 1001), (['final_l12_l13', 'final_l14', 'final_l15', 'final_l16_l18'], 2001)]
 TRAP_SECTION = 'Nancy-style trap'      # cards.txt section whose cards can join any lecture's checks
 
 # ---------- Anki ----------
@@ -72,10 +77,12 @@ KDECKS = [
          names={1: 'L01 Membranes', 2: 'L02 ECM and integrins', 3: 'L03 Junctions and adhesion', 4: 'L04 Intro to signaling'},
          deck_id_base=2059400500, io_deck_id_base=2059400600, io_guid_tag='mbb322-io-mt1',
          tags=['MBB322', 'final', 'MT1_lectures'], lec_tags={1: 'L1_Membranes', 2: 'L2_ECM', 3: 'L3_Junctions', 4: 'L4_Signaling'}),
-    dict(apkg='MBB322_Final_L12-L15_MT2polish.apkg', modules=['final_l12_l13', 'final_l14', 'final_l15'], polish='final_polish', io='io_slides_final',
-         names={12: 'L12 Apoptosis', 13: 'L13 Cell cycle', 14: 'L14 Cell cycle II', 15: 'L15 Cell cycle III'},
+    dict(apkg='MBB322_Final_L12-L18.apkg', modules=['final_l12_l13', 'final_l14', 'final_l15', 'final_l16_l18'], polish='final_polish', io='io_slides_final',
+         names={12: 'L12 Apoptosis', 13: 'L13 Cell cycle', 14: 'L14 Cell cycle II', 15: 'L15 Cell cycle III',
+                16: 'L16 CDK4/6 and cancer', 17: 'L17 Stem cells I', 18: 'L18 Stem cells II'},
          deck_id_base=2059400400, io_deck_id_base=2059400600, io_guid_tag='mbb322-io-final', polish_deck=('MT2 polish', 2059400499),
-         tags=['MBB322', 'final'], lec_tags={12: 'L12_Apoptosis', 13: 'L13_Cell_cycle', 14: 'L14_Cell_cycle_II', 15: 'L15_Cell_cycle_III'}),
+         tags=['MBB322', 'final'], lec_tags={12: 'L12_Apoptosis', 13: 'L13_Cell_cycle', 14: 'L14_Cell_cycle_II', 15: 'L15_Cell_cycle_III',
+                16: 'L16_CDK4_6', 17: 'L17_Stem_cells_I', 18: 'L18_Stem_cells_II'}),
 ]
 KDECK_ROOT = 'MBB 322::Final'
 KDECK_GUID_TAG = 'mbb322-final'      # genanki.guid_for(KDECK_GUID_TAG, cloze): never change, or re-imports duplicate
