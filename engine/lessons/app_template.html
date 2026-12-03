@@ -248,6 +248,27 @@ h1.app{font-family:var(--f-play); font-weight:800; font-size:clamp(28px,6vw,38px
 @keyframes pop{from{transform:scale(.4); opacity:0} to{transform:none; opacity:1}}
 @media (prefers-reduced-motion: reduce){ .pop{animation:none} }
 #confetti{position:fixed; inset:0; pointer-events:none; z-index:60}
+/* level-up celebration after a boss */
+#lvlup{position:fixed; inset:0; z-index:58; display:grid; place-items:center; padding:20px; background:radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--uc) 55%, #000) 0%, color-mix(in srgb, var(--uc) 22%, #05060a) 55%, #05060a 100%); color:#fff; text-align:center; overflow:auto}
+#lvlup[hidden]{display:none}
+#lvlup .lv-in{max-width:440px; width:100%}
+#lvlup .lv-eyebrow{font-family:var(--f-play); font-weight:800; letter-spacing:.18em; text-transform:uppercase; font-size:14px; opacity:.85; animation:lvfade .5s .1s both}
+#lvlup .lv-title{border:0; padding:0; font-family:var(--f-play); font-weight:800; font-size:clamp(44px,13vw,72px); line-height:1; margin:6px 0 4px; text-shadow:0 4px 0 rgba(0,0,0,.35); animation:lvslam .7s .2s cubic-bezier(.2,1.7,.4,1) both}
+#lvlup .lv-num{display:inline-grid; place-items:center; width:120px; height:120px; border-radius:50%; margin:14px auto 10px; font-family:var(--f-play); font-weight:800; font-size:52px; background:var(--uc); box-shadow:0 0 0 8px rgba(255,255,255,.12), 0 0 60px var(--uc), 0 8px 0 color-mix(in srgb, var(--uc) 55%, #000); animation:lvspin .9s .35s cubic-bezier(.2,1.4,.4,1) both}
+#lvlup .lv-badge{font-family:var(--f-play); font-weight:800; font-size:22px; margin:6px 0 2px; animation:lvfade .5s .8s both}
+#lvlup .lv-sub{opacity:.85; margin:0 0 16px; animation:lvfade .5s .9s both}
+#lvlup .lv-bar{height:14px; border-radius:999px; background:rgba(255,255,255,.15); overflow:hidden; margin:0 0 6px}
+#lvlup .lv-bar i{display:block; height:100%; width:var(--from); background:linear-gradient(90deg, #fde047, #facc15); border-radius:999px; transition:width 1.2s 1s cubic-bezier(.3,1,.4,1)}
+#lvlup.go .lv-bar i{width:var(--to)}
+#lvlup .lv-count{font-size:14px; opacity:.85; margin:0 0 16px}
+#lvlup .lv-next{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); border-radius:16px; padding:12px 14px; margin:0 0 18px; text-align:left; animation:lvfade .5s 1.4s both}
+#lvlup .lv-next small{display:block; text-transform:uppercase; letter-spacing:.12em; font-size:11px; font-weight:800; opacity:.75}
+#lvlup .lv-next b{font-family:var(--f-play); font-size:19px}
+#lvlup .bigbtn{animation:lvfade .5s 1.6s both}
+@keyframes lvslam{from{transform:scale(2.4); opacity:0} to{transform:none; opacity:1}}
+@keyframes lvspin{from{transform:scale(0) rotate(-200deg)} to{transform:none}}
+@keyframes lvfade{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){ #lvlup *{animation:none !important; transition:none !important} }
 .onepage{text-align:left; margin-top:14px}
 .note-sm{font-size:13px; color:var(--soft); text-align:center; margin-top:18px}
 .gpop{z-index:70}
@@ -350,6 +371,7 @@ h1.app{font-family:var(--f-play); font-weight:800; font-size:clamp(28px,6vw,38px
 <div class="cheat" id="cheat" hidden><div class="cs-top"><button class="xbtn" id="csclose" aria-label="Close cheat sheet"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><div class="cs-tabs" id="cstabs"></div><button class="bdtoggle" id="csprint" type="button">Print</button></div><div class="cs-body" id="csbody"></div></div>
 <div class="parkbox" id="parkbox" hidden><div class="pk-card"><p class="pk-h">Park it for your break</p><p class="pk-sub">Type the stray thought and get straight back to the lesson. It waits on the home screen.</p><textarea id="pktext" rows="3" placeholder="e.g. text Josh back, or: what does PAI-1 do again?"></textarea><div class="pk-btns"><button type="button" class="bigbtn" id="pksave">Park it</button><button type="button" class="bigbtn ghost" id="pkcancel">Back to lesson</button></div></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div id="lvlup" hidden role="dialog" aria-modal="true" aria-labelledby="lvtitle"></div>
 <div class="lb2" id="lb2" hidden><img alt=""></div>
 
 <script>window.DATA=/*DATA*/;window.CFG=/*CFG*/;</script>
@@ -824,7 +846,7 @@ function finish(){
     const nl = nextLesson();
     P.steps.push({t:'reward', btn: nl ? 'Next lecture' : 'Back to path', html:`<div class="reward"><div class="pop">${medal(uc(L.id), false, L.badge)}</div><p class="big">${esc(L.badge)}</p><span class="xpgain">+${first?50:0} XP</span><p>You finished ${L.code} ${esc(L.name)}. Here's the whole lecture on one card. Screenshot it for Thursday night.</p><div class="onepage">${L.onepage||''}</div></div>`});
     P.after = nl ? nl : null;
-    P.k = P.steps.length-1; show(); confetti(true); return;
+    P.k = P.steps.length-1; show(); levelUp(L, first, nl); return;
   }
   const total = P.steps.filter(s=>s.t==='cloze').length;
   const stars = total===0 ? 3 : (P.got===total ? 3 : (P.got >= total/2 ? 2 : 1));
@@ -1010,6 +1032,24 @@ function openSheet(lid){
 $('#pboard').addEventListener('click', ()=>{ if(!P || P.i==='review' || P.i==='sheet') return; P.board = !P.board; P.bp = 0; show(); });
 
 /* ---------- confetti ---------- */
+// Full-screen level-up after a boss. Reads progress only; saves nothing new.
+function levelUp(L, first, nl){
+  const done = LECS.filter(x=>S.boss[x.id]).length, tot = LECS.length;
+  const from = Math.round((first ? done-1 : done)/tot*100), to = Math.round(done/tot*100);
+  const at = LECS.indexOf(L); const nxt = LECS.slice(at+1).concat(LECS.slice(0, at)).find(x=>!S.boss[x.id]) || null;
+  const ov = $('#lvlup'); ov.style.setProperty('--uc', uc(L.id));
+  ov.innerHTML = `<div class="lv-in"><div class="lv-eyebrow">${L.code} boss defeated</div><h2 class="lv-title" id="lvtitle">${first ? 'Level up!' : 'Boss cleared again'}</h2>
+    <div class="lv-num">${done}</div><p class="lv-badge">${esc(L.badge)}</p><p class="lv-sub">${first ? 'New badge unlocked · +50 XP' : 'Badge already yours. Nice refresher.'}</p>
+    <div class="lv-bar" style="--from:${from}%; --to:${to}%"><i></i></div><p class="lv-count">${done} of ${tot} lectures mastered${done===tot ? '. That is the whole course.' : ''}</p>
+    ${nxt ? `<div class="lv-next"><small>Next level</small><b>${nxt.code} ${esc(nxt.name)}</b></div>` : ''}
+    <button class="bigbtn" id="lvgo">Claim my badge</button></div>`;
+  ov.hidden = false; requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('go')));
+  confetti(true); setTimeout(()=>{ if(!ov.hidden) confetti(true); }, 900); setTimeout(()=>{ if(!ov.hidden) confetti(true); }, 1800);
+  const close = ()=>{ ov.hidden = true; ov.classList.remove('go'); document.removeEventListener('keydown', key, true); };
+  const key = e=>{ if(ov.hidden) return; e.stopPropagation(); e.preventDefault(); if(['Enter','Space','Escape','ArrowRight','Numpad4','Digit4'].includes(e.code) || e.key==='Escape' || e.key==='Enter' || e.key===' ') close(); };
+  document.addEventListener('keydown', key, true);
+  $('#lvgo').addEventListener('click', close); $('#lvgo').focus();
+}
 function confetti(big){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = $('#confetti'), ctx = cv.getContext('2d'); const dpr = window.devicePixelRatio||1;
