@@ -70,6 +70,8 @@ The stem cell is the manager; transit amplifying cells are the photocopier.
 
 {{slide:L17-5|Transit amplifying cells multiply the output of one stem cell division.}}
 
+{{fig:potency_ladder}}
+
 ### Potency: totipotent to unipotent
 
 :::key
@@ -118,6 +120,8 @@ Stem cells are not the fastest dividers. The transit amplifying cells just above
 :::
 
 {{slide:L17-8|Stem cells at the crypt base refill the whole villus.}}
+
+{{fig:crypt_villus}}
 
 ### The four main cell types of the lining
 
@@ -196,6 +200,8 @@ Tamoxifen flips the switch once; the DNA remembers forever.
 
 {{slide:L17-14|Blue ribbons from Lgr5+ cells at 1, 5 and 60 days.}}
 
+{{fig:lineage_tracing}}
+
 ### The niche and Paneth cells
 
 :::key
@@ -216,6 +222,8 @@ No place like home: pull a stem cell out of its niche and it grows up and differ
 {{slide:L17-15|The niche: neighbor cells and matrix keep a stem cell a stem cell.}}
 
 {{slide:L17-16|A single Lgr5+ cell grows a crypt-villus organoid.}}
+
+{{fig:stem_niche}}
 
 ### Wnt, then Eph and ephrin sort the cells
 
@@ -256,7 +264,11 @@ Delta pulls, Notch snaps, the tip runs to the nucleus. The winner tells the lose
 
 {{slide:L17-25|Lateral inhibition: one cell wins and makes its neighbors stand down.}}
 
+{{fig:lateral_inhibition}}
+
 {{slide:L17-27|The core Notch pathway: Delta pulls, proteases cut, NICD goes to the nucleus.}}
+
+{{fig:notch_cut}}
 
 {{slide:L17-28|Notch is a latent transcriptional regulator cut at the membrane.}}
 
@@ -284,6 +296,8 @@ Her-style written question: "A drug blocks γ-secretase in the gut. Predict what
 
 {{slide:L17-29|Notch in the intestine: stem cell renewal and the absorptive vs secretory decision.}}
 
+{{fig:notch_gut_fate}}
+
 ### Blood stem cells (HSCs)
 
 :::key
@@ -307,6 +321,8 @@ One seed, all the blood. Prove it by replanting it in an emptied field (the irra
 :::
 
 {{slide:L17-31|One HSC gives rise to all blood cells through progressive restrictions.}}
+
+{{fig:hsc_transplant}}
 
 {{slide:L17-32|FACS sorts stem cells by their surface-protein combination.}}
 
@@ -335,6 +351,8 @@ Her-style written question: "Why might a chemotherapy that shrinks a tumor still
 :::
 
 {{slide:L17-36|Cancer stem cells can arise from a normal stem cell or a differentiated cell.}}
+
+{{fig:cancer_stem_cell}}
 
 ### How to figure it out: is this cell a stem cell? {#howto-stem}
 

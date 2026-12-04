@@ -31,6 +31,8 @@ The inner cell mass is pluripotent, not totipotent. It makes the whole body but 
 
 {{slide:L18-1|The early mouse embryo: 8-cell to blastocyst, with inner cell mass and trophectoderm.}}
 
+{{fig:blastocyst}}
+
 ### Making embryonic stem (ES) cells
 
 :::key
@@ -83,6 +85,8 @@ OSN keeps them young: Oct4, Sox2, Nanog. LIF, Wnt, BMP4 hold the door.
 
 {{slide:L18-5|Oct4, Sox2 and Nanog control ES cell pluripotency.}}
 
+{{fig:es_factors}}
+
 ### Induced pluripotent stem (iPS) cells: the Yamanaka factors
 
 :::key
@@ -105,6 +109,8 @@ Her-style written question: "Why was it surprising that four transcription facto
 :::
 
 {{slide:L18-6|Yamanaka's screen found OSKM: Oct4, Sox2, Klf4, Myc.}}
+
+{{fig:ips_making}}
 
 ### Selecting iPS cells, and why reprogramming is hard
 
