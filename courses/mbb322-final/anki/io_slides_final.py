@@ -32,5 +32,11 @@ SLIDES = {
    targets=[('ATM and ATR (damage-sensing kinases)', ['ATM, ATR']), ('Chk2 and Chk1 (halt the cycle)', ['Chk2, Chk1'])], hide=[]),
  'L15-7': dict(lec=15, title='Licensing an origin', crop=(0.0, 0.25, 0.52, 1.0),
    targets=[('Cdc6', ['Cdc6']), ('Cdt1', ['Cdt1']), ('Mcm helicase (loaded inactive)', ['Mcm helicase'])], hide=['(origin recognition complex)']),
+ 'L16-1': dict(lec=16, title='CDK4/6 regulation', crop=(0.355, 0.19, 1.0, 0.84),
+   targets=[('INK4 family proteins (block CDK4/6)', ['INK4 family proteins']), ('CIP/KIP family proteins (p21, p27, p57)', ['CIP/KIP family proteins']), ('CAK (adds the activating phosphate)', ['CAK'])], hide=[]),
+ 'L17-9': dict(lec=17, title='The four cells of the gut lining', crop=(0.0, 0.11, 0.68, 0.57),
+   targets=[('Absorptive cell (enterocyte)', ['absorptive cell']), ('Goblet cell (mucus)', ['goblet cell']), ('Paneth cell (kills bacteria)', ['Paneth cell']), ('Enteroendocrine cell (hormones)', ['enteroendocrine cell'])], hide=[]),
+ 'L18-1': dict(lec=18, title='The blastocyst', crop=(0.55, 0.52, 1.0, 0.95),
+   targets=[('Trophoblast (makes placenta)', ['Trophoblast']), ('Inner cell mass (makes the body)', ['Inner cell mass']), ('Blastocyst cavity', ['Blastocyst cavity'])], hide=[]),
 }
 SVG = {}
