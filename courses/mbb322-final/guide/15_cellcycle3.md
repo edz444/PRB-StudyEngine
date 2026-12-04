@@ -41,6 +41,8 @@ A **high copy suppressor screen** puts extra copies of genes into a weak mutant 
 
 {{slide:L15-5|How the three G1 cyclins drive a yeast cell into S phase.}}
 
+{{fig:g1_yeast_vs_mammal}}
+
 ### Sic1 and the sudden start of S phase
 
 :::key
@@ -53,6 +55,8 @@ A **high copy suppressor screen** puts extra copies of genes into a weak mutant 
 The short version: Sic1 holds the S-Cdks back until G1-Cdk has marked it six times, then SCF shreds it.
 
 {{slide:L15-6|SCF destroys Sic1 to start S phase.}}
+
+{{fig:sic1_switch}}
 
 :::trap
 SCF works at G1/S (Sic1). APC/C works in mitosis (securin and mitotic cyclins).
@@ -74,6 +78,8 @@ Why only once? Licensing needs low Cdk. S-Cdk activity stays high until APC/C de
 :::
 
 {{slide:L15-8|S-Cdk fires licensed origins and blocks re-licensing.}}
+
+{{fig:licensing}}
 
 ### The mammalian G1/S transition: mitogens, Rb and E2F
 
@@ -114,6 +120,8 @@ Phosphorylated Rb is inactive. That is why losing Rb (L11) leaves E2F always fre
 
 {{slide:L15-13|Rb releases E2F at the restriction point.}}
 
+{{fig:rb_e2f_loop}}
+
 ### Checkpoints and the DNA damage response
 
 :::key
@@ -126,6 +134,8 @@ Phosphorylated Rb is inactive. That is why losing Rb (L11) leaves E2F always fre
 The short version: damage kinases hide the Cdc25 key, so Cdks stay off.
 
 {{slide:L15-18|ATM, ATR, Chk1 and Chk2 in the DNA damage response.}}
+
+{{fig:p53_arrest}}
 
 ### p53: the long stop
 
@@ -181,6 +191,8 @@ Open Mad2 is inactive; closed Mad2 is active.
 :::
 
 {{slide:L15-27|Hierarchical recruitment of checkpoint proteins to the kinetochore.}}
+
+{{fig:sac_mad2}}
 
 ### The spindle position checkpoint (yeast)
 

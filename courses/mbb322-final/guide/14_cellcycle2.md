@@ -45,6 +45,8 @@ The wee phenotype comes from losing Wee1, not from too much of it.
 
 {{slide:L14-2|Wee1, CAK and Cdc25 control M-Cdk.}}
 
+{{fig:mcdk_switch}}
+
 ### Undoing Cdk phosphates: PP2A
 
 :::key
@@ -69,6 +71,8 @@ The short version: the Cdk writes phosphates and PP2A erases them, so M-Cdk turn
 The short version: the sisters are tied together, the engines are built and waiting, and positive feedback flips them all on at once.
 
 **Cohesin** is loaded along each chromatid during S phase, so every chromosome ends up as two sister chromatids held together along their length. Its ring of four subunits, including two **SMC** (structural maintenance of chromosomes) proteins, is thought to surround both sisters.
+
+{{fig:cohesin_condensin}}
 
 Meanwhile M-cyclin builds up through interphase, and the M-Cdks it forms are held off by the Wee1 phosphate. At G2/M a little active M-Cdk activates more Cdc25 and suppresses Wee1, which makes more active M-Cdk. That loop makes the switch fast and one-way.
 
@@ -133,6 +137,8 @@ Aurora-B is the bouncer that kicks off bad grips. Tension pulls the good grips o
 
 {{slide:L14-16|Tension stabilizes microtubule binding to kinetochores.}}
 
+{{fig:kinetochore_tension}}
+
 ### Anaphase: APC/C, securin and separase
 
 :::key
@@ -159,6 +165,8 @@ APC/C doesn't cut cohesin. It destroys securin; separase cuts cohesin.
 :::
 
 {{slide:L14-19|APC/C destroys securin, separase cleaves cohesin.}}
+
+{{fig:anaphase_trigger}}
 
 ### Exiting mitosis: Cdh1, Cdc14 and cyclin destruction
 

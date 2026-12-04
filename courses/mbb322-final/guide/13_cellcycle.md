@@ -34,6 +34,8 @@ Go Shopping, Go to the Mall: G1, S, G2, M.
 
 {{slide:L13-1|The phases of the eukaryotic cell cycle.}}
 
+{{fig:cc_wheel}}
+
 ### How to tell which phase a cell is in
 
 :::key
@@ -49,6 +51,8 @@ The short version: label new DNA, look at the chromosomes, or measure how much D
 **Flow cytometry** stains the DNA and measures how bright each cell is. Cells before copying (G1) have one amount, cells after copying (G2 and M) have twice as much, and S phase cells fall in between. You get two peaks with a valley of S cells.
 
 {{slide:L13-5|Flow cytometry: two DNA peaks with S phase cells between.}}
+
+{{fig:cc_dna_content}}
 
 ### Cell fusion: something in the cytoplasm drives the cycle
 
@@ -128,6 +132,8 @@ It's the cyclin levels that oscillate, not the Cdk levels.
 :::
 
 {{slide:L13-19|Cdks are only active when bound to cyclins.}}
+
+{{fig:cc_cdk_cyclin}}
 
 ### Transition points and cyclin classes
 

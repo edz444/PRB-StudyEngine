@@ -84,6 +84,8 @@ Amplified genes are gas pedals and lost genes are brakes. If a question asks whi
 
 {{slide:L16-3|How often CDK4/6, cyclin D1 and RB are changed across cancer types: red bars are amplification, dark blue are deletion.}}
 
+{{fig:cdk46_cancer_hits}}
+
 ### The first CDK drugs: flavopiridol and why it failed
 
 :::key
@@ -155,6 +157,8 @@ Likely written question in her style: "A breast tumor has an RB deletion. Would 
 :::
 
 {{slide:L16-6|Palbociclib is selective for CDK4 and CDK6 and needs functional RB.}}
+
+{{fig:cdk_drug_compare}}
 
 ### How to figure it out: will a CDK4/6 drug work? {#howto-cdk46}
 
