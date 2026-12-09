@@ -12,6 +12,8 @@ A cyclin key in the Cdk engine isn't enough. M-Cdk also carries two phosphates: 
 Load, lock, release, run, shred.
 :::
 
+{{fig:mitosis_roadmap}}
+
 ### Two phosphates on M-Cdk: Wee1, CAK and Cdc25
 
 :::key
@@ -59,6 +61,8 @@ The short version: the Cdk writes phosphates and PP2A erases them, so M-Cdk turn
 
 {{slide:L14-4|PP2A activity is controlled by M-Cdk.}}
 
+{{fig:pp2a_eraser}}
+
 ### Getting ready in interphase: cohesin and the M-Cdk stockpile
 
 :::key
@@ -93,6 +97,8 @@ A snowball: M-Cdk helps make more M-Cdk.
 :::
 
 The short version: M-Cdk packs the chromosomes, opens the nucleus and builds the spindle.
+
+{{fig:early_mitosis_jobs}}
 
 **Condensin** packs each chromosome tightly. **Nuclear lamins** are intermediate filaments lining the inside of the nuclear envelope; phosphorylated, the meshwork falls apart.
 
@@ -193,3 +199,5 @@ Cdc20 starts the shredding; Cdh1 finishes it.
 :::
 
 {{slide:L14-22|Degradation of cyclin is necessary for exit from mitosis.}}
+
+{{fig:mitosis_exit}}

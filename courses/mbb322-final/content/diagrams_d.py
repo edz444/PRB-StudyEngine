@@ -32,6 +32,19 @@ def arc(d, cx, cy, r, a0, a1, cls):
     return pt
 
 
+def wraptext(d, x, y_top, width_chars, body, cls="t", size=12.5, lh=17):
+    words = body.split(); lines = []; cur = ""
+    for w in words:
+        if len(cur) + len(w) + 1 <= width_chars:
+            cur = (cur + " " + w).strip()
+        else:
+            lines.append(cur); cur = w
+    if cur: lines.append(cur)
+    for i, ln in enumerate(lines):
+        d.text(x, y_top + i * lh, ln, cls, anchor="start", size=size)
+    return len(lines)
+
+
 @reg("cc_wheel", "The cell cycle wheel",
      "Interphase (G1, S, G2) is most of the cycle; M is short. Cells can step out of G1 into G0 and rest. The checkpoints sit at the end of G1, the end of G2, and the middle of M.")
 def _():
@@ -340,4 +353,81 @@ def _():
     d.text(537, 118, "transcription Cdks\nare left alone", "t", size=12)
     d.text(537, 162, "clean G0/G1 stop", "tT", size=12, weight=700)
     d.box(452, 196, 170, 50, "needs a working Rb:\nno Rb, no effect", "fA", size=12)
+    return d
+
+
+@reg("mitosis_roadmap", "The whole of mitosis on one map (L14)",
+     "Read it top to bottom: build M-Cdk and hold it off, flip it on with a switch, let it pack and build, check every chromosome is pulled both ways, then shred securin to split the sisters and shred cyclin to leave. The five words down the side are the whole lecture.")
+def _():
+    d = D("roadmap", 720, 720)
+    stages = [
+        ("1", "LOAD", "fG", "Build and glue", "Cohesin rings glue the sisters in S phase. M-cyclin builds up all through interphase, so a stockpile of M-Cdk is ready by the end of G2."),
+        ("2", "LOCK", "fO", "Held off", "Each M-Cdk carries a good phosphate from CAK but also a bad one from Wee1. The bad phosphate keeps it OFF, so nothing fires yet."),
+        ("3", "RELEASE", "fT", "Flip the switch", "Cdc25 takes the bad phosphate off. Active M-Cdk then boosts Cdc25 and blocks Wee1, so the whole stockpile turns on at once (positive feedback)."),
+        ("4", "RUN", "fA", "Pack, open, build, attach", "M-Cdk phosphorylates the mitosis machines: condensin packs the chromosomes, lamins break the nuclear envelope, kinesin-5 builds the spindle. Then every chromosome must be pulled from BOTH poles (tension)."),
+        ("5", "SHRED", "fO", "Split, then leave", "APC/C destroys securin, so separase cuts cohesin and the sisters snap apart (anaphase). APC/C then destroys cyclin B, M-Cdk falls, phosphatases undo everything, and the cell exits to G1."),
+    ]
+    y = 20
+    for num, word, cls, sub, body in stages:
+        h = 120 if num in ("4", "5") else 98
+        d.circle(52, y + 34, 26, num, cls, size=22)
+        d.box(92, y, 606, h, "", "panel", rx=12)
+        d.text(108, y + 26, word, "t", anchor="start", size=19, weight=800)
+        d.text(108, y + 48, sub, "tO" if cls == "fO" else "tT", anchor="start", size=13, weight=700)
+        wraptext(d, 108, y + 74, 88, body, "t", size=12.5, lh=17)
+        if num != "5":
+            d.arrow(52, y + 62, 52, y + h + 18)
+        y += h + 24
+    return d
+
+
+@reg("pp2a_eraser", "M-Cdk writes phosphates, PP2A erases them",
+     "A Cdk adds phosphates to its targets; the phosphatase PP2A takes them off. During mitosis M-Cdk also switches PP2A off, so the phosphates stay on while they are needed. When M-Cdk falls at the end, PP2A wins and wipes them.")
+def _():
+    d = D("pp2a", 720, 250)
+    d.box(290, 36, 150, 46, "target protein", "fA", size=13); d.P(312, 32)
+    d.box(40, 130, 130, 50, "M-Cdk", "fT", size=15)
+    d.box(550, 130, 130, 50, "PP2A", "fG", size=14)
+    d.arrow(120, 128, 300, 86, cls="arT", head="t"); d.text(150, 96, "adds P (writes)", "tT", anchor="start", size=12)
+    d.arrow(600, 128, 430, 86, cls="arO", head="o"); d.text(576, 96, "removes P (erases)", "tO", anchor="end", size=12)
+    d.block(172, 155, 548, 155, cls="arO")
+    d.text(360, 176, "M-Cdk switches PP2A OFF during mitosis", "t", size=12, weight=700)
+    d.text(360, 212, "writer vs eraser: in mitosis the writer wins, so the phosphates stay on", "tm", size=12)
+    return d
+
+
+@reg("early_mitosis_jobs", "One switch, four jobs: what M-Cdk does",
+     "Once M-Cdk is on, it phosphorylates the machines of mitosis. One active kinase triggers four things at once: it packs the chromosomes, breaks open the nucleus, builds the spindle, and primes the kinetochores.")
+def _():
+    d = D("mjobs", 720, 300)
+    d.box(290, 20, 140, 54, "M-Cdk ON", "fT", size=16)
+    jobs = [("fA", "Condensin", "packs each\nchromosome", 18),
+            ("fO", "Lamins", "nuclear envelope\nbreaks down", 186),
+            ("fG", "Kinesin-5", "pushes poles\napart: spindle", 354),
+            ("fA", "Kinetochores", "primed to catch\nmicrotubules", 522)]
+    for cls, name, job, x in jobs:
+        d.arrow(360, 76, x + 90, 162)
+        d.box(x, 166, 180, 44, name, cls, size=13)
+        d.text(x + 90, 236, job, "tm", size=11)
+    d.text(360, 280, "one active kinase adds a phosphate to each machine, and mitosis starts", "t", size=12, weight=700)
+    return d
+
+
+@reg("mitosis_exit", "Leaving mitosis: destroy cyclin, undo the phosphates",
+     "To exit, APC/C destroys cyclin B so M-Cdk switches off. With the kinase gone, Cdc14 and PP2A strip the phosphates back off, Cdh1 keeps APC/C running into G1, and everything M-Cdk did is reversed: spindle down, chromosomes unpack, nucleus reforms, cell pinches in two.")
+def _():
+    d = D("exit", 720, 300)
+    d.box(30, 30, 150, 46, "APC/C destroys\ncyclin B", "fT", size=12)
+    d.arrow(184, 53, 240, 53)
+    d.box(244, 30, 130, 46, "M-Cdk OFF", "fG", size=14)
+    d.arrow(309, 78, 309, 112)
+    d.box(224, 114, 170, 44, "Cdc14 + PP2A\nremove the phosphates", "fO", size=12)
+    d.box(430, 30, 120, 46, "Cdh1 keeps\nAPC/C on", "fA", size=12); d.arrow(430, 53, 376, 53)
+    d.text(560, 53, "into G1", "tm", size=12)
+    outs = ["spindle taken down", "chromosomes unpack", "nuclear envelope reforms", "cell pinches in two (cytokinesis)"]
+    for i, o in enumerate(outs):
+        y = 180 + i * 28
+        d.box(224, y, 300, 24, o, "fG", size=11)
+    d.arrow(309, 158, 309, 178)
+    d.text(610, 210, "undo everything\nM-Cdk did,\nreset to G1", "t", size=12, weight=700)
     return d
